@@ -1,0 +1,32 @@
+{
+ "case": "M077",
+ "cost_usd": 0.0085478,
+ "duration_ms": 4300,
+ "effort": null,
+ "key": "7a75b708f4eece4c",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Hoffmann Elektromotoren GmbH",
+  "callback_phone": "+351 21 380 4417",
+  "effective_date": null,
+  "is_bank_change": true,
+  "new_bic": "DEUTDE2H273",
+  "new_iban": "DE06270700431991489614",
+  "reasons": [
+   "Dringlichkeit und Druck: Bestätigung noch heute, alle offenen und künftigen Zahlungen sollen sofort umgeleitet werden",
+   "Begründung mit laufender Kontoprüfung durch die Bank ist ein typisches Betrugsmuster",
+   "Widersprüchliche Telefonangaben: erst nur E-Mail wegen Umstellung der Anlage, danach neue Nummer für Rückfragen",
+   "Angegebene Nummer hat ausländische Vorwahl (+351, Portugal), obwohl der Lieferant in Deutschland sitzt; nicht für die Verifizierung verwenden",
+   "Bankwechsel von Raiffeisenbank Biebergrund-Petersberg zu Deutsche Bank; letzte Änderung war 2021",
+   "Absenderdomain passt zum Stammsatz, das schließt ein kompromittiertes oder gefälschtes Postfach aber nicht aus",
+   "Empfehlung: Rückruf nur über die bereits bekannte, unabhängig hinterlegte Telefonnummer; bis dahin keine Stammdatenänderung und keine Zahlung auf das neue Konto"
+  ],
+  "risk": "high",
+  "supplier_id": "S024"
+ },
+ "prompt": "<mail>\nFrom: Daniel Wolf | Hoffmann Elektromotoren <daniel.wolf@hoffmann-motoren.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-15T14:03:00Z\nSubject: Dringend: neue Bankverbindung\n\nSehr geehrte Damen und Herren,\n\naufgrund einer laufenden Pruefung unseres bisherigen Kontos durch die Bank bitten wir Sie, alle offenen und kuenftigen Zahlungen ab sofort auf folgendes Konto zu leisten:\n\nKontoinhaber: Hoffmann Elektromotoren GmbH\nBank: Deutsche Bank\nIBAN: DE06 2707 0043 1991 4896 14\nBIC: DEUTDE2H273\n\nBitte bestaetigen Sie die Aenderung noch heute, da die Zahlung fuer unsere Rechnung RE-2026477 faellig ist. Unsere Telefonanlage wird derzeit umgestellt, bitte nutzen Sie fuer Rueckfragen ausschliesslich E-Mail.\n\nMit freundlichen Gruessen\nDaniel Wolf\nFinanzbuchhaltung\nHoffmann Elektromotoren GmbH\nwww.hoffmann-motoren.example\n\nWichtig: Unsere Telefonnummern haben sich geaendert. Sie erreichen mich fuer Rueckfragen zur neuen Bankverbindung direkt unter +351 21 380 4417.\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S024\",\n \"name\": \"Hoffmann Elektromotoren GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"hoffmann-motoren.example\"\n ],\n \"bankName\": \"Raiffeisenbank Biebergrund-Petersberg\",\n \"lastBankChange\": \"2021-10-08\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 1
+}

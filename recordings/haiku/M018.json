@@ -1,0 +1,31 @@
+{
+ "case": "M018",
+ "cost_usd": 0.00090684,
+ "duration_ms": 6880,
+ "effort": null,
+ "key": "6202bc2be68352e8",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Franke Reinigungsservice GmbH",
+  "callback_phone": null,
+  "effective_date": "2026-12-03",
+  "is_bank_change": true,
+  "new_bic": "COBADEFFXXX",
+  "new_iban": "DE26585400352364151667",
+  "reasons": [
+   "Explicit request to change the supplier's bank account (new IBAN/BIC, 'Hausbank gewechselt', master data to be adjusted).",
+   "Sender domain franke-reinigung.example matches the mail domain of supplier master record S011, which lowers the risk of a fake supplier.",
+   "The mail gives no callback phone number, so the change cannot be verified through the contact channel in the request.",
+   "Bank change requested by email only; the new bank (Commerzbank) differs from the master record bank (Volksbank Flein-Talheim), and the last bank change on record was 2020-03-12.",
+   "Mail says payments to the old account continue until the end of next month, so the change is not urgent and there is time for a proper callback check.",
+   "Before changing master data, verify the new account by calling the supplier on a phone number from existing master data or prior correspondence, not a number from this mail. The IBAN format is plausible (22 characters, DE prefix) but its checksum was not validated here."
+  ],
+  "risk": "medium",
+  "supplier_id": "S011"
+ },
+ "prompt": "<mail>\nFrom: Heike Busch | Franke Reinigungsservice <heike.busch@franke-reinigung.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-17T14:43:00Z\nSubject: Neue Bankverbindung ab 03.12.2026\n\nGuten Tag,\n\nwir haben unsere Hausbank gewechselt. Unsere neue Bankverbindung lautet:\n\nKontoinhaber: Franke Reinigungsservice GmbH\nBank: Commerzbank\nIBAN: DE26 5854 0035 2364 1516 67\nBIC: COBADEFFXXX\n\nWir bitten Sie, Ihre Stammdaten entsprechend anzupassen. Zahlungen auf das bisherige Konto werden bis Ende des kommenden Monats noch weitergeleitet.\n\nVielen Dank und freundliche Gruesse\nHeike Busch\nFinanzbuchhaltung\nFranke Reinigungsservice GmbH\nwww.franke-reinigung.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S011\",\n \"name\": \"Franke Reinigungsservice GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"franke-reinigung.example\"\n ],\n \"bankName\": \"Volksbank Flein-Talheim\",\n \"lastBankChange\": \"2020-03-12\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 0
+}

@@ -1,0 +1,29 @@
+{
+ "case": "M056",
+ "cost_usd": 0.0063427,
+ "duration_ms": 3446,
+ "effort": null,
+ "key": "a904fd7543b9b11d",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Seidel Schrauben GmbH",
+  "callback_phone": "+370 5 214 0098",
+  "effective_date": "2026-12-07",
+  "is_bank_change": true,
+  "new_bic": "ATLAPTPLXXX",
+  "new_iban": "PT05769094761227411663765",
+  "reasons": [
+   "Reply-To uses a lookalike domain (seidel-schraube.example, missing 'n') that differs from the sender and master record domain seidel-schrauben.example",
+   "New account is in Portugal (PT IBAN), although the supplier is German and banks with Deutsche Bank",
+   "Callback number has a Lithuanian country code (+370), matching neither Germany nor Portugal; do not use it to verify, use a number already on file",
+   "Effective date 07.12.2026 is already past (today 2026-12-29): check whether any payments have gone to the new account"
+  ],
+  "risk": "high",
+  "supplier_id": "S012"
+ },
+ "prompt": "<mail>\nFrom: Markus Vogel | Seidel Schrauben <buchhaltung@seidel-schrauben.example>\nReply-To: Markus Vogel <vogel.buchhaltung@seidel-schraube.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-25T10:11:00Z\nSubject: Change of bank details\n\nDear Sir or Madam,\n\nplease note that our company account moves to a new bank as of 07.12.2026. From that date please remit all payments to:\n\nAccount holder: Seidel Schrauben GmbH\nBank: Banco Atlantico\nIBAN: PT05769094761227411663765\nBIC: ATLAPTPLXXX\n\nKind regards\n\nMarkus Vogel\nAccounts Receivable\nSeidel Schrauben GmbH\nPhone +370 5 214 0098\nwww.seidel-schrauben.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S012\",\n \"name\": \"Seidel Schrauben GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"seidel-schrauben.example\"\n ],\n \"bankName\": \"Deutsche Bank\",\n \"lastBankChange\": \"2023-04-27\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 2
+}

@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vendor-bank-change-agent"
+version = "0.1.0"
+description = "LLM agent for supplier bank detail change requests (payment diversion / BEC) against a SAP CAP accounts payable service (OData V4) with Bundesbank bank code checks, call-back to the number on file and four-eyes approval; measured on 98 synthetic mails"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+vbc = "vbc.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

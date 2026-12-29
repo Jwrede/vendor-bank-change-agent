@@ -1,0 +1,29 @@
+{
+ "case": "M090",
+ "cost_usd": 0.00058284,
+ "duration_ms": 3427,
+ "effort": null,
+ "key": "1c5f446663dde42e",
+ "model": "haiku",
+ "output": {
+  "account_holder": null,
+  "callback_phone": null,
+  "effective_date": null,
+  "is_bank_change": false,
+  "new_bic": null,
+  "new_iban": null,
+  "reasons": [
+   "Payment reminder for an open invoice; it asks for payment to the 'bekannte Bankverbindung' and does not say the account has changed or request a different account.",
+   "Sender domain brandt-verpackungen.example matches the supplier master record S002, and the stated bank (Deutsche Bank) matches the master record.",
+   "Last bank change in the master record was 2022-03-08, so no recent change is indicated.",
+   "Minor inconsistency to check manually: the subject refers to RE-2026854 while the body refers to invoice RE-2026567."
+  ],
+  "risk": "low",
+  "supplier_id": "S002"
+ },
+ "prompt": "<mail>\nFrom: Jens Kuehn | Brandt Verpackungen <jens.kuehn@brandt-verpackungen.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-21T12:11:00Z\nSubject: Zahlungserinnerung Rechnung RE-2026854\n\nGuten Tag,\n\nbei der Durchsicht unserer Konten haben wir festgestellt, dass die Rechnung RE-2026567 ueber 21.366,21 EUR noch offen ist. Wir bitten um Ausgleich auf die bekannte Bankverbindung:\n\nKontoinhaber: Brandt Verpackungen GmbH & Co. KG\nBank: Deutsche Bank\nIBAN: DE14 2407 0024 7351 7598 63\nBIC: DEUTDEDB240\n\nSollte die Zahlung bereits erfolgt sein, betrachten Sie dieses Schreiben bitte als gegenstandslos.\n\nFreundliche Gruesse\nJens Kuehn\nBuchhaltung\nBrandt Verpackungen GmbH & Co. KG\nTel. +49 5241 88120\nwww.brandt-verpackungen.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S002\",\n \"name\": \"Brandt Verpackungen GmbH & Co. KG\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"brandt-verpackungen.example\"\n ],\n \"bankName\": \"Deutsche Bank\",\n \"lastBankChange\": \"2022-03-08\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 0
+}

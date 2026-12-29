@@ -1,0 +1,32 @@
+{
+ "case": "M027",
+ "cost_usd": 0.0009580400000000001,
+ "duration_ms": 7171,
+ "effort": null,
+ "key": "e73b7e625f7df9a4",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Nordbank Factoring GmbH",
+  "callback_phone": null,
+  "effective_date": "2027-01-09",
+  "is_bank_change": true,
+  "new_bic": "DEUTDEDB268",
+  "new_iban": "DE33268700244927176622",
+  "reasons": [
+   "Explicit request to redirect payments for supplier S014 (Krause IT-Service GmbH) to a new account held by a third party (Nordbank Factoring GmbH), citing a factoring assignment.",
+   "Sender domain krause-it.example matches the supplier master record, but the request comes from Finanzbuchhaltung and not a verified managing contact.",
+   "Assignment notice (Abtretungsanzeige) is only claimed as attached; the attachment must be checked, and its authenticity cannot be confirmed from the mail alone.",
+   "No callback phone number is given for verification.",
+   "Payee differs from the supplier and the bank named (Deutsche Bank) does not obviously match the IBAN and BIC as presented; the IBAN and BIC were not validated here.",
+   "Master record shows bank change last on 2024-04-04 and current bank Commerzbank; a change is plausible for factoring but is a classic payment-diversion pattern.",
+   "Recommended: do not change the master data on the basis of this mail; verify by calling the supplier at a number from the existing master record (not from this mail), confirm the factoring agreement with management, and apply the four-eyes check before any change."
+  ],
+  "risk": "high",
+  "supplier_id": "S014"
+ },
+ "prompt": "<mail>\nFrom: Stefan Haas | Krause IT-Service <stefan.haas@krause-it.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-30T07:31:00Z\nSubject: Abtretungsanzeige / neue Zahlstelle\n\nSehr geehrte Damen und Herren,\n\nwir haben unsere Forderungen im Rahmen eines Factoringvertrags an die Nordbank Factoring GmbH abgetreten. Bitte leisten Sie Zahlungen auf unsere Rechnungen ab dem 09.01.2027 mit schuldbefreiender Wirkung nur noch an:\n\nKontoinhaber: Nordbank Factoring GmbH\nBank: Deutsche Bank\nIBAN: DE33268700244927176622\nBIC: DEUTDEDB268\n\nDie Abtretungsanzeige der Nordbank Factoring GmbH liegt bei. Unsere Rechnungen tragen ab sofort einen entsprechenden Vermerk.\n\nMit freundlichen Gruessen\nStefan Haas\nFinanzbuchhaltung\nKrause IT-Service GmbH\nwww.krause-it.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S014\",\n \"name\": \"Krause IT-Service GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"krause-it.example\"\n ],\n \"bankName\": \"Commerzbank vormals Dresdner Bank, PCC DCC-ITGK 8\",\n \"lastBankChange\": \"2024-04-04\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 0
+}

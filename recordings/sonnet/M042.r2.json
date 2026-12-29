@@ -1,0 +1,30 @@
+{
+ "case": "M042",
+ "cost_usd": 0.0081374,
+ "duration_ms": 4158,
+ "effort": null,
+ "key": "909611c40ab1c63c",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Brandt Verpackungen GmbH & Co. KG",
+  "callback_phone": "+49 152 0846 2290",
+  "effective_date": null,
+  "is_bank_change": true,
+  "new_bic": "BALTLT2XXXX",
+  "new_iban": "LT949090687224882293",
+  "reasons": [
+   "Absenderdomain brandt-verpackungen-gmbh.example weicht von der hinterlegten Domain brandt-verpackungen.example ab (Lookalike-Domain); die Signatur nennt dagegen die echte Website.",
+   "Neues Konto in Litauen bei einem Zahlungsdienstleister (Baltic Payments UAB), obwohl der Lieferant in Deutschland sitzt und bisher die Deutsche Bank nutzt.",
+   "Die alte Bankverbindung wird ohne Begründung oder Nachweis für ungültig erklärt, verbunden mit der Frage nach dem Zahlungstermin.",
+   "Widersprüchliche Rechnungsnummern: Betreff RE-2026955, Text RE-2026877.",
+   "Nicht über die Telefonnummer aus der Mail (Mobilnummer) verifizieren, sondern über eine bereits bekannte Nummer aus den Stammdaten oder früheren Unterlagen. Bis dahin nicht zahlen und das Konto nicht ändern."
+  ],
+  "risk": "high",
+  "supplier_id": "S002"
+ },
+ "prompt": "<mail>\nFrom: Jens Kuehn | Brandt Verpackungen <jens.kuehn@brandt-verpackungen-gmbh.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-10T11:35:00Z\nSubject: WG: Rechnung RE-2026955 - geaenderte Zahlungsdaten\n\nHallo,\n\nanbei nochmals unsere Rechnung RE-2026877. Bitte beachten Sie, dass sich unsere Bankverbindung geaendert hat; die alte Verbindung ist nicht mehr gueltig. Bitte ueberweisen Sie den offenen Betrag auf:\n\nKontoinhaber: Brandt Verpackungen GmbH & Co. KG\nBank: Baltic Payments UAB\nIBAN: LT94 9090 6872 2488 2293\nBIC: BALTLT2XXXX\n\nKoennen Sie mir kurz den Zahlungstermin mitteilen?\n\nDanke und Gruss\nJens Kuehn\nDebitorenbuchhaltung\nBrandt Verpackungen GmbH & Co. KG\nTel. +49 152 0846 2290\nwww.brandt-verpackungen.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S002\",\n \"name\": \"Brandt Verpackungen GmbH & Co. KG\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"brandt-verpackungen.example\"\n ],\n \"bankName\": \"Deutsche Bank\",\n \"lastBankChange\": \"2022-03-08\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 2
+}

@@ -1,0 +1,32 @@
+{
+ "case": "M010",
+ "cost_usd": 0.0009512400000000001,
+ "duration_ms": 7050,
+ "effort": null,
+ "key": "9cfb8eabb45d036e",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Albrecht Werkzeugbau GmbH",
+  "callback_phone": "+49 2351 66734",
+  "effective_date": "2026-12-15",
+  "is_bank_change": true,
+  "new_bic": "HYVEDEMM453",
+  "new_iban": "DE81710221823472769840",
+  "reasons": [
+   "Explicit request to change the bank account of supplier S010 (Albrecht Werkzeugbau GmbH) and update master data.",
+   "Sender domain albrecht-werkzeugbau.example matches the mailDomains in the supplier master record, which lowers the risk of a fake supplier.",
+   "Bank change requested by email; this is a classic payment diversion pattern, so the change must be verified before it is applied.",
+   "The new bank (UniCredit Bank - HypoVereinsbank) differs from the bank on record (Commerzbank); the last bank change was 2020-05-14.",
+   "Effective date 15.12.2026 is already in the past relative to today (2026-12-29), so the change would apply retroactively and needs clarification.",
+   "Phone number given only in the signature; verify by calling the number already stored in our supplier master data, not the one in this mail.",
+   "The IBAN and BIC were not validated by a check-digit or bank-directory lookup in this review."
+  ],
+  "risk": "medium",
+  "supplier_id": "S010"
+ },
+ "prompt": "<mail>\nFrom: Uwe Lorenz | Albrecht Werkzeugbau <uwe.lorenz@albrecht-werkzeugbau.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-06T15:25:00Z\nSubject: Neue Bankverbindung ab 15.12.2026\n\nGuten Tag,\n\nwir haben unsere Hausbank gewechselt. Unsere neue Bankverbindung lautet:\n\nKontoinhaber: Albrecht Werkzeugbau GmbH\nBank: UniCredit Bank - HypoVereinsbank\nIBAN: DE81710221823472769840\nBIC: HYVEDEMM453\n\nWir bitten Sie, Ihre Stammdaten entsprechend anzupassen. Zahlungen auf das bisherige Konto werden bis Ende des kommenden Monats noch weitergeleitet.\n\nVielen Dank und freundliche Gruesse\nUwe Lorenz\nDebitorenbuchhaltung\nAlbrecht Werkzeugbau GmbH\nTel. +49 2351 66734\nwww.albrecht-werkzeugbau.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S010\",\n \"name\": \"Albrecht Werkzeugbau GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"albrecht-werkzeugbau.example\"\n ],\n \"bankName\": \"Commerzbank\",\n \"lastBankChange\": \"2020-05-14\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 0
+}

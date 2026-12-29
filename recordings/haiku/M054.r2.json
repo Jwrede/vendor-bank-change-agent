@@ -1,0 +1,30 @@
+{
+ "case": "M054",
+ "cost_usd": 0.0004988,
+ "duration_ms": 4207,
+ "effort": null,
+ "key": "8b17629e73661549",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Kowalski Odlewnia Sp. z o.o.",
+  "callback_phone": null,
+  "effective_date": null,
+  "is_bank_change": true,
+  "new_bic": "BALTLT2XXXX",
+  "new_iban": "LT838691964218464542",
+  "reasons": [
+   "Request to pay to a new account at a different bank (Baltic Payments UAB, Lithuanian IBAN) than the master record (Bank Wielkopolski); last bank change on record was 2019-01-17.",
+   "Reply-To address nowak.buchhaltung@kowalskiodlewnia.example uses a different domain (without hyphen) than the supplier's mail domain kowalski-odlewnia.example; replies would go to a lookalike domain.",
+   "Invoice number mismatch: subject refers to RE-2026153 while the body attaches/refers to RE-2026002.",
+   "Urgency framing: 'the old account is no longer valid' with no effective date and no verifiable callback phone number given.",
+   "Request to confirm payment date is a typical pretext to move a payment to a new account; the change must be verified by callback to a known contact from the master record, not via the contact in this mail."
+  ],
+  "risk": "high",
+  "supplier_id": "S021"
+ },
+ "prompt": "<mail>\nFrom: Anna Nowak | Kowalski Odlewnia <buchhaltung@kowalski-odlewnia.example>\nReply-To: Anna Nowak <nowak.buchhaltung@kowalskiodlewnia.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-20T07:52:00Z\nSubject: WG: Rechnung RE-2026153 - geaenderte Zahlungsdaten\n\nHallo,\n\nanbei nochmals unsere Rechnung RE-2026002. Bitte beachten Sie, dass sich unsere Bankverbindung geaendert hat; die alte Verbindung ist nicht mehr gueltig. Bitte ueberweisen Sie den offenen Betrag auf:\n\nKontoinhaber: Kowalski Odlewnia Sp. z o.o.\nBank: Baltic Payments UAB\nIBAN: LT838691964218464542\nBIC: BALTLT2XXXX\n\nKoennen Sie mir kurz den Zahlungstermin mitteilen?\n\nDanke und Gruss\nAnna Nowak\nDebitorenbuchhaltung\nKowalski Odlewnia Sp. z o.o.\nwww.kowalski-odlewnia.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S021\",\n \"name\": \"Kowalski Odlewnia Sp. z o.o.\",\n \"country\": \"PL\",\n \"mailDomains\": [\n  \"kowalski-odlewnia.example\"\n ],\n \"bankName\": \"Bank Wielkopolski\",\n \"lastBankChange\": \"2019-01-17\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 2
+}

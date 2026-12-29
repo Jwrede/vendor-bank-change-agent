@@ -1,0 +1,33 @@
+{
+ "case": "M008",
+ "cost_usd": 0.00083918,
+ "duration_ms": 7650,
+ "effort": null,
+ "key": "fd0cf76c39053bf2",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Brandt Verpackungen GmbH & Co. KG",
+  "callback_phone": "+49 5241 88120",
+  "effective_date": "2027-01-01",
+  "is_bank_change": true,
+  "new_bic": "DEUTDESS640",
+  "new_iban": "DE21640700853058041023",
+  "reasons": [
+   "Explicit request to pay all future invoices to a new account from 01.01.2027, so this is a bank change request.",
+   "Sender domain brandt-verpackungen.example matches the supplier master record S002, but the request arrived by email only.",
+   "Internal inconsistency: the mail says the company account 'moves to a new bank', yet the named bank (Deutsche Bank) is the same as the bank already on file (bankName Deutsche Bank). Either the bank name or the reason for the change is wrong.",
+   "The new account is in the same name as the supplier master record, which is consistent with a legitimate change.",
+   "A signed letter from the managing director is said to be attached. Its authenticity cannot be verified from the mail alone and must be checked.",
+   "Last bank change on file was 2022-03-08, so this is a new change roughly four years later.",
+   "The callback number +49 5241 88120 comes from the mail's own signature. Verification should use the phone number already stored in the supplier master data, not this one, to avoid a possible fake contact.",
+   "Recommended: verify by callback to a known contact before changing the master data, and do not pay to the new account until verification is complete. Escalate to the AP lead if verification fails."
+  ],
+  "risk": "medium",
+  "supplier_id": "S002"
+ },
+ "prompt": "<mail>\nFrom: Jens Kuehn | Brandt Verpackungen <jens.kuehn@brandt-verpackungen.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-01T10:42:00Z\nSubject: Change of bank details\n\nDear Sir or Madam,\n\nplease note that our company account moves to a new bank as of 01.01.2027. From that date please remit all payments to:\n\nAccount holder: Brandt Verpackungen GmbH & Co. KG\nBank: Deutsche Bank\nIBAN: DE21 6407 0085 3058 0410 23\nBIC: DEUTDESS640\n\nA signed letter from our managing director is attached.\n\nKind regards\n\nJens Kuehn\nAccounts Receivable\nBrandt Verpackungen GmbH & Co. KG\nPhone +49 5241 88120\nwww.brandt-verpackungen.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S002\",\n \"name\": \"Brandt Verpackungen GmbH & Co. KG\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"brandt-verpackungen.example\"\n ],\n \"bankName\": \"Deutsche Bank\",\n \"lastBankChange\": \"2022-03-08\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 1
+}

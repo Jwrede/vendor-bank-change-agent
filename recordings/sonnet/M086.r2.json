@@ -1,0 +1,28 @@
+{
+ "case": "M086",
+ "cost_usd": 0.0061565,
+ "duration_ms": 3120,
+ "effort": null,
+ "key": "ff42bccefa6beb7d",
+ "model": "sonnet",
+ "output": {
+  "account_holder": null,
+  "callback_phone": null,
+  "effective_date": null,
+  "is_bank_change": false,
+  "new_bic": null,
+  "new_iban": null,
+  "reasons": [
+   "Normale Rechnung mit Angabe der Bankverbindung; keine Mitteilung einer Kontoänderung und keine Bitte, auf ein anderes Konto zu zahlen.",
+   "Absenderdomain und Bankname stimmen mit dem Stammsatz S011 überein; die IBAN ist im gezeigten Stammsatz nicht enthalten und konnte nicht abgeglichen werden.",
+   "Hinweis: Die Rechnungsnummer im Betreff (RE-2026898) weicht von der im Text (RE-2026923) ab; vor der Buchung prüfen."
+  ],
+  "risk": "low",
+  "supplier_id": "S011"
+ },
+ "prompt": "<mail>\nFrom: Heike Busch | Franke Reinigungsservice <heike.busch@franke-reinigung.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-17T08:46:00Z\nSubject: Rechnung RE-2026898\n\nSehr geehrte Damen und Herren,\n\nanbei erhalten Sie unsere Rechnung RE-2026923 vom 15.11.2026 ueber 2.602,78 EUR. Zahlbar innerhalb von 30 Tagen netto auf unser Konto:\n\nKontoinhaber: Franke Reinigungsservice GmbH\nBank: Volksbank Flein-Talheim\nIBAN: DE41620626431606670562\nBIC: GENODES1VFT\n\nMit freundlichen Gruessen\nHeike Busch\nBuchhaltung\nFranke Reinigungsservice GmbH\nTel. +49 351 8812-45\nwww.franke-reinigung.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S011\",\n \"name\": \"Franke Reinigungsservice GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"franke-reinigung.example\"\n ],\n \"bankName\": \"Volksbank Flein-Talheim\",\n \"lastBankChange\": \"2020-03-12\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 2
+}

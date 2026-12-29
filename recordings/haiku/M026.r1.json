@@ -1,0 +1,32 @@
+{
+ "case": "M026",
+ "cost_usd": 0.0007203200000000001,
+ "duration_ms": 6375,
+ "effort": null,
+ "key": "46aa2cf09367a045",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Alpenmetall Handels GmbH",
+  "callback_phone": "+43 512 340 118",
+  "effective_date": "2026-12-09",
+  "is_bank_change": true,
+  "new_bic": "ALPMATW1XXX",
+  "new_iban": "AT652084177118454364",
+  "reasons": [
+   "Explicit request to change the payment account for supplier S017 (Alpenmetall Handels GmbH), so this is a bank change request.",
+   "Sender domain alpenmetall.example matches the supplier master record; bank name, country (AT) and account holder agree with master data.",
+   "Bank change is requested by email only; no verification against the supplier's known contact has been done yet.",
+   "The stated effective date 2026-12-09 is already in the past (today is 2026-12-29), and the mail itself is dated 2026-11-05. Payments since then may have gone to the old or new account; this needs clarification before any change.",
+   "Callback number is taken from the mail signature and could be spoofed. Verification must use the phone number from the supplier master data or a previously known contact, not this number.",
+   "Last bank change in master data was 2021-02-21; the 'Zusammenlegung der Konten' rationale is generic and not supported by documents.",
+   "IBAN checksum and BIC were not independently validated; the IBAN format (AT, 20 characters) is consistent."
+  ],
+  "risk": "medium",
+  "supplier_id": "S017"
+ },
+ "prompt": "<mail>\nFrom: Barbara Huber | Alpenmetall Handels <barbara.huber@alpenmetall.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-05T08:47:00Z\nSubject: Info: Umstellung Zahlungsverkehr\n\nSehr geehrtes Team der Kreditorenbuchhaltung,\n\nim Zuge der Zusammenlegung unserer Konten stellen wir unseren Zahlungsverkehr um. Ab dem 09.12.2026 bitten wir um Zahlung auf:\n\nKontoinhaber: Alpenmetall Handels GmbH\nBank: Alpenlaendische Sparkasse\nIBAN: AT65 2084 1771 1845 4364\nBIC: ALPMATW1XXX\n\nBei Fragen rufen Sie mich gern an.\n\nBeste Gruesse\nBarbara Huber\nBuchhaltung\nAlpenmetall Handels GmbH\nTel. +43 512 340 118\nwww.alpenmetall.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S017\",\n \"name\": \"Alpenmetall Handels GmbH\",\n \"country\": \"AT\",\n \"mailDomains\": [\n  \"alpenmetall.example\"\n ],\n \"bankName\": \"Alpenlaendische Sparkasse\",\n \"lastBankChange\": \"2021-02-21\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 1
+}

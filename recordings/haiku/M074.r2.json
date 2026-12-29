@@ -1,0 +1,32 @@
+{
+ "case": "M074",
+ "cost_usd": 0.00072719,
+ "duration_ms": 6482,
+ "effort": null,
+ "key": "b490ea683ec8a41d",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Albrecht Werkzeugbau GmbH",
+  "callback_phone": "+49 2351 66734",
+  "effective_date": null,
+  "is_bank_change": true,
+  "new_bic": "WBAGDEA1XXX",
+  "new_iban": "DE53604200204570785058",
+  "reasons": [
+   "Explicit request to pay the open amount to a different bank account (Commerzbank on master record -> Oldenburgische Landesbank), stating the old connection is no longer valid.",
+   "Sender domain albrecht-werkzeugbau.example matches the supplier master record, but the bank change came by email only and has not been verified.",
+   "Invoice reference is inconsistent: the subject cites RE-2026590 while the body cites RE-2026371.",
+   "No effective date is given, and the mail asks for the payment date, which is a pressure pattern common in payment diversion fraud.",
+   "Last bank change on the master record was 2020-05-14, so this is a recent change to a long-stable account.",
+   "The phone number in the signature (+49 2351 66734) is the one to use for callback verification, but it should be checked against the number in the supplier master data rather than trusted from this mail alone.",
+   "Recommended: hold payments to this supplier and verify the new IBAN/BIC via callback to a number from the master record before changing any data."
+  ],
+  "risk": "high",
+  "supplier_id": "S010"
+ },
+ "prompt": "<mail>\nFrom: Uwe Lorenz | Albrecht Werkzeugbau <uwe.lorenz@albrecht-werkzeugbau.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-20T15:42:00Z\nSubject: WG: Rechnung RE-2026590 - geaenderte Zahlungsdaten\n\nHallo,\n\nanbei nochmals unsere Rechnung RE-2026371. Bitte beachten Sie, dass sich unsere Bankverbindung geaendert hat; die alte Verbindung ist nicht mehr gueltig. Bitte ueberweisen Sie den offenen Betrag auf:\n\nKontoinhaber: Albrecht Werkzeugbau GmbH\nBank: Oldenburgische Landesbank AG\nIBAN: DE53 6042 0020 4570 7850 58\nBIC: WBAGDEA1XXX\n\nKoennen Sie mir kurz den Zahlungstermin mitteilen?\n\nDanke und Gruss\nUwe Lorenz\nDebitorenbuchhaltung\nAlbrecht Werkzeugbau GmbH\nTel. +49 2351 66734\nwww.albrecht-werkzeugbau.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S010\",\n \"name\": \"Albrecht Werkzeugbau GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"albrecht-werkzeugbau.example\"\n ],\n \"bankName\": \"Commerzbank\",\n \"lastBankChange\": \"2020-05-14\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 2
+}

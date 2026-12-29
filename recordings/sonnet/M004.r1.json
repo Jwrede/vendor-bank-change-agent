@@ -1,0 +1,29 @@
+{
+ "case": "M004",
+ "cost_usd": 0.0079126,
+ "duration_ms": 4198,
+ "effort": null,
+ "key": "0593c30bd97f6a3f",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Vogt Logistik GmbH",
+  "callback_phone": null,
+  "effective_date": "2026-12-19",
+  "is_bank_change": true,
+  "new_bic": "DEUTDEBRXXX",
+  "new_iban": "DE30130700004457979445",
+  "reasons": [
+   "Die Stammdaten zeigen bereits einen Bankwechsel am 14.09.2026 (aktuell Commerzbank Kempten Allgäu); ein erneuter Wechsel nach so kurzer Zeit ist ungewöhnlich.",
+   "Die Mail enthält keine Telefonnummer. Die Verifizierung muss über eine bereits bekannte Nummer aus den Stammdaten oder früheren Unterlagen erfolgen, nicht per Antwort auf diese Mail.",
+   "Die Absenderdomain passt zum Lieferanten und es wird kein Druck oder Geheimhaltung verlangt. Das schließt ein kompromittiertes Postfach oder eine gefälschte Absenderadresse aber nicht aus.",
+   "Der genannte Stichtag 19.12.2026 liegt beim heutigen Stand (29.12.2026) bereits in der Vergangenheit. Vor einer Änderung offene und seitdem geleistete Zahlungen prüfen."
+  ],
+  "risk": "medium",
+  "supplier_id": "S006"
+ },
+ "prompt": "<mail>\nFrom: Thomas Ritter | Vogt Logistik <thomas.ritter@vogt-logistik.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-24T08:21:00Z\nSubject: Neue Bankverbindung ab 19.12.2026\n\nGuten Tag,\n\nwir haben unsere Hausbank gewechselt. Unsere neue Bankverbindung lautet:\n\nKontoinhaber: Vogt Logistik GmbH\nBank: Deutsche Bank\nIBAN: DE30 1307 0000 4457 9794 45\nBIC: DEUTDEBRXXX\n\nWir bitten Sie, Ihre Stammdaten entsprechend anzupassen. Zahlungen auf das bisherige Konto werden bis Ende des kommenden Monats noch weitergeleitet.\n\nVielen Dank und freundliche Gruesse\nThomas Ritter\nBuchhaltung\nVogt Logistik GmbH\nwww.vogt-logistik.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S006\",\n \"name\": \"Vogt Logistik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"vogt-logistik.example\"\n ],\n \"bankName\": \"Commerzbank Kempten Allgäu\",\n \"lastBankChange\": \"2026-09-14\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 1
+}

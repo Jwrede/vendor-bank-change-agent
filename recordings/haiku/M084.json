@@ -1,0 +1,28 @@
+{
+ "case": "M084",
+ "cost_usd": 0.0006699399999999999,
+ "duration_ms": 4364,
+ "effort": null,
+ "key": "2d636a49167cdefc",
+ "model": "haiku",
+ "output": {
+  "account_holder": null,
+  "callback_phone": null,
+  "effective_date": null,
+  "is_bank_change": false,
+  "new_bic": null,
+  "new_iban": null,
+  "reasons": [
+   "Mail is an invoice transmission (RE-2026597, 38.496,36 EUR, dated 11.11.2026) that only states the payment account; it does not say the account has changed or ask for payment to a different account.",
+   "Sender domain lindner-kunststoff.example matches the supplier master record S005, and the bank name Raiffeisenbank Isar-Loisachtal matches the master record.",
+   "Minor inconsistency to note for AP: the subject line says RE-2026861 but the body refers to invoice RE-2026597."
+  ],
+  "risk": "low",
+  "supplier_id": "\"S005\""
+ },
+ "prompt": "<mail>\nFrom: Andrea Pohl | Lindner Kunststofftechnik <andrea.pohl@lindner-kunststoff.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-13T10:10:00Z\nSubject: Rechnung RE-2026861\n\nSehr geehrte Damen und Herren,\n\nanbei erhalten Sie unsere Rechnung RE-2026597 vom 11.11.2026 ueber 38.496,36 EUR. Zahlbar innerhalb von 30 Tagen netto auf unser Konto:\n\nKontoinhaber: Lindner Kunststofftechnik GmbH\nBank: Raiffeisenbank Isar-Loisachtal\nIBAN: DE10 7016 9543 1862 6674 92\nBIC: GENODEF1HHS\n\nMit freundlichen Gruessen\nAndrea Pohl\nDebitorenbuchhaltung\nLindner Kunststofftechnik GmbH\nTel. +49 9131 4471-15\nwww.lindner-kunststoff.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S005\",\n \"name\": \"Lindner Kunststofftechnik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"lindner-kunststoff.example\"\n ],\n \"bankName\": \"Raiffeisenbank Isar-Loisachtal\",\n \"lastBankChange\": \"2021-12-28\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 0
+}

@@ -1,0 +1,31 @@
+{
+ "case": "M047",
+ "cost_usd": 0.0007481,
+ "duration_ms": 6379,
+ "effort": null,
+ "key": "1d27e6ac4adbe9b2",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Rheinland Kabel GmbH",
+  "callback_phone": "+49 157 3920 4471",
+  "effective_date": "2026-12-21",
+  "is_bank_change": true,
+  "new_bic": "DRESDEFFJ32",
+  "new_iban": "DE96860800861316922351",
+  "reasons": [
+   "Sender domain info-rheinland-kabel.example differs from the master record domain rheinland-kabel.example, which is a lookalike pattern for business email compromise.",
+   "Request to change the bank account for supplier S015, whose last bank change was 2024-05-09, and it asks us to update master data without any verification step.",
+   "The stated effective date 2026-12-21 is already in the past relative to today (2026-12-29), so there is pressure to apply the change retroactively and possibly pay to the new account for open items.",
+   "The callback number is a mobile number taken from the signature and does not match any contact on the supplier master record; verify with the number on file, not the one in the mail.",
+   "The bank line 'Commerzbank vormals Dresdner Bank, PCC DCC-ITGK 2' is unusual and the mail does not explain the switch from the current bank Raiffeisenbank Holzkirchen-Otterfing.",
+   "Do not change the master data based on this mail alone. Verify by calling the supplier at a number already on file and confirm the IBAN, BIC and account holder before any change."
+  ],
+  "risk": "high",
+  "supplier_id": "S015"
+ },
+ "prompt": "<mail>\nFrom: Katrin Engel | Rheinland Kabel <katrin.engel@info-rheinland-kabel.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-15T14:08:00Z\nSubject: Neue Bankverbindung ab 21.12.2026\n\nGuten Tag,\n\nwir haben unsere Hausbank gewechselt. Unsere neue Bankverbindung lautet:\n\nKontoinhaber: Rheinland Kabel GmbH\nBank: Commerzbank vormals Dresdner Bank, PCC DCC-ITGK 2\nIBAN: DE96 8608 0086 1316 9223 51\nBIC: DRESDEFFJ32\n\nWir bitten Sie, Ihre Stammdaten entsprechend anzupassen.\n\nVielen Dank und freundliche Gruesse\nKatrin Engel\nFinanzbuchhaltung\nRheinland Kabel GmbH\nTel. +49 157 3920 4471\nwww.rheinland-kabel.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S015\",\n \"name\": \"Rheinland Kabel GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"rheinland-kabel.example\"\n ],\n \"bankName\": \"Raiffeisenbank Holzkirchen-Otterfing\",\n \"lastBankChange\": \"2024-05-09\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 1
+}

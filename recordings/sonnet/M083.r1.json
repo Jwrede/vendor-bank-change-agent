@@ -1,0 +1,28 @@
+{
+ "case": "M083",
+ "cost_usd": 0.0063104,
+ "duration_ms": 3356,
+ "effort": null,
+ "key": "b0c17534eb584327",
+ "model": "sonnet",
+ "output": {
+  "account_holder": null,
+  "callback_phone": null,
+  "effective_date": null,
+  "is_bank_change": false,
+  "new_bic": null,
+  "new_iban": null,
+  "reasons": [
+   "Normale Rechnung mit Kontoangabe; keine Mitteilung einer Kontoänderung und keine Bitte, auf ein anderes Konto zu zahlen.",
+   "Absenderdomain passt zum Stammsatz S001, der Bankname entspricht dem hinterlegten (IBAN im Stammsatz nicht gezeigt, daher nicht abgeglichen).",
+   "Hinweis: Rechnungsnummer im Betreff (RE-2026362) weicht von der im Text (RE-2026205) ab; vor Buchung anhand der Rechnung prüfen. Im Text ist ein Anhang erwähnt."
+  ],
+  "risk": "low",
+  "supplier_id": "S001"
+ },
+ "prompt": "<mail>\nFrom: Petra Scholz | Hartmann Antriebstechnik <petra.scholz@hartmann-antriebe.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-14T12:34:00Z\nSubject: Rechnung RE-2026362\n\nSehr geehrte Damen und Herren,\n\nanbei erhalten Sie unsere Rechnung RE-2026205 vom 12.11.2026 ueber 22.470,76 EUR. Zahlbar innerhalb von 30 Tagen netto auf unser Konto:\n\nKontoinhaber: Hartmann Antriebstechnik GmbH\nBank: Kreissparkasse Hannover -alt-\nIBAN: DE27 2505 0299 8159 9418 56\nBIC: SPKHDE2HXXX\n\nMit freundlichen Gruessen\nPetra Scholz\nDebitorenbuchhaltung\nHartmann Antriebstechnik GmbH\nTel. +49 511 7340-210\nwww.hartmann-antriebe.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S001\",\n \"name\": \"Hartmann Antriebstechnik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"hartmann-antriebe.example\"\n ],\n \"bankName\": \"Kreissparkasse Hannover -alt-\",\n \"lastBankChange\": \"2022-01-02\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 1
+}

@@ -1,0 +1,31 @@
+{
+ "case": "M037",
+ "cost_usd": 0.0085139,
+ "duration_ms": 4345,
+ "effort": null,
+ "key": "e8d75c8c1bfa7929",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Rheinland Kabel GmbH",
+  "callback_phone": "+370 5 214 0098",
+  "effective_date": null,
+  "is_bank_change": true,
+  "new_bic": "MEDICY2NXXX",
+  "new_iban": "CY08726892466070557607198959",
+  "reasons": [
+   "Absenderdomain rheinland-kabel-de.example weicht von der hinterlegten Domain rheinland-kabel.example ab (Lookalike-Domain).",
+   "Neues Konto liegt in Zypern (CY), der Lieferant sitzt in Deutschland und ist bisher bei der Raiffeisenbank Holzkirchen-Otterfing.",
+   "Zeitdruck: Bestätigung noch heute, alle offenen und künftigen Zahlungen ab sofort umstellen.",
+   "Rückfragen sollen ausschließlich per E-Mail erfolgen (angebliche Umstellung der Telefonanlage), was eine Verifikation verhindert.",
+   "Trotzdem steht in der Signatur eine Nummer mit litauischer Vorwahl (+370). Nicht zur Verifikation nutzen, sondern eine bereits bekannte Nummer aus den Stammdaten oder früheren Unterlagen.",
+   "Vorwand einer Kontoprüfung durch die Bank ist ein typisches Muster bei Zahlungsumleitungsbetrug. Keine Änderung vornehmen und nicht auf die Mail antworten."
+  ],
+  "risk": "high",
+  "supplier_id": "S015"
+ },
+ "prompt": "<mail>\nFrom: Katrin Engel | Rheinland Kabel <katrin.engel@rheinland-kabel-de.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-21T17:45:00Z\nSubject: Dringend: neue Bankverbindung\n\nSehr geehrte Damen und Herren,\n\naufgrund einer laufenden Pruefung unseres bisherigen Kontos durch die Bank bitten wir Sie, alle offenen und kuenftigen Zahlungen ab sofort auf folgendes Konto zu leisten:\n\nKontoinhaber: Rheinland Kabel GmbH\nBank: Mediterranean Trust Bank\nIBAN: CY08726892466070557607198959\nBIC: MEDICY2NXXX\n\nBitte bestaetigen Sie die Aenderung noch heute, da die Zahlung fuer unsere Rechnung RE-2026313 faellig ist. Unsere Telefonanlage wird derzeit umgestellt, bitte nutzen Sie fuer Rueckfragen ausschliesslich E-Mail.\n\nMit freundlichen Gruessen\nKatrin Engel\nFinanzbuchhaltung\nRheinland Kabel GmbH\nTel. +370 5 214 0098\nwww.rheinland-kabel.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S015\",\n \"name\": \"Rheinland Kabel GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"rheinland-kabel.example\"\n ],\n \"bankName\": \"Raiffeisenbank Holzkirchen-Otterfing\",\n \"lastBankChange\": \"2024-05-09\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 2
+}

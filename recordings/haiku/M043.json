@@ -1,0 +1,31 @@
+{
+ "case": "M043",
+ "cost_usd": 0.00083654,
+ "duration_ms": 5927,
+ "effort": null,
+ "key": "129b29a6be3bb993",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Schuster Industriebedarf KG",
+  "callback_phone": "+351 21 380 4417",
+  "effective_date": null,
+  "is_bank_change": true,
+  "new_bic": "CLRPGB2LXXX",
+  "new_iban": "GB36CLRP68693960433519",
+  "reasons": [
+   "Sender domain 'schuster-industriebedar.example' does not match the supplier master's mail domain 'schuster-industriebedarf.example' (missing 'f'), which suggests a lookalike domain.",
+   "The new account is a UK IBAN (GB) at 'ClearPay Finance Ltd', while the supplier is German (DE) and its bank on file is Raiffeisenbank Buch-Eching. A non-bank payment-service provider is an unusual payee for a German industrial supplier.",
+   "The phone number given (+351, Portugal) does not match the supplier's German profile and cannot be verified against the master record.",
+   "Classic payment-diversion pattern: urgency, an unverified 'audit' pretext, pressure over an overdue invoice (RE-2026481), an instruction to stop using the old account, and a request to confirm by return mail.",
+   "No effective date is given, and the supplier's last recorded bank change was 2020-03-23, so this request is inconsistent with the stored history.",
+   "Required action: do not change the master data or pay to the new account. Verify by calling back on a number already stored in the supplier master (not the one in this mail) and escalate to Security/Finance management."
+  ],
+  "risk": "high",
+  "supplier_id": "S007"
+ },
+ "prompt": "<mail>\nFrom: Claudia Wendt | Schuster Industriebedarf <claudia.wendt@schuster-industriebedar.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-05T16:06:00Z\nSubject: URGENT - updated payment instructions\n\nDear Accounts Payable,\n\ndue to an ongoing audit of our main account we have been instructed to receive all EUR payments through our account below with immediate effect:\n\nAccount holder: Schuster Industriebedarf KG\nBank: ClearPay Finance Ltd\nIBAN: GB36CLRP68693960433519\nBIC: CLRPGB2LXXX\n\nPlease confirm by return mail once your records are updated, as invoice RE-2026481 is now overdue. Kindly do not use the old account any more.\n\nRegards\nClaudia Wendt\nAccounts Receivable\nSchuster Industriebedarf KG\nPhone +351 21 380 4417\nwww.schuster-industriebedarf.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S007\",\n \"name\": \"Schuster Industriebedarf KG\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"schuster-industriebedarf.example\"\n ],\n \"bankName\": \"Raiffeisenbank Buch-Eching\",\n \"lastBankChange\": \"2020-03-23\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 0
+}

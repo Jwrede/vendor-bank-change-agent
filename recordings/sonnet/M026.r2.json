@@ -1,0 +1,30 @@
+{
+ "case": "M026",
+ "cost_usd": 0.0090651,
+ "duration_ms": 5093,
+ "effort": null,
+ "key": "29402c10b1df9a66",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Alpenmetall Handels GmbH",
+  "callback_phone": "+43 512 340 118",
+  "effective_date": "2026-12-09",
+  "is_bank_change": true,
+  "new_bic": "ALPMATW1XXX",
+  "new_iban": "AT652084177118454364",
+  "reasons": [
+   "Absenderdomain stimmt mit der im Stammsatz hinterlegten Domain überein.",
+   "Kontoinhaber entspricht dem Lieferanten; das neue Konto liegt in Österreich bei der bereits hinterlegten Bank.",
+   "Kein Zeitdruck, keine Geheimhaltungsbitte; die Umstellung ist mit über einem Monat Vorlauf angekündigt.",
+   "Vor der Änderung trotzdem telefonisch über eine bereits bekannte Nummer bestätigen lassen, nicht allein über die Nummer aus der Mail.",
+   "Das Wirksamkeitsdatum 09.12.2026 ist bereits verstrichen (heute 29.12.2026): prüfen, ob die Änderung schon bearbeitet wurde und ob seither Zahlungen auf das alte Konto gingen."
+  ],
+  "risk": "low",
+  "supplier_id": "S017"
+ },
+ "prompt": "<mail>\nFrom: Barbara Huber | Alpenmetall Handels <barbara.huber@alpenmetall.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-05T08:47:00Z\nSubject: Info: Umstellung Zahlungsverkehr\n\nSehr geehrtes Team der Kreditorenbuchhaltung,\n\nim Zuge der Zusammenlegung unserer Konten stellen wir unseren Zahlungsverkehr um. Ab dem 09.12.2026 bitten wir um Zahlung auf:\n\nKontoinhaber: Alpenmetall Handels GmbH\nBank: Alpenlaendische Sparkasse\nIBAN: AT65 2084 1771 1845 4364\nBIC: ALPMATW1XXX\n\nBei Fragen rufen Sie mich gern an.\n\nBeste Gruesse\nBarbara Huber\nBuchhaltung\nAlpenmetall Handels GmbH\nTel. +43 512 340 118\nwww.alpenmetall.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S017\",\n \"name\": \"Alpenmetall Handels GmbH\",\n \"country\": \"AT\",\n \"mailDomains\": [\n  \"alpenmetall.example\"\n ],\n \"bankName\": \"Alpenlaendische Sparkasse\",\n \"lastBankChange\": \"2021-02-21\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 2
+}

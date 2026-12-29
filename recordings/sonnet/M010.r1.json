@@ -1,0 +1,30 @@
+{
+ "case": "M010",
+ "cost_usd": 0.0072633,
+ "duration_ms": 3758,
+ "effort": null,
+ "key": "413c02ba6d1870d9",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Albrecht Werkzeugbau GmbH",
+  "callback_phone": "+49 2351 66734",
+  "effective_date": "2026-12-15",
+  "is_bank_change": true,
+  "new_bic": "HYVEDEMM453",
+  "new_iban": "DE81710221823472769840",
+  "reasons": [
+   "Absenderdomain stimmt mit der im Stammsatz hinterlegten Domain überein.",
+   "Kontoinhaber entspricht dem Lieferantennamen, deutsche IBAN passt zum Land des Lieferanten.",
+   "Kein Zeitdruck und keine Geheimhaltung; altes Konto leitet laut Mail vorerst weiter.",
+   "Trotzdem vor der Änderung telefonisch unter einer bereits bekannten Nummer prüfen, nicht nur unter der Nummer aus der Mail.",
+   "Datum beachten: Die Mail ist auf den 06.11.2026 datiert, der Gültigkeitstermin 15.12.2026 ist bereits verstrichen. Offene Zahlungen und Bearbeitungsstand prüfen."
+  ],
+  "risk": "low",
+  "supplier_id": "S010"
+ },
+ "prompt": "<mail>\nFrom: Uwe Lorenz | Albrecht Werkzeugbau <uwe.lorenz@albrecht-werkzeugbau.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-06T15:25:00Z\nSubject: Neue Bankverbindung ab 15.12.2026\n\nGuten Tag,\n\nwir haben unsere Hausbank gewechselt. Unsere neue Bankverbindung lautet:\n\nKontoinhaber: Albrecht Werkzeugbau GmbH\nBank: UniCredit Bank - HypoVereinsbank\nIBAN: DE81710221823472769840\nBIC: HYVEDEMM453\n\nWir bitten Sie, Ihre Stammdaten entsprechend anzupassen. Zahlungen auf das bisherige Konto werden bis Ende des kommenden Monats noch weitergeleitet.\n\nVielen Dank und freundliche Gruesse\nUwe Lorenz\nDebitorenbuchhaltung\nAlbrecht Werkzeugbau GmbH\nTel. +49 2351 66734\nwww.albrecht-werkzeugbau.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S010\",\n \"name\": \"Albrecht Werkzeugbau GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"albrecht-werkzeugbau.example\"\n ],\n \"bankName\": \"Commerzbank\",\n \"lastBankChange\": \"2020-05-14\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 1
+}

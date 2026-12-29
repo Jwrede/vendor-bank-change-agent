@@ -1,0 +1,29 @@
+{
+ "case": "M082",
+ "cost_usd": 0.00041886000000000007,
+ "duration_ms": 3178,
+ "effort": null,
+ "key": "3de7c6dd20b6e08a",
+ "model": "haiku",
+ "output": {
+  "account_holder": null,
+  "callback_phone": null,
+  "effective_date": null,
+  "is_bank_change": false,
+  "new_bic": null,
+  "new_iban": null,
+  "reasons": [
+   "Invoice transmittal only: states bank details for payment but does not say the account has changed or ask us to pay to a different account.",
+   "Sender domain weber-druck.example matches the supplier master record S009 (Weber Druck und Medien GmbH).",
+   "Stated bank name (UniCredit Bank - HypoVereinsbank) matches the master record.",
+   "Minor inconsistency to check in the invoice process: the subject refers to RE-2026154 but the body refers to invoice RE-2026441 dated 19.11.2026 for 16.703,58 EUR."
+  ],
+  "risk": "low",
+  "supplier_id": "S009"
+ },
+ "prompt": "<mail>\nFrom: Nicole Brandl | Weber Druck und Medien <nicole.brandl@weber-druck.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-21T09:33:00Z\nSubject: Rechnung RE-2026154\n\nSehr geehrte Damen und Herren,\n\nanbei erhalten Sie unsere Rechnung RE-2026441 vom 19.11.2026 ueber 16.703,58 EUR. Zahlbar innerhalb von 30 Tagen netto auf unser Konto:\n\nKontoinhaber: Weber Druck und Medien GmbH\nBank: UniCredit Bank - HypoVereinsbank\nIBAN: DE17 7332 2380 0633 3835 30\nBIC: HYVEDEMM570\n\nMit freundlichen Gruessen\nNicole Brandl\nDebitorenbuchhaltung\nWeber Druck und Medien GmbH\nTel. +49 221 4877-123\nwww.weber-druck.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S009\",\n \"name\": \"Weber Druck und Medien GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"weber-druck.example\"\n ],\n \"bankName\": \"UniCredit Bank - HypoVereinsbank\",\n \"lastBankChange\": \"2023-02-26\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 1
+}

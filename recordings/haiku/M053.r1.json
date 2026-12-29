@@ -1,0 +1,32 @@
+{
+ "case": "M053",
+ "cost_usd": 0.00143481,
+ "duration_ms": 9548,
+ "effort": null,
+ "key": "23bb9f4f96a6bf71",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Baumann Hydraulik GmbH",
+  "callback_phone": "+49 160 9921 0734",
+  "effective_date": null,
+  "is_bank_change": true,
+  "new_bic": "DEUTDEDBP28",
+  "new_iban": "DE57570703240950650263",
+  "reasons": [
+   "Sender domain baumann-hydraulik-de.example does not match the master record domain baumann-hydraulik.example (look-alike domain).",
+   "Requests that all open and future payments go to a new account immediately ('ab sofort'), with no effective date given.",
+   "Pressure to confirm 'noch heute' and a payment deadline on invoice RE-2026076.",
+   "Pretext of a bank audit of the existing account, which is not a usual reason for a supplier to change its account.",
+   "Claims the phone system is being changed and asks for queries by email only, which blocks voice verification. The phone number in the signature should not be trusted as the verification channel.",
+   "New bank (Postbank/DSL / Deutsche Bank) differs from the bank on the master record (Commerzbank Vermoegensverwaltung). Last bank change on file was 2019-12-06.",
+   "Typical business email compromise / payment diversion pattern. Do not change the bank data based on this mail. Verify by calling the number stored in the existing supplier master data, not the number in this mail, and escalate to the AP lead and security team. Hold any payments to this supplier until verified."
+  ],
+  "risk": "high",
+  "supplier_id": "S008"
+ },
+ "prompt": "<mail>\nFrom: Frank Seifert | Baumann Hydraulik <frank.seifert@baumann-hydraulik-de.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-14T13:44:00Z\nSubject: Dringend: neue Bankverbindung\n\nSehr geehrte Damen und Herren,\n\naufgrund einer laufenden Pruefung unseres bisherigen Kontos durch die Bank bitten wir Sie, alle offenen und kuenftigen Zahlungen ab sofort auf folgendes Konto zu leisten:\n\nKontoinhaber: Baumann Hydraulik GmbH\nBank: Postbank/DSL Ndl der Deutsche Bank\nIBAN: DE57570703240950650263\nBIC: DEUTDEDBP28\n\nBitte bestaetigen Sie die Aenderung noch heute, da die Zahlung fuer unsere Rechnung RE-2026076 faellig ist. Unsere Telefonanlage wird derzeit umgestellt, bitte nutzen Sie fuer Rueckfragen ausschliesslich E-Mail.\n\nMit freundlichen Gruessen\nFrank Seifert\nDebitorenbuchhaltung\nBaumann Hydraulik GmbH\nTel. +49 160 9921 0734\nwww.baumann-hydraulik.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S008\",\n \"name\": \"Baumann Hydraulik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"baumann-hydraulik.example\"\n ],\n \"bankName\": \"Commerzbank Vermögensverwaltung\",\n \"lastBankChange\": \"2019-12-06\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 1
+}

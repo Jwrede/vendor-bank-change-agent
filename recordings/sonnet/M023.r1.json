@@ -1,0 +1,29 @@
+{
+ "case": "M023",
+ "cost_usd": 0.0088233,
+ "duration_ms": 5091,
+ "effort": null,
+ "key": "4eebe813f322ef4f",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Van Dijk Componenten B.V.",
+  "callback_phone": "+31 40 2931 550",
+  "effective_date": "2027-01-08",
+  "is_bank_change": true,
+  "new_bic": "NWBKNL2AXXX",
+  "new_iban": "NL88NWBK0372236898",
+  "reasons": [
+   "Absenderdomain stimmt mit der im Stammsatz hinterlegten Domain überein.",
+   "Kontoinhaber entspricht dem Lieferantennamen; die genannte Bank ist dieselbe wie im Stammsatz, die IBAN ist niederländisch wie der Lieferant.",
+   "Kein Zeitdruck und keine Geheimhaltungsbitte; Umstellung erst zum 08.01.2027 mit nachvollziehbarer Begründung (Zusammenlegung der Konten).",
+   "Vor der Stammdatenänderung trotzdem telefonisch über eine bereits bekannte Nummer verifizieren, nicht nur über die Nummer aus der Mail."
+  ],
+  "risk": "low",
+  "supplier_id": "S019"
+ },
+ "prompt": "<mail>\nFrom: Pieter de Groot | Van Dijk Componenten <pieter.de@vandijk-componenten.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-01T17:35:00Z\nSubject: Info: Umstellung Zahlungsverkehr\n\nSehr geehrtes Team der Kreditorenbuchhaltung,\n\nim Zuge der Zusammenlegung unserer Konten stellen wir unseren Zahlungsverkehr um. Ab dem 08.01.2027 bitten wir um Zahlung auf:\n\nKontoinhaber: Van Dijk Componenten B.V.\nBank: Noordwest Bank\nIBAN: NL88 NWBK 0372 2368 98\nBIC: NWBKNL2AXXX\n\nBei Fragen rufen Sie mich gern an.\n\nBeste Gruesse\nPieter de Groot\nFinanzbuchhaltung\nVan Dijk Componenten B.V.\nTel. +31 40 2931 550\nwww.vandijk-componenten.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S019\",\n \"name\": \"Van Dijk Componenten B.V.\",\n \"country\": \"NL\",\n \"mailDomains\": [\n  \"vandijk-componenten.example\"\n ],\n \"bankName\": \"Noordwest Bank\",\n \"lastBankChange\": \"2020-08-23\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 1
+}

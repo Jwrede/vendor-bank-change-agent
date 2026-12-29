@@ -1,0 +1,31 @@
+{
+ "case": "M012",
+ "cost_usd": 0.0009657400000000001,
+ "duration_ms": 7826,
+ "effort": null,
+ "key": "88bf4b8efd51b4e9",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Nordwerk Stahlhandel GmbH",
+  "callback_phone": "+49 40 6672-300",
+  "effective_date": "2026-12-24",
+  "is_bank_change": true,
+  "new_bic": "DEUTDEDB506",
+  "new_iban": "DE75506700246518400686",
+  "reasons": [
+   "Request to change the supplier's bank account, sent by email only. Current master record bank is Sparkasse Einbeck (last change 2020-12-11); the new account is at Deutsche Bank.",
+   "Stated effective date 24.12.2026 is already in the past relative to today (2026-12-29), so payments may already have been routed or are due to be diverted; this creates urgency.",
+   "Generic rationale ('Zusammenlegung unserer Konten') with no supporting document such as a bank confirmation or signed letter.",
+   "The only callback number is taken from the mail's own signature, so it cannot independently verify the sender; verification must use the phone number stored in the supplier master data, not this one.",
+   "Sender domain nordwerk-stahl.example matches the master record, but the mail itself could still be spoofed or the supplier's mailbox compromised, so the domain match alone is not sufficient.",
+   "Recommended action: do not change the master data on this mail alone; verify by callback to a known contact from the existing master record, and apply a four-eyes check before any change or payment to the new IBAN."
+  ],
+  "risk": "high",
+  "supplier_id": "S004"
+ },
+ "prompt": "<mail>\nFrom: Martin Ehlers | Nordwerk Stahlhandel <martin.ehlers@nordwerk-stahl.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-22T12:02:00Z\nSubject: Info: Umstellung Zahlungsverkehr\n\nSehr geehrtes Team der Kreditorenbuchhaltung,\n\nim Zuge der Zusammenlegung unserer Konten stellen wir unseren Zahlungsverkehr um. Ab dem 24.12.2026 bitten wir um Zahlung auf:\n\nKontoinhaber: Nordwerk Stahlhandel GmbH\nBank: Deutsche Bank\nIBAN: DE75506700246518400686\nBIC: DEUTDEDB506\n\nBei Fragen rufen Sie mich gern an.\n\nBeste Gruesse\nMartin Ehlers\nFinanzbuchhaltung\nNordwerk Stahlhandel GmbH\nTel. +49 40 6672-300\nwww.nordwerk-stahl.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S004\",\n \"name\": \"Nordwerk Stahlhandel GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"nordwerk-stahl.example\"\n ],\n \"bankName\": \"Sparkasse Einbeck\",\n \"lastBankChange\": \"2020-12-11\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 0
+}

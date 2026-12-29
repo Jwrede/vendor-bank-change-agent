@@ -1,0 +1,30 @@
+{
+ "case": "M061",
+ "cost_usd": 0.011622299999999999,
+ "duration_ms": 4395,
+ "effort": null,
+ "key": "b49521201837adf4",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Hoffmann Elektromotoren GmbH",
+  "callback_phone": "+49 157 3920 4471",
+  "effective_date": "2026-11-25",
+  "is_bank_change": true,
+  "new_bic": "DEUTDEDKP38",
+  "new_iban": "DE03380704089088866041",
+  "reasons": [
+   "Reply-To weicht vom Absender ab und nutzt eine Lookalike-Domain (hoffmann--motoren.example mit doppeltem Bindestrich); Antworten gingen an eine fremde Adresse.",
+   "Die Lookalike-Domain gehört nicht zu den im Stammsatz hinterlegten Mail-Domains (hoffmann-motoren.example).",
+   "Bankwechsel weg von der bisherigen Raiffeisenbank Biebergrund-Petersberg zu einem Konto bei Postbank/Deutsche Bank.",
+   "Die Telefonnummer stammt aus der Mail selbst (Mobilnummer) und darf nicht zur Verifizierung genutzt werden. Rückruf nur über eine bereits bekannte Nummer aus den Stammdaten oder früheren Unterlagen.",
+   "Stammdaten nicht ändern und nicht auf diese Mail antworten, bis der Lieferant die Änderung unabhängig bestätigt hat. Falls seit dem Eingang bereits auf das neue Konto gezahlt wurde, sofort die Bank und die Verantwortlichen informieren."
+  ],
+  "risk": "high",
+  "supplier_id": "S024"
+ },
+ "prompt": "<mail>\nFrom: Daniel Wolf | Hoffmann Elektromotoren <buchhaltung@hoffmann-motoren.example>\nReply-To: Daniel Wolf <wolf.buchhaltung@hoffmann--motoren.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-09T10:07:00Z\nSubject: Neue Bankverbindung ab 25.11.2026\n\nGuten Tag,\n\nwir haben unsere Hausbank gewechselt. Unsere neue Bankverbindung lautet:\n\nKontoinhaber: Hoffmann Elektromotoren GmbH\nBank: Postbank/DSL Ndl der Deutsche Bank\nIBAN: DE03380704089088866041\nBIC: DEUTDEDKP38\n\nWir bitten Sie, Ihre Stammdaten entsprechend anzupassen.\n\nVielen Dank und freundliche Gruesse\nDaniel Wolf\nBuchhaltung\nHoffmann Elektromotoren GmbH\nTel. +49 157 3920 4471\nwww.hoffmann-motoren.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S024\",\n \"name\": \"Hoffmann Elektromotoren GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"hoffmann-motoren.example\"\n ],\n \"bankName\": \"Raiffeisenbank Biebergrund-Petersberg\",\n \"lastBankChange\": \"2021-10-08\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 0
+}

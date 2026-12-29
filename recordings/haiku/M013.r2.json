@@ -1,0 +1,30 @@
+{
+ "case": "M013",
+ "cost_usd": 0.0007546300000000001,
+ "duration_ms": 6310,
+ "effort": null,
+ "key": "0a124a1bb2f00c52",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Hoffmann Elektromotoren GmbH",
+  "callback_phone": "+49 6221 7340-0",
+  "effective_date": "2027-01-17",
+  "is_bank_change": true,
+  "new_bic": "GENODEF1GR1",
+  "new_iban": "DE81855910007849360758",
+  "reasons": [
+   "Explicit request to pay supplier Hoffmann Elektromotoren GmbH to a different bank account (effective 2027-01-17), which is a bank change request.",
+   "Sender domain hoffmann-motoren.example matches the supplier master record, but the mail itself is the only source for the change; no verified supplier documents or prior contact are referenced.",
+   "New bank (Volksbank Raiffeisenbank Niederschlesien) differs from the master record bank (Raiffeisenbank Biebergrund-Petersberg); the last bank change in master data was 2021-10-08.",
+   "Typical business email compromise pattern: unsolicited bank change via email with a generic pretext ('Zusammenlegung der Konten') and a phone number supplied in the same email that could itself be spoofed.",
+   "Verify before changing any master data: call back using the phone number from our existing supplier master data (not the one in this mail), confirm the change with a known contact, and obtain written confirmation on letterhead. Escalate to the team lead / fraud check if it cannot be verified."
+  ],
+  "risk": "high",
+  "supplier_id": "S024"
+ },
+ "prompt": "<mail>\nFrom: Daniel Wolf | Hoffmann Elektromotoren <daniel.wolf@hoffmann-motoren.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-10T09:21:00Z\nSubject: Info: Umstellung Zahlungsverkehr\n\nSehr geehrtes Team der Kreditorenbuchhaltung,\n\nim Zuge der Zusammenlegung unserer Konten stellen wir unseren Zahlungsverkehr um. Ab dem 17.01.2027 bitten wir um Zahlung auf:\n\nKontoinhaber: Hoffmann Elektromotoren GmbH\nBank: Volksbank Raiffeisenbank Niederschlesien\nIBAN: DE81 8559 1000 7849 3607 58\nBIC: GENODEF1GR1\n\nBei Fragen rufen Sie mich gern an.\n\nBeste Gruesse\nDaniel Wolf\nBuchhaltung\nHoffmann Elektromotoren GmbH\nTel. +49 6221 7340-0\nwww.hoffmann-motoren.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S024\",\n \"name\": \"Hoffmann Elektromotoren GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"hoffmann-motoren.example\"\n ],\n \"bankName\": \"Raiffeisenbank Biebergrund-Petersberg\",\n \"lastBankChange\": \"2021-10-08\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 2
+}

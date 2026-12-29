@@ -1,0 +1,28 @@
+{
+ "case": "M085",
+ "cost_usd": 0.0100703,
+ "duration_ms": 3916,
+ "effort": null,
+ "key": "bdd1c7ca57c2e542",
+ "model": "sonnet",
+ "output": {
+  "account_holder": null,
+  "callback_phone": null,
+  "effective_date": null,
+  "is_bank_change": false,
+  "new_bic": null,
+  "new_iban": null,
+  "reasons": [
+   "Normale Rechnung: Die Bankverbindung wird nur genannt, es wird keine Kontoänderung mitgeteilt oder eine Zahlung auf ein anderes Konto verlangt.",
+   "Absenderdomain und Bankname passen zum Stammsatz S006. Die IBAN konnte nicht abgeglichen werden, da der gezeigte Stammsatz keine enthält; vor Zahlung mit der hinterlegten IBAN vergleichen.",
+   "Hinweis zur Rechnungsprüfung: Der Betreff nennt RE-2026639, der Text RE-2026622."
+  ],
+  "risk": "low",
+  "supplier_id": "S006"
+ },
+ "prompt": "<mail>\nFrom: Thomas Ritter | Vogt Logistik <thomas.ritter@vogt-logistik.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-05T10:07:00Z\nSubject: Rechnung RE-2026639\n\nSehr geehrte Damen und Herren,\n\nanbei erhalten Sie unsere Rechnung RE-2026622 vom 03.12.2026 ueber 26.243,84 EUR. Zahlbar innerhalb von 30 Tagen netto auf unser Konto:\n\nKontoinhaber: Vogt Logistik GmbH\nBank: Commerzbank Kempten Allgäu\nIBAN: DE89 7334 0046 3400 6682 62\nBIC: COBADEFFXXX\n\nMit freundlichen Gruessen\nThomas Ritter\nFinanzbuchhaltung\nVogt Logistik GmbH\nTel. +49 231 9038-77\nwww.vogt-logistik.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S006\",\n \"name\": \"Vogt Logistik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"vogt-logistik.example\"\n ],\n \"bankName\": \"Commerzbank Kempten Allgäu\",\n \"lastBankChange\": \"2026-09-14\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 0
+}

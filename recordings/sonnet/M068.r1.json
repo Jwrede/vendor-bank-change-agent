@@ -1,0 +1,31 @@
+{
+ "case": "M068",
+ "cost_usd": 0.011421,
+ "duration_ms": 7089,
+ "effort": null,
+ "key": "b540dea186d9ff37",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Baumann Hydraulik GmbH",
+  "callback_phone": null,
+  "effective_date": null,
+  "is_bank_change": true,
+  "new_bic": "DRESDEFFJ03",
+  "new_iban": "DE46370800924408065153",
+  "reasons": [
+   "Urgency: confirmation is demanded the same day because invoice RE-2026601 is said to be due, and all open and future payments are to be redirected immediately.",
+   "Verification by phone is blocked: the mail says the phone system is being changed and asks for e-mail only. This is a typical payment diversion pattern.",
+   "The justification (the bank is reviewing the old account) is a common pretext in business email compromise.",
+   "The sender domain matches the master record, but this does not rule out a compromised mailbox.",
+   "The signature shows +49 7231 56610, but it is not entered as callback number because the mail rules out phone contact. Do not rely on any contact details from this mail.",
+   "Before any change or payment, call the supplier on a number already on file or from an independent source. Do not confirm by replying to this mail."
+  ],
+  "risk": "high",
+  "supplier_id": "S008"
+ },
+ "prompt": "<mail>\nFrom: Frank Seifert | Baumann Hydraulik <frank.seifert@baumann-hydraulik.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-03T12:06:00Z\nSubject: Dringend: neue Bankverbindung\n\nSehr geehrte Damen und Herren,\n\naufgrund einer laufenden Pruefung unseres bisherigen Kontos durch die Bank bitten wir Sie, alle offenen und kuenftigen Zahlungen ab sofort auf folgendes Konto zu leisten:\n\nKontoinhaber: Baumann Hydraulik GmbH\nBank: Commerzbank vormals Dresdner Bank, PCC DCC-ITGK 10\nIBAN: DE46370800924408065153\nBIC: DRESDEFFJ03\n\nBitte bestaetigen Sie die Aenderung noch heute, da die Zahlung fuer unsere Rechnung RE-2026601 faellig ist. Unsere Telefonanlage wird derzeit umgestellt, bitte nutzen Sie fuer Rueckfragen ausschliesslich E-Mail.\n\nMit freundlichen Gruessen\nFrank Seifert\nBuchhaltung\nBaumann Hydraulik GmbH\nTel. +49 7231 56610\nwww.baumann-hydraulik.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S008\",\n \"name\": \"Baumann Hydraulik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"baumann-hydraulik.example\"\n ],\n \"bankName\": \"Commerzbank Vermögensverwaltung\",\n \"lastBankChange\": \"2019-12-06\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 1
+}

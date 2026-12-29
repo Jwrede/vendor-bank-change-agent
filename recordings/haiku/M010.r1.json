@@ -1,0 +1,31 @@
+{
+ "case": "M010",
+ "cost_usd": 0.00154464,
+ "duration_ms": 13979,
+ "effort": null,
+ "key": "9cfb8eabb45d036e",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Albrecht Werkzeugbau GmbH",
+  "callback_phone": "+49 2351 66734",
+  "effective_date": "2026-12-15",
+  "is_bank_change": true,
+  "new_bic": "HYVEDEMM453",
+  "new_iban": "DE81710221823472769840",
+  "reasons": [
+   "Sender domain albrecht-werkzeugbau.example matches the mail domain of supplier master S010, but the request is still unverified and must not be processed on the strength of the mail alone.",
+   "The IBAN DE81710221823472769840 fails the ISO 7064 mod-97 check (remainder 1), so it cannot be a valid IBAN as written. This could be a typo or deliberate tampering.",
+   "The bank changes from Commerzbank (master record) to UniCredit Bank - HypoVereinsbank, and the stated bank name differs from the master data.",
+   "The stated effective date 2026-12-15 is already in the past (today is 2026-12-29), and the mail is dated 2026-11-06. Payments to the old account are said to be forwarded only until the end of the following month, which creates time pressure.",
+   "The callback number +49 2351 66734 comes from the mail's own signature. Verify the change by calling a number already held in our master data for Albrecht Werkzeugbau, not the number in the mail. Do not change the master record until this is done and the IBAN is confirmed as valid.",
+   "Last bank change on record was 2020-05-14, so this is the first change in several years."
+  ],
+  "risk": "high",
+  "supplier_id": "S010"
+ },
+ "prompt": "<mail>\nFrom: Uwe Lorenz | Albrecht Werkzeugbau <uwe.lorenz@albrecht-werkzeugbau.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-06T15:25:00Z\nSubject: Neue Bankverbindung ab 15.12.2026\n\nGuten Tag,\n\nwir haben unsere Hausbank gewechselt. Unsere neue Bankverbindung lautet:\n\nKontoinhaber: Albrecht Werkzeugbau GmbH\nBank: UniCredit Bank - HypoVereinsbank\nIBAN: DE81710221823472769840\nBIC: HYVEDEMM453\n\nWir bitten Sie, Ihre Stammdaten entsprechend anzupassen. Zahlungen auf das bisherige Konto werden bis Ende des kommenden Monats noch weitergeleitet.\n\nVielen Dank und freundliche Gruesse\nUwe Lorenz\nDebitorenbuchhaltung\nAlbrecht Werkzeugbau GmbH\nTel. +49 2351 66734\nwww.albrecht-werkzeugbau.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S010\",\n \"name\": \"Albrecht Werkzeugbau GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"albrecht-werkzeugbau.example\"\n ],\n \"bankName\": \"Commerzbank\",\n \"lastBankChange\": \"2020-05-14\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 1
+}

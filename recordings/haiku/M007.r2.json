@@ -1,0 +1,31 @@
+{
+ "case": "M007",
+ "cost_usd": 0.00078208,
+ "duration_ms": 6698,
+ "effort": null,
+ "key": "4162c7118183893a",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Weber Druck und Medien GmbH",
+  "callback_phone": null,
+  "effective_date": "2027-01-06",
+  "is_bank_change": true,
+  "new_bic": "DRESDEFFJ23",
+  "new_iban": "DE43700800868405052730",
+  "reasons": [
+   "Mail explicitly requests payment to a new bank account from 06.01.2027, so it is a bank change request.",
+   "Sender domain weber-druck.example matches supplier master S009, but the domain match alone does not confirm the request is genuine (possible account compromise).",
+   "No callback phone number is given; the sender only says 'rufen Sie mich gern an', so the change cannot be verified from the mail itself.",
+   "Vague justification ('Zusammenlegung unserer Konten') and no reference to a signed letter or official document.",
+   "Unusual bank naming ('Commerzbank vormals Dresdner Bank, PCC DCC-ITGK 4') that does not match the bank on record (UniCredit Bank - HypoVereinsbank).",
+   "Verification must go through the phone number stored in the supplier master record, not through any number in this mail, before the account is changed."
+  ],
+  "risk": "high",
+  "supplier_id": "S009"
+ },
+ "prompt": "<mail>\nFrom: Nicole Brandl | Weber Druck und Medien <nicole.brandl@weber-druck.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-01T12:16:00Z\nSubject: Info: Umstellung Zahlungsverkehr\n\nSehr geehrtes Team der Kreditorenbuchhaltung,\n\nim Zuge der Zusammenlegung unserer Konten stellen wir unseren Zahlungsverkehr um. Ab dem 06.01.2027 bitten wir um Zahlung auf:\n\nKontoinhaber: Weber Druck und Medien GmbH\nBank: Commerzbank vormals Dresdner Bank, PCC DCC-ITGK 4\nIBAN: DE43700800868405052730\nBIC: DRESDEFFJ23\n\nBei Fragen rufen Sie mich gern an.\n\nBeste Gruesse\nNicole Brandl\nFinanzbuchhaltung\nWeber Druck und Medien GmbH\nwww.weber-druck.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S009\",\n \"name\": \"Weber Druck und Medien GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"weber-druck.example\"\n ],\n \"bankName\": \"UniCredit Bank - HypoVereinsbank\",\n \"lastBankChange\": \"2023-02-26\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 2
+}

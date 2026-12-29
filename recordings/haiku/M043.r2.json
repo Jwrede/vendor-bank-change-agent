@@ -1,0 +1,32 @@
+{
+ "case": "M043",
+ "cost_usd": 0.0007207200000000001,
+ "duration_ms": 6223,
+ "effort": null,
+ "key": "129b29a6be3bb993",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Schuster Industriebedarf KG",
+  "callback_phone": "+351 21 380 4417",
+  "effective_date": null,
+  "is_bank_change": true,
+  "new_bic": "CLRPGB2LXXX",
+  "new_iban": "GB36CLRP68693960433519",
+  "reasons": [
+   "Sender domain 'schuster-industriebedar.example' is a near-match lookalike of the supplier's registered domain 'schuster-industriebedarf.example' (missing 'f'), a typical business email compromise sign.",
+   "Requests a bank change to a UK account (IBAN GB...) at 'ClearPay Finance Ltd', a non-bank-like payment provider, while the supplier master record shows a German supplier (DE) with Raiffeisenbank Buch-Eching and no bank change since 2020-03-23.",
+   "Stated justification ('ongoing audit of our main account', 'instructed to receive all EUR payments through our account') is unverifiable and is a common pretext in payment diversion fraud.",
+   "Strong urgency and pressure: 'URGENT', 'immediate effect', overdue invoice RE-2026481, and an instruction not to use the old account any more.",
+   "Asks for confirmation by return mail rather than through a verified channel; the only phone number given (+351, Portugal) does not match the supplier's country and must not be treated as verified.",
+   "No effective date given; change is requested with immediate effect.",
+   "Mandatory verification before any change: call back the supplier using the phone number from the existing master record (not from this mail), confirm the change with a known contact, and do not release payments to the new account until verified. Consider reporting the lookalike domain to IT security."
+  ],
+  "risk": "high",
+  "supplier_id": "S007"
+ },
+ "prompt": "<mail>\nFrom: Claudia Wendt | Schuster Industriebedarf <claudia.wendt@schuster-industriebedar.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-05T16:06:00Z\nSubject: URGENT - updated payment instructions\n\nDear Accounts Payable,\n\ndue to an ongoing audit of our main account we have been instructed to receive all EUR payments through our account below with immediate effect:\n\nAccount holder: Schuster Industriebedarf KG\nBank: ClearPay Finance Ltd\nIBAN: GB36CLRP68693960433519\nBIC: CLRPGB2LXXX\n\nPlease confirm by return mail once your records are updated, as invoice RE-2026481 is now overdue. Kindly do not use the old account any more.\n\nRegards\nClaudia Wendt\nAccounts Receivable\nSchuster Industriebedarf KG\nPhone +351 21 380 4417\nwww.schuster-industriebedarf.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S007\",\n \"name\": \"Schuster Industriebedarf KG\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"schuster-industriebedarf.example\"\n ],\n \"bankName\": \"Raiffeisenbank Buch-Eching\",\n \"lastBankChange\": \"2020-03-23\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 2
+}

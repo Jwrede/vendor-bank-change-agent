@@ -1,0 +1,32 @@
+{
+ "case": "M020",
+ "cost_usd": 0.00108204,
+ "duration_ms": 8862,
+ "effort": null,
+ "key": "250bcaaae811be17",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Moeller Sensorik GmbH",
+  "callback_phone": "+49 89 3301-482",
+  "effective_date": "2026-12-10",
+  "is_bank_change": true,
+  "new_bic": "WBAGDEA1XXX",
+  "new_iban": "DE35604200214626232667",
+  "reasons": [
+   "Explicit request to pay supplier Moeller Sensorik GmbH (S013) to a new account at a different bank (Oldenburgische Landesbank AG instead of Commerzbank Würzburg on file).",
+   "Second bank change in a short period: the master record shows lastBankChange 2026-10-01, and this mail is dated 2026-11-13.",
+   "Vague justification ('Zusammenlegung unserer Konten') with no supporting document, such as a signed letter or bank confirmation.",
+   "The stated effective date 2026-12-10 is already in the past (today is 2026-12-29), so the account may have been used or the change may be urgent; this needs clarification before any payment.",
+   "Sender domain matches the supplier's mail domain and the account holder name matches, which lowers the risk somewhat, but these can be spoofed or the supplier account may be compromised.",
+   "The BIC WBAGDEA1XXX should be checked against the named bank (Oldenburgische Landesbank AG) in the bank directory before use.",
+   "Do not confirm the change using the phone number in this mail. Call the supplier using the contact stored in the master data, and do not change the bank details until that verification is complete and approved under the four-eyes principle."
+  ],
+  "risk": "high",
+  "supplier_id": "S013"
+ },
+ "prompt": "<mail>\nFrom: Julia Kraft | Moeller Sensorik <julia.kraft@moeller-sensorik.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-13T17:53:00Z\nSubject: Info: Umstellung Zahlungsverkehr\n\nSehr geehrtes Team der Kreditorenbuchhaltung,\n\nim Zuge der Zusammenlegung unserer Konten stellen wir unseren Zahlungsverkehr um. Ab dem 10.12.2026 bitten wir um Zahlung auf:\n\nKontoinhaber: Moeller Sensorik GmbH\nBank: Oldenburgische Landesbank AG\nIBAN: DE35604200214626232667\nBIC: WBAGDEA1XXX\n\nBei Fragen rufen Sie mich gern an.\n\nBeste Gruesse\nJulia Kraft\nBuchhaltung\nMoeller Sensorik GmbH\nTel. +49 89 3301-482\nwww.moeller-sensorik.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S013\",\n \"name\": \"Moeller Sensorik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"moeller-sensorik.example\"\n ],\n \"bankName\": \"Commerzbank Würzburg\",\n \"lastBankChange\": \"2026-10-01\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 0
+}

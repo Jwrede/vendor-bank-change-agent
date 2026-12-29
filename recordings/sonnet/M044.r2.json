@@ -1,0 +1,31 @@
+{
+ "case": "M044",
+ "cost_usd": 0.0105437,
+ "duration_ms": 6675,
+ "effort": null,
+ "key": "e16beffdf3621d92",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Vogt Logistik GmbH",
+  "callback_phone": "+49 152 0846 2290",
+  "effective_date": null,
+  "is_bank_change": true,
+  "new_bic": "BYLADEM1EGF",
+  "new_iban": "DE29743514305382145444",
+  "reasons": [
+   "Lookalike sender domain: vogt-loglstik.example ('l' instead of 'i'), while the master record lists vogt-logistik.example. The website in the signature shows the genuine domain.",
+   "Urgency: asks for confirmation the same day and for all open and future payments to be redirected immediately.",
+   "Blocks phone verification by claiming the phone system is being switched and asking for email only.",
+   "The reason given (bank review of the old account) is a common pretext in payment diversion fraud.",
+   "New bank (Sparkasse Rottal-Inn) differs from the one on record (Commerzbank Kempten Allgäu), which was already changed on 2026-09-14, only three months before this mail.",
+   "Do not call the number in the mail (a mobile number) or reply to this address. Verify using contact details already on file, make no change and no payment to the new account, and report the mail to IT security. If money has already been sent there, contact the bank immediately."
+  ],
+  "risk": "high",
+  "supplier_id": "S006"
+ },
+ "prompt": "<mail>\nFrom: Thomas Ritter | Vogt Logistik <thomas.ritter@vogt-loglstik.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-14T15:09:00Z\nSubject: Dringend: neue Bankverbindung\n\nSehr geehrte Damen und Herren,\n\naufgrund einer laufenden Pruefung unseres bisherigen Kontos durch die Bank bitten wir Sie, alle offenen und kuenftigen Zahlungen ab sofort auf folgendes Konto zu leisten:\n\nKontoinhaber: Vogt Logistik GmbH\nBank: Sparkasse Rottal-Inn\nIBAN: DE29 7435 1430 5382 1454 44\nBIC: BYLADEM1EGF\n\nBitte bestaetigen Sie die Aenderung noch heute, da die Zahlung fuer unsere Rechnung RE-2026536 faellig ist. Unsere Telefonanlage wird derzeit umgestellt, bitte nutzen Sie fuer Rueckfragen ausschliesslich E-Mail.\n\nMit freundlichen Gruessen\nThomas Ritter\nDebitorenbuchhaltung\nVogt Logistik GmbH\nTel. +49 152 0846 2290\nwww.vogt-logistik.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S006\",\n \"name\": \"Vogt Logistik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"vogt-logistik.example\"\n ],\n \"bankName\": \"Commerzbank Kempten Allgäu\",\n \"lastBankChange\": \"2026-09-14\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 2
+}

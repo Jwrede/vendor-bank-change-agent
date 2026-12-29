@@ -1,0 +1,33 @@
+{
+ "case": "M032",
+ "cost_usd": 0.00097034,
+ "duration_ms": 7126,
+ "effort": null,
+ "key": "4a05c2063bc785b9",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Rheinland Kabel GmbH",
+  "callback_phone": "+49 211 5506-31",
+  "effective_date": "2026-12-12",
+  "is_bank_change": true,
+  "new_bic": "COBADEFFXXX",
+  "new_iban": "DE80670400855998079228",
+  "reasons": [
+   "Explicit request to change the supplier's bank account (Hausbank change), so it must be verified before master data is changed.",
+   "Sender domain rheinland-kabel.example matches the mail domain on supplier master S015, and the sender's signature matches the supplier name, which lowers the risk of a fake supplier.",
+   "Bank change is requested by email only, with no verification yet; this is the typical pattern of payment diversion fraud.",
+   "The requested effective date 2026-12-12 is already past (today is 2026-12-29), and the mail was sent 2026-11-17, so the change is overdue and the timing is unclear.",
+   "The mail says payments to the old account will still be forwarded until the end of next month, which is an unusual arrangement and should be clarified.",
+   "Master record shows bank Raiffeisenbank Holzkirchen-Otterfing and last bank change 2024-05-09; the new bank is Commerzbank, which is a different institution.",
+   "The bank line 'Commerzbank, Gf Web-K' is unclear and should be checked against the IBAN and BIC.",
+   "Recommended action: before changing S015, call back via the contact number already on file in the supplier master (not only the number in the mail) and confirm the new IBAN with a second person."
+  ],
+  "risk": "medium",
+  "supplier_id": "S015"
+ },
+ "prompt": "<mail>\nFrom: Katrin Engel | Rheinland Kabel <katrin.engel@rheinland-kabel.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-17T09:48:00Z\nSubject: Neue Bankverbindung ab 12.12.2026\n\nGuten Tag,\n\nwir haben unsere Hausbank gewechselt. Unsere neue Bankverbindung lautet:\n\nKontoinhaber: Rheinland Kabel GmbH\nBank: Commerzbank, Gf Web-K\nIBAN: DE80 6704 0085 5998 0792 28\nBIC: COBADEFFXXX\n\nWir bitten Sie, Ihre Stammdaten entsprechend anzupassen. Zahlungen auf das bisherige Konto werden bis Ende des kommenden Monats noch weitergeleitet.\n\nVielen Dank und freundliche Gruesse\nKatrin Engel\nBuchhaltung\nRheinland Kabel GmbH\nTel. +49 211 5506-31\nwww.rheinland-kabel.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S015\",\n \"name\": \"Rheinland Kabel GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"rheinland-kabel.example\"\n ],\n \"bankName\": \"Raiffeisenbank Holzkirchen-Otterfing\",\n \"lastBankChange\": \"2024-05-09\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 0
+}

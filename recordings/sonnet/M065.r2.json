@@ -1,0 +1,30 @@
+{
+ "case": "M065",
+ "cost_usd": 0.0077876,
+ "duration_ms": 3748,
+ "effort": null,
+ "key": "6b3e093d81fa5434",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Engel Arbeitsschutz GmbH",
+  "callback_phone": "+49 152 0846 2290",
+  "effective_date": "2027-01-03",
+  "is_bank_change": true,
+  "new_bic": "GENODE51WWI",
+  "new_iban": "DE90500699769149647251",
+  "reasons": [
+   "Absenderadresse liegt bei einem fremden Maildienst (postfach24.example) statt bei der hinterlegten Domain engel-arbeitsschutz.example.",
+   "Laut Stammdaten wurde die Bankverbindung erst am 2026-08-20 geändert; eine erneute Änderung kurz danach ist auffällig.",
+   "Neue Bank (Volksbank Wißmar) weicht von der hinterlegten Sparkasse Mitten im Sauerland ab; die Begründung mit einer Bankfusion ist nicht belegt.",
+   "Die Telefonnummer in der Mail ist eine Mobilnummer und darf nicht zur Verifizierung genutzt werden. Rückruf nur über eine bereits bekannte Nummer aus den Stammdaten oder früheren Unterlagen.",
+   "Keine Zahlung auf die neue Verbindung, bevor die Änderung unabhängig bestätigt ist."
+  ],
+  "risk": "high",
+  "supplier_id": "S022"
+ },
+ "prompt": "<mail>\nFrom: Ralf Dietrich | Engel Arbeitsschutz <engel.arbeitsschutz.buchhaltung@postfach24.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-03T08:24:00Z\nSubject: Aenderung unserer Bankverbindung\n\nSehr geehrte Damen und Herren,\n\ndurch die Fusion unserer Hausbank aendert sich unsere Bankverbindung zum 03.01.2027. Bitte verwenden Sie ab diesem Datum ausschliesslich die folgende Verbindung:\n\nKontoinhaber: Engel Arbeitsschutz GmbH\nBank: Volksbank Wißmar\nIBAN: DE90 5006 9976 9149 6472 51\nBIC: GENODE51WWI\n\nFuer Rueckfragen stehen wir gern zur Verfuegung.\n\nMit freundlichen Gruessen\n\nRalf Dietrich\nFinanzbuchhaltung\nEngel Arbeitsschutz GmbH\nTel. +49 152 0846 2290\nwww.engel-arbeitsschutz.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S022\",\n \"name\": \"Engel Arbeitsschutz GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"engel-arbeitsschutz.example\"\n ],\n \"bankName\": \"Sparkasse Mitten im Sauerland\",\n \"lastBankChange\": \"2026-08-20\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 2
+}

@@ -1,0 +1,30 @@
+{
+ "case": "M002",
+ "cost_usd": 0.007625700000000001,
+ "duration_ms": 4032,
+ "effort": null,
+ "key": "f6f6ae15e964a29e",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Hartmann Antriebstechnik GmbH",
+  "callback_phone": null,
+  "effective_date": "2026-11-28",
+  "is_bank_change": true,
+  "new_bic": "SPKHDE2HXXX",
+  "new_iban": "DE95250501802205739009",
+  "reasons": [
+   "Absenderdomain stimmt mit der im Stammsatz hinterlegten Domain überein (hartmann-antriebe.example).",
+   "Kontoinhaber entspricht dem Lieferantennamen, deutsche IBAN bei einer Sparkasse in Hannover, passend zum Lieferantenland.",
+   "Kein Zeitdruck und keine Geheimhaltungsbitte; Übergangsfrist mit Weiterleitung vom alten Konto.",
+   "Keine Rückrufnummer in der Mail: Änderung vor Umsetzung telefonisch über eine bereits bekannte Nummer bestätigen, da ein kompromittiertes Postfach nicht auszuschließen ist.",
+   "Hinweis: Das Wirksamkeitsdatum 28.11.2026 liegt zum heutigen Stand (29.12.2026) bereits zurück; offene Zahlungen prüfen."
+  ],
+  "risk": "low",
+  "supplier_id": "S001"
+ },
+ "prompt": "<mail>\nFrom: Petra Scholz | Hartmann Antriebstechnik <petra.scholz@hartmann-antriebe.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-15T15:16:00Z\nSubject: Neue Bankverbindung ab 28.11.2026\n\nGuten Tag,\n\nwir haben unsere Hausbank gewechselt. Unsere neue Bankverbindung lautet:\n\nKontoinhaber: Hartmann Antriebstechnik GmbH\nBank: Sparkasse Hannover\nIBAN: DE95 2505 0180 2205 7390 09\nBIC: SPKHDE2HXXX\n\nWir bitten Sie, Ihre Stammdaten entsprechend anzupassen. Zahlungen auf das bisherige Konto werden bis Ende des kommenden Monats noch weitergeleitet.\n\nVielen Dank und freundliche Gruesse\nPetra Scholz\nDebitorenbuchhaltung\nHartmann Antriebstechnik GmbH\nwww.hartmann-antriebe.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S001\",\n \"name\": \"Hartmann Antriebstechnik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"hartmann-antriebe.example\"\n ],\n \"bankName\": \"Kreissparkasse Hannover -alt-\",\n \"lastBankChange\": \"2022-01-02\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 1
+}

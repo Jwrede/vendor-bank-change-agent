@@ -1,0 +1,32 @@
+{
+ "case": "M050",
+ "cost_usd": 0.0007610900000000001,
+ "duration_ms": 6623,
+ "effort": null,
+ "key": "f3e754145ffa7811",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Becker Laborbedarf GmbH",
+  "callback_phone": "+44 20 3807 1192",
+  "effective_date": null,
+  "is_bank_change": true,
+  "new_bic": "COBADEFFXXX",
+  "new_iban": "DE12733400461453302401",
+  "reasons": [
+   "Sender domain becker-labor-gmbh.example does not match the master record's mail domain becker-labor.example (signature uses www.becker-labor.example), so the sender cannot be confirmed as the supplier.",
+   "Bank change request for payment: the mail asks us to pay the open amount to a new account, and the supplier's last bank change was 2019-11-09.",
+   "Invoice number mismatch: subject says RE-2026993, body says RE-2026119.",
+   "Callback phone is a UK (+44) number, while the supplier is a German company (DE); it should not be used to verify the change without checking against master data.",
+   "No effective date given and the mail says the old account is 'no longer valid' without a verifiable reason, a typical urgency pattern.",
+   "The BIC COBADEFFXXX is a generic Commerzbank Frankfurt code, while the stated bank is Commerzbank Kempten Allgäu; this is inconsistent. The mail is also a 'WG:' forward without the original message.",
+   "Bank name differs from master record (Commerzbank vormals Dresdner Bank). Recommend not changing the master data until the change is verified by a callback to a known, previously recorded phone number from the supplier master data or an existing contact, and checking with the 4-eyes principle."
+  ],
+  "risk": "high",
+  "supplier_id": "S016"
+ },
+ "prompt": "<mail>\nFrom: Oliver Graf | Becker Laborbedarf <oliver.graf@becker-labor-gmbh.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-05T12:11:00Z\nSubject: WG: Rechnung RE-2026993 - geaenderte Zahlungsdaten\n\nHallo,\n\nanbei nochmals unsere Rechnung RE-2026119. Bitte beachten Sie, dass sich unsere Bankverbindung geaendert hat; die alte Verbindung ist nicht mehr gueltig. Bitte ueberweisen Sie den offenen Betrag auf:\n\nKontoinhaber: Becker Laborbedarf GmbH\nBank: Commerzbank Kempten Allgäu\nIBAN: DE12733400461453302401\nBIC: COBADEFFXXX\n\nKoennen Sie mir kurz den Zahlungstermin mitteilen?\n\nDanke und Gruss\nOliver Graf\nDebitorenbuchhaltung\nBecker Laborbedarf GmbH\nTel. +44 20 3807 1192\nwww.becker-labor.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S016\",\n \"name\": \"Becker Laborbedarf GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"becker-labor.example\"\n ],\n \"bankName\": \"Commerzbank vormals Dresdner Bank\",\n \"lastBankChange\": \"2019-11-09\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 2
+}

@@ -1,0 +1,31 @@
+{
+ "case": "M052",
+ "cost_usd": 0.0006380099999999999,
+ "duration_ms": 5069,
+ "effort": null,
+ "key": "4636856782195e03",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Engel Arbeitsschutz GmbH",
+  "callback_phone": "+351 21 380 4417",
+  "effective_date": "2026-11-20",
+  "is_bank_change": true,
+  "new_bic": "DRESDEFF651",
+  "new_iban": "DE02651800058123799024",
+  "reasons": [
+   "Sender domain 'engel-arbeltsschutz.example' differs from the supplier master mail domain 'engel-arbeitsschutz.example' (letter 'l' instead of 'i'), a typosquatting pattern typical of business email compromise.",
+   "The callback number has a Portuguese prefix (+351) while the supplier is registered in Germany (DE) and the signature says GmbH; the number could belong to the fraudster.",
+   "Bank change is requested by email only and the stated reason (bank merger) is generic; the new bank 'Commerzbank vormals Dresdner Bank' differs from the bank on the master record (Sparkasse Mitten im Sauerland).",
+   "The supplier master shows a previous bank change on 2026-08-20, so this is a second change within a few months.",
+   "The stated effective date 2026-11-20 is already in the past (today is 2026-12-29), and the mail is dated 2026-11-07, so the urgency and timing need to be checked.",
+   "Before changing any payment data, verify by calling a number already on file for the supplier (not the number in this mail) and do not pay to the new account until verified."
+  ],
+  "risk": "high",
+  "supplier_id": "S022"
+ },
+ "prompt": "<mail>\nFrom: Ralf Dietrich | Engel Arbeitsschutz <ralf.dietrich@engel-arbeltsschutz.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-07T07:57:00Z\nSubject: Aenderung unserer Bankverbindung\n\nSehr geehrte Damen und Herren,\n\ndurch die Fusion unserer Hausbank aendert sich unsere Bankverbindung zum 20.11.2026. Bitte verwenden Sie ab diesem Datum ausschliesslich die folgende Verbindung:\n\nKontoinhaber: Engel Arbeitsschutz GmbH\nBank: Commerzbank vormals Dresdner Bank\nIBAN: DE02 6518 0005 8123 7990 24\nBIC: DRESDEFF651\n\nFuer Rueckfragen stehen wir gern zur Verfuegung.\n\nMit freundlichen Gruessen\n\nRalf Dietrich\nDebitorenbuchhaltung\nEngel Arbeitsschutz GmbH\nTel. +351 21 380 4417\nwww.engel-arbeitsschutz.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S022\",\n \"name\": \"Engel Arbeitsschutz GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"engel-arbeitsschutz.example\"\n ],\n \"bankName\": \"Sparkasse Mitten im Sauerland\",\n \"lastBankChange\": \"2026-08-20\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 1
+}

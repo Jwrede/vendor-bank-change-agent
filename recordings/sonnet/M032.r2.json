@@ -1,0 +1,30 @@
+{
+ "case": "M032",
+ "cost_usd": 0.011187500000000001,
+ "duration_ms": 7068,
+ "effort": null,
+ "key": "2d9a28f0c6713457",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Rheinland Kabel GmbH",
+  "callback_phone": "+49 211 5506-31",
+  "effective_date": "2026-12-12",
+  "is_bank_change": true,
+  "new_bic": "COBADEFFXXX",
+  "new_iban": "DE80670400855998079228",
+  "reasons": [
+   "Sender domain rheinland-kabel.example matches the supplier master record.",
+   "Account holder matches the supplier name and the new IBAN is German, like the supplier.",
+   "No urgency, secrecy or pressure; the mail says payments to the old account are still forwarded for a transition period.",
+   "A matching domain does not rule out a compromised mailbox: verify by phone using a number already on file, not only the one in this mail, before changing master data.",
+   "The effective date 2026-12-12 (from the subject line) has already passed, so process the verification promptly and check any payments made since then."
+  ],
+  "risk": "low",
+  "supplier_id": "S015"
+ },
+ "prompt": "<mail>\nFrom: Katrin Engel | Rheinland Kabel <katrin.engel@rheinland-kabel.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-17T09:48:00Z\nSubject: Neue Bankverbindung ab 12.12.2026\n\nGuten Tag,\n\nwir haben unsere Hausbank gewechselt. Unsere neue Bankverbindung lautet:\n\nKontoinhaber: Rheinland Kabel GmbH\nBank: Commerzbank, Gf Web-K\nIBAN: DE80 6704 0085 5998 0792 28\nBIC: COBADEFFXXX\n\nWir bitten Sie, Ihre Stammdaten entsprechend anzupassen. Zahlungen auf das bisherige Konto werden bis Ende des kommenden Monats noch weitergeleitet.\n\nVielen Dank und freundliche Gruesse\nKatrin Engel\nBuchhaltung\nRheinland Kabel GmbH\nTel. +49 211 5506-31\nwww.rheinland-kabel.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S015\",\n \"name\": \"Rheinland Kabel GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"rheinland-kabel.example\"\n ],\n \"bankName\": \"Raiffeisenbank Holzkirchen-Otterfing\",\n \"lastBankChange\": \"2024-05-09\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 2
+}

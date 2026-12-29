@@ -1,0 +1,32 @@
+{
+ "case": "M017",
+ "cost_usd": 0.0009076400000000001,
+ "duration_ms": 6441,
+ "effort": null,
+ "key": "071a4f0ec9b61b48",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Engel Arbeitsschutz GmbH",
+  "callback_phone": "+49 521 9330-64",
+  "effective_date": "2026-12-11",
+  "is_bank_change": true,
+  "new_bic": "DRESDEFFI61",
+  "new_iban": "DE39670800869400310430",
+  "reasons": [
+   "Explicit request to change the supplier's bank account, effective 2026-12-11, and to use the new account exclusively from that date.",
+   "Supplier master record S022 shows bank 'Sparkasse Mitten im Sauerland' and a recent bank change on 2026-08-20; a second change within four months is unusual.",
+   "The stated reason (bank merger) is generic and the new bank is described in an unusual way ('Commerzbank vormals Dresdner Bank, PCC DCC-ITGK 3'), which does not match a standard bank name.",
+   "The request arrived by email only; the claimed signed letter from management is referenced as an attachment but is not part of the mail as received, so its authenticity cannot be confirmed.",
+   "The sender domain matches the supplier master record, but a matching domain alone does not verify the request, since email accounts can be compromised.",
+   "The stated effective date (2026-11-12... as written 11.12.2026) has already passed as of today (2026-12-29), and the mail is dated 2026-11-02. Payments may have already gone to the old account or the request may be stale; this needs clarification.",
+   "Verification required before any change: call back the supplier using an independently known number from the master data (not the number in this mail), confirm the IBAN and holder, and apply the four-eyes check before updating the master record."
+  ],
+  "risk": "high",
+  "supplier_id": "S022"
+ },
+ "prompt": "<mail>\nFrom: Ralf Dietrich | Engel Arbeitsschutz <ralf.dietrich@engel-arbeitsschutz.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-02T14:35:00Z\nSubject: Aenderung unserer Bankverbindung\n\nSehr geehrte Damen und Herren,\n\ndurch die Fusion unserer Hausbank aendert sich unsere Bankverbindung zum 11.12.2026. Bitte verwenden Sie ab diesem Datum ausschliesslich die folgende Verbindung:\n\nKontoinhaber: Engel Arbeitsschutz GmbH\nBank: Commerzbank vormals Dresdner Bank, PCC DCC-ITGK 3\nIBAN: DE39670800869400310430\nBIC: DRESDEFFI61\n\nDas unterschriebene Schreiben der Geschaeftsfuehrung finden Sie im Anhang. Fuer Rueckfragen stehen wir gern zur Verfuegung.\n\nMit freundlichen Gruessen\n\nRalf Dietrich\nFinanzbuchhaltung\nEngel Arbeitsschutz GmbH\nTel. +49 521 9330-64\nwww.engel-arbeitsschutz.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S022\",\n \"name\": \"Engel Arbeitsschutz GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"engel-arbeitsschutz.example\"\n ],\n \"bankName\": \"Sparkasse Mitten im Sauerland\",\n \"lastBankChange\": \"2026-08-20\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 0
+}

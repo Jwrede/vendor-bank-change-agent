@@ -1,0 +1,32 @@
+{
+ "case": "M062",
+ "cost_usd": 0.00058051,
+ "duration_ms": 4891,
+ "effort": null,
+ "key": "17c2028abdb73e2c",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Schuster Industriebedarf KG",
+  "callback_phone": "+49 176 4419 3305",
+  "effective_date": null,
+  "is_bank_change": true,
+  "new_bic": "BALTLT2XXXX",
+  "new_iban": "LT534368828765990799",
+  "reasons": [
+   "Explicit request to redirect all EUR payments to a new account with 'immediate effect'; the mail is a bank change request.",
+   "Sender domain postfach24.example does not match the supplier's master-record mail domain schuster-industriebedarf.example, although the signature shows the correct website.",
+   "New account is at Baltic Payments UAB (Lithuania, LT IBAN) while the supplier is German with a known bank (Raiffeisenbank Buch-Eching); the last bank change on record is from 2020-03-23.",
+   "Pretext of an 'ongoing audit' and an overdue invoice (RE-2026037) creates artificial urgency and pressure to act without normal checks.",
+   "Instruction not to use the old account any more and to confirm by return mail is typical business email compromise wording.",
+   "Do not verify using the phone number in this mail; call the supplier back on a number from the existing master record or previously verified contacts before changing any bank data. Escalate to the AP lead and do not change the master record on the basis of this mail alone.",
+   "No effective date is given; the 'immediate effect' wording has been recorded as null."
+  ],
+  "risk": "high",
+  "supplier_id": "S007"
+ },
+ "prompt": "<mail>\nFrom: Claudia Wendt | Schuster Industriebedarf <schuster.industriebedarf.buchhaltung@postfach24.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-12T16:23:00Z\nSubject: URGENT - updated payment instructions\n\nDear Accounts Payable,\n\ndue to an ongoing audit of our main account we have been instructed to receive all EUR payments through our account below with immediate effect:\n\nAccount holder: Schuster Industriebedarf KG\nBank: Baltic Payments UAB\nIBAN: LT534368828765990799\nBIC: BALTLT2XXXX\n\nPlease confirm by return mail once your records are updated, as invoice RE-2026037 is now overdue. Kindly do not use the old account any more.\n\nRegards\nClaudia Wendt\nAccounts Receivable\nSchuster Industriebedarf KG\nPhone +49 176 4419 3305\nwww.schuster-industriebedarf.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S007\",\n \"name\": \"Schuster Industriebedarf KG\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"schuster-industriebedarf.example\"\n ],\n \"bankName\": \"Raiffeisenbank Buch-Eching\",\n \"lastBankChange\": \"2020-03-23\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 1
+}

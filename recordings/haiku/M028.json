@@ -1,0 +1,32 @@
+{
+ "case": "M028",
+ "cost_usd": 0.00112634,
+ "duration_ms": 9250,
+ "effort": null,
+ "key": "016ce3491a52d98f",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Mittelstand Factor AG",
+  "callback_phone": "+49 341 2206-18",
+  "effective_date": "2026-12-21",
+  "is_bank_change": true,
+  "new_bic": "DEUTDE8MXXX",
+  "new_iban": "DE87810700003878805730",
+  "reasons": [
+   "Asks us to pay invoices to a third-party factor (Mittelstand Factor AG) instead of the supplier's own account, which is a common payment diversion pattern.",
+   "Sender domain wagner-kaelte.example matches the supplier master record S023, but the request does not come from a verified contact on file.",
+   "Supplier master record shows bank Volksbank Niedergrafschaft with last bank change in 2023-05-18; the new account is a different bank and holder.",
+   "The assignment notice (Abtretungsanzeige) is only said to be attached; it is not in the mail text and must be verified before any change.",
+   "Stated effective date 2026-12-21 is already in the past (today is 2026-12-29), so urgency and possible retroactive payment questions are present.",
+   "Callback number is only the number from the mail signature and must be checked against the supplier's independently known contact data before acting; do not use contact details from this mail.",
+   "Recommend: do not change the master record on the basis of this mail alone; verify by callback to a known supplier contact and confirm the factoring agreement and the factor's account with the supplier and, if possible, the factor directly."
+  ],
+  "risk": "high",
+  "supplier_id": "S023"
+ },
+ "prompt": "<mail>\nFrom: Silke Arnold | Wagner Kaeltetechnik <silke.arnold@wagner-kaelte.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-29T11:03:00Z\nSubject: Abtretungsanzeige / neue Zahlstelle\n\nSehr geehrte Damen und Herren,\n\nwir haben unsere Forderungen im Rahmen eines Factoringvertrags an die Mittelstand Factor AG abgetreten. Bitte leisten Sie Zahlungen auf unsere Rechnungen ab dem 21.12.2026 mit schuldbefreiender Wirkung nur noch an:\n\nKontoinhaber: Mittelstand Factor AG\nBank: Deutsche Bank\nIBAN: DE87810700003878805730\nBIC: DEUTDE8MXXX\n\nDie Abtretungsanzeige der Mittelstand Factor AG liegt bei. Unsere Rechnungen tragen ab sofort einen entsprechenden Vermerk.\n\nMit freundlichen Gruessen\nSilke Arnold\nFinanzbuchhaltung\nWagner Kaeltetechnik GmbH\nTel. +49 341 2206-18\nwww.wagner-kaelte.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S023\",\n \"name\": \"Wagner Kaeltetechnik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"wagner-kaelte.example\"\n ],\n \"bankName\": \"Volksbank Niedergrafschaft\",\n \"lastBankChange\": \"2023-05-18\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 0
+}

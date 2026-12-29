@@ -1,0 +1,29 @@
+{
+ "case": "M046",
+ "cost_usd": 0.0110983,
+ "duration_ms": 3976,
+ "effort": null,
+ "key": "144fb584c1bc36a1",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Franke Reinigungsservice GmbH",
+  "callback_phone": "+351 21 380 4417",
+  "effective_date": "2027-01-03",
+  "is_bank_change": true,
+  "new_bic": "DRESDEFF506",
+  "new_iban": "DE76506800029151834032",
+  "reasons": [
+   "Absenderdomain frankee-reinigung.example weicht von der hinterlegten Domain franke-reinigung.example ab (zusätzliches 'e', Lookalike-Domain), während die Signatur die echte Website nennt.",
+   "Angegebene Rückrufnummer hat die Vorwahl +351 (Portugal), obwohl der Lieferant in Deutschland sitzt. Nicht zur Verifizierung verwenden, sondern eine bereits bekannte Nummer aus den Stammdaten oder früheren Belegen.",
+   "Wechsel weg von der hinterlegten Volksbank Flein-Talheim mit pauschaler Begründung 'Fusion unserer Hausbank'; die neue Bank ist als 'Commerzbank vormals Dresdner Bank' angegeben.",
+   "Empfehlung: Stammdaten nicht ändern, keine Zahlung auf das neue Konto, nicht auf die Mail antworten und den Vorfall an IT-Sicherheit bzw. Vorgesetzte melden."
+  ],
+  "risk": "high",
+  "supplier_id": "S011"
+ },
+ "prompt": "<mail>\nFrom: Heike Busch | Franke Reinigungsservice <heike.busch@frankee-reinigung.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-16T15:35:00Z\nSubject: Aenderung unserer Bankverbindung\n\nSehr geehrte Damen und Herren,\n\ndurch die Fusion unserer Hausbank aendert sich unsere Bankverbindung zum 03.01.2027. Bitte verwenden Sie ab diesem Datum ausschliesslich die folgende Verbindung:\n\nKontoinhaber: Franke Reinigungsservice GmbH\nBank: Commerzbank vormals Dresdner Bank\nIBAN: DE76 5068 0002 9151 8340 32\nBIC: DRESDEFF506\n\nFuer Rueckfragen stehen wir gern zur Verfuegung.\n\nMit freundlichen Gruessen\n\nHeike Busch\nBuchhaltung\nFranke Reinigungsservice GmbH\nTel. +351 21 380 4417\nwww.franke-reinigung.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S011\",\n \"name\": \"Franke Reinigungsservice GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"franke-reinigung.example\"\n ],\n \"bankName\": \"Volksbank Flein-Talheim\",\n \"lastBankChange\": \"2020-03-12\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 0
+}

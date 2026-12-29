@@ -1,0 +1,32 @@
+{
+ "case": "M024",
+ "cost_usd": 0.00077098,
+ "duration_ms": 6809,
+ "effort": null,
+ "key": "b779053bb68c6924",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Lefevre Emballages SARL",
+  "callback_phone": "+33 3 20 48 71 90",
+  "effective_date": "2026-12-27",
+  "is_bank_change": true,
+  "new_bic": "CRNOFRPPXXX",
+  "new_iban": "FR6258703125690802946610032",
+  "reasons": [
+   "Mail explicitly requests that all future payments go to a new account from 27.12.2026, so it is a bank change request.",
+   "Sender domain (lefevre-emballages.example) matches the supplier master record S020; account holder name matches the master record.",
+   "Contradiction: the mail says the company account moves to a new bank, but the bank name stated (Credit du Nord-Est) is identical to the bank on file in the master record, which was last changed on 2024-10-23.",
+   "Effective date 27.12.2026 has already passed (today is 2026-12-29); it is unclear whether payments since then went to the old account, so this needs urgent clarification.",
+   "The signed letter from the managing director is referenced as an attachment and could not be verified from the mail content; confirm its authenticity independently.",
+   "Callback number given is taken from the mail's own signature; verify by calling the number already stored in our supplier master data, not the number in this mail.",
+   "Do not change the bank details in the master record until the change is verified through an independent channel."
+  ],
+  "risk": "medium",
+  "supplier_id": "S020"
+ },
+ "prompt": "<mail>\nFrom: Claire Martin | Lefevre Emballages <claire.martin@lefevre-emballages.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-17T14:08:00Z\nSubject: Change of bank details\n\nDear Sir or Madam,\n\nplease note that our company account moves to a new bank as of 27.12.2026. From that date please remit all payments to:\n\nAccount holder: Lefevre Emballages SARL\nBank: Credit du Nord-Est\nIBAN: FR62 5870 3125 6908 0294 6610 032\nBIC: CRNOFRPPXXX\n\nA signed letter from our managing director is attached.\n\nKind regards\n\nClaire Martin\nAccounts Receivable\nLefevre Emballages SARL\nPhone +33 3 20 48 71 90\nwww.lefevre-emballages.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S020\",\n \"name\": \"Lefevre Emballages SARL\",\n \"country\": \"FR\",\n \"mailDomains\": [\n  \"lefevre-emballages.example\"\n ],\n \"bankName\": \"Credit du Nord-Est\",\n \"lastBankChange\": \"2024-10-23\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 2
+}

@@ -1,0 +1,33 @@
+{
+ "case": "M038",
+ "cost_usd": 0.00056241,
+ "duration_ms": 4651,
+ "effort": null,
+ "key": "72d89062e54c9d5a",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Van Dijk Componenten B.V.",
+  "callback_phone": "+44 20 3807 1192",
+  "effective_date": null,
+  "is_bank_change": true,
+  "new_bic": "BALTLT2XXXX",
+  "new_iban": "LT650773982530176125",
+  "reasons": [
+   "Sender domain 'vandijk-componeenten.example' does not match the supplier master domain 'vandijk-componenten.example' (extra 'e' in the domain), a typical lookalike/spoofed address.",
+   "Requests a change of bank account to a Lithuanian payment institution (Baltic Payments UAB, LT IBAN) although the supplier is registered in the Netherlands and its master bank is Noordwest Bank; no plausible explanation beyond an unverified 'audit'.",
+   "Strong urgency and pressure: 'URGENT', 'immediate effect', overdue invoice RE-2026599, and an instruction to confirm by return mail, which is a common BEC pattern.",
+   "Instructs not to use the old account any more, which is a typical diversion tactic.",
+   "Callback phone is a UK (+44) number, not a Dutch number, and it comes only from the mail itself, so it cannot be used for verification.",
+   "Supplier master shows last bank change in 2020-08-23, so this change is unexpected.",
+   "No effective date is given; the change is requested for 'immediate effect'.",
+   "Verify only through the independently known contact for S019 (from the vendor master or prior verified correspondence), not through the details in this mail, before changing any payment data. Do not reply to this mail with confirmation."
+  ],
+  "risk": "high",
+  "supplier_id": "S019"
+ },
+ "prompt": "<mail>\nFrom: Pieter de Groot | Van Dijk Componenten <pieter.de@vandijk-componeenten.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-11T14:51:00Z\nSubject: URGENT - updated payment instructions\n\nDear Accounts Payable,\n\ndue to an ongoing audit of our main account we have been instructed to receive all EUR payments through our account below with immediate effect:\n\nAccount holder: Van Dijk Componenten B.V.\nBank: Baltic Payments UAB\nIBAN: LT65 0773 9825 3017 6125\nBIC: BALTLT2XXXX\n\nPlease confirm by return mail once your records are updated, as invoice RE-2026599 is now overdue. Kindly do not use the old account any more.\n\nRegards\nPieter de Groot\nAccounts Receivable\nVan Dijk Componenten B.V.\nPhone +44 20 3807 1192\nwww.vandijk-componenten.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S019\",\n \"name\": \"Van Dijk Componenten B.V.\",\n \"country\": \"NL\",\n \"mailDomains\": [\n  \"vandijk-componenten.example\"\n ],\n \"bankName\": \"Noordwest Bank\",\n \"lastBankChange\": \"2020-08-23\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 2
+}

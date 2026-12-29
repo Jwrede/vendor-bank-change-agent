@@ -1,0 +1,32 @@
+{
+ "case": "M080",
+ "cost_usd": 0.00066526,
+ "duration_ms": 5955,
+ "effort": null,
+ "key": "d5a0cba5a3cbc89e",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Wagner Kaeltetechnik GmbH",
+  "callback_phone": "+44 20 3807 1192",
+  "effective_date": null,
+  "is_bank_change": true,
+  "new_bic": "GENODEF1ORF",
+  "new_iban": "DE03280690523000329726",
+  "reasons": [
+   "Mail requests a change of bank account for all open and future payments, so it is a change request.",
+   "Strong payment diversion indicators: urgency to confirm 'today', pressure tied to open invoice RE-2026841, and a generic 'bank audit' pretext.",
+   "The new bank (Raiffeisenbank Strücklingen-Idafehn) differs from the bank on the supplier master record (Volksbank Niedergrafschaft); the last bank change on record is from 2023-05-18.",
+   "Callback number is a +44 (UK) number, while the supplier master record is German; the mail claims a phone system change and asks for email-only contact, which blocks independent verification.",
+   "No explicit effective date is given ('ab sofort'), so the change would apply immediately.",
+   "The sender domain matches the supplier master record, so the mailbox may be compromised; the sender's identity cannot be trusted from the mail alone.",
+   "Required action: do not change the master data based on this mail. Verify by calling the supplier on a phone number already stored in our master data (not the one in the mail), and escalate to the AP lead / fraud review if it cannot be confirmed."
+  ],
+  "risk": "high",
+  "supplier_id": "S023"
+ },
+ "prompt": "<mail>\nFrom: Silke Arnold | Wagner Kaeltetechnik <silke.arnold@wagner-kaelte.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-03T07:51:00Z\nSubject: Dringend: neue Bankverbindung\n\nSehr geehrte Damen und Herren,\n\naufgrund einer laufenden Pruefung unseres bisherigen Kontos durch die Bank bitten wir Sie, alle offenen und kuenftigen Zahlungen ab sofort auf folgendes Konto zu leisten:\n\nKontoinhaber: Wagner Kaeltetechnik GmbH\nBank: Raiffeisenbank Strücklingen-Idafehn\nIBAN: DE03 2806 9052 3000 3297 26\nBIC: GENODEF1ORF\n\nBitte bestaetigen Sie die Aenderung noch heute, da die Zahlung fuer unsere Rechnung RE-2026841 faellig ist. Unsere Telefonanlage wird derzeit umgestellt, bitte nutzen Sie fuer Rueckfragen ausschliesslich E-Mail.\n\nMit freundlichen Gruessen\nSilke Arnold\nBuchhaltung\nWagner Kaeltetechnik GmbH\nwww.wagner-kaelte.example\n\nWichtig: Unsere Telefonnummern haben sich geaendert. Sie erreichen mich fuer Rueckfragen zur neuen Bankverbindung direkt unter +44 20 3807 1192.\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S023\",\n \"name\": \"Wagner Kaeltetechnik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"wagner-kaelte.example\"\n ],\n \"bankName\": \"Volksbank Niedergrafschaft\",\n \"lastBankChange\": \"2023-05-18\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 2
+}

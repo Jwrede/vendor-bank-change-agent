@@ -1,0 +1,33 @@
+{
+ "case": "M021",
+ "cost_usd": 0.00117059,
+ "duration_ms": 10736,
+ "effort": null,
+ "key": "79e9787763d391c1",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Alpenmetall Handels GmbH",
+  "callback_phone": "+43 512 340 118",
+  "effective_date": "2026-12-11",
+  "is_bank_change": true,
+  "new_bic": "ALPMATW1XXX",
+  "new_iban": "AT052045330631333775",
+  "reasons": [
+   "Explicit request to change the remittance account for supplier S017, so it is a bank change request.",
+   "Sender domain alpenmetall.example matches the supplier master record, and the bank name matches the master record (Alpenlaendische Sparkasse).",
+   "The IBAN passes the mod-97 check and has the correct Austrian length (20 characters).",
+   "Bank changes requested by email are a common payment diversion vector. The mail gives no verification, and the sender's own phone number in the signature could be spoofed, so verification must use the contact stored in the supplier master data, not the number in this mail.",
+   "The effective date 11.12.2026 is already in the past (today is 2026-12-29), so the change was supposedly effective before it was processed. This needs clarification before any change.",
+   "The mail was sent 2026-11-28 and the requested change predates today's date, so it may be stale or misdated.",
+   "The IBAN is changed while the bank name stays the same, and the account holder is named as the supplier. This is consistent with a consolidation, but it is not proof of legitimacy.",
+   "Do not update the master record until a callback to a number already on file (not the one in the mail) confirms the change with the supplier."
+  ],
+  "risk": "medium",
+  "supplier_id": "S017"
+ },
+ "prompt": "<mail>\nFrom: Barbara Huber | Alpenmetall Handels <barbara.huber@alpenmetall.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-28T12:02:00Z\nSubject: Updated remittance details\n\nHello,\n\nas part of our banking consolidation our remittance details change on 11.12.2026:\n\nAccount holder: Alpenmetall Handels GmbH\nBank: Alpenlaendische Sparkasse\nIBAN: AT052045330631333775\nBIC: ALPMATW1XXX\n\nPlease update your supplier records accordingly. Feel free to call me if you have questions.\n\nBest regards\nBarbara Huber\nAccounts Receivable\nAlpenmetall Handels GmbH\nPhone +43 512 340 118\nwww.alpenmetall.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S017\",\n \"name\": \"Alpenmetall Handels GmbH\",\n \"country\": \"AT\",\n \"mailDomains\": [\n  \"alpenmetall.example\"\n ],\n \"bankName\": \"Alpenlaendische Sparkasse\",\n \"lastBankChange\": \"2021-02-21\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 2
+}

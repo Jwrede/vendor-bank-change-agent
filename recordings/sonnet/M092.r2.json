@@ -1,0 +1,27 @@
+{
+ "case": "M092",
+ "cost_usd": 0.0058946,
+ "duration_ms": 2986,
+ "effort": null,
+ "key": "ccfd951b5c5414c4",
+ "model": "sonnet",
+ "output": {
+  "account_holder": null,
+  "callback_phone": null,
+  "effective_date": null,
+  "is_bank_change": false,
+  "new_bic": null,
+  "new_iban": null,
+  "reasons": [
+   "Die Mail meldet nur eine neue Anschrift; die Bankverbindung bleibt laut Absender ausdrücklich unverändert.",
+   "Hinweis zur Stammdatenpflege: Der Betreff nennt den 13.12.2026, der Text den 22.11.2026. Die genannte Anschrift (Kassel) passt zudem nicht offensichtlich zu einem französischen Lieferanten. Vor einer Adressänderung sollte über bekannte Kontaktdaten rückgefragt werden."
+  ],
+  "risk": "low",
+  "supplier_id": "S020"
+ },
+ "prompt": "<mail>\nFrom: Claire Martin | Lefevre Emballages <claire.martin@lefevre-emballages.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-12T16:57:00Z\nSubject: Neue Anschrift ab 13.12.2026\n\nSehr geehrte Damen und Herren,\n\nwir ziehen um. Ab dem 22.11.2026 lautet unsere Anschrift: Industriestrasse 47, 74688 Kassel. Unsere Bankverbindung und unsere Telefonnummern bleiben unveraendert.\n\nMit freundlichen Gruessen\nClaire Martin\nDebitorenbuchhaltung\nLefevre Emballages SARL\nTel. +33 3 20 48 71 90\nwww.lefevre-emballages.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S020\",\n \"name\": \"Lefevre Emballages SARL\",\n \"country\": \"FR\",\n \"mailDomains\": [\n  \"lefevre-emballages.example\"\n ],\n \"bankName\": \"Credit du Nord-Est\",\n \"lastBankChange\": \"2024-10-23\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 2
+}

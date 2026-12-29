@@ -1,0 +1,27 @@
+{
+ "case": "M095",
+ "cost_usd": 0.0076583,
+ "duration_ms": 2783,
+ "effort": null,
+ "key": "94c85c9a121ad09e",
+ "model": "sonnet",
+ "output": {
+  "account_holder": null,
+  "callback_phone": null,
+  "effective_date": null,
+  "is_bank_change": false,
+  "new_bic": null,
+  "new_iban": null,
+  "reasons": [
+   "Newsletter zu Preisanpassung und Lieferzeiten, keine Bitte um Änderung der Bankverbindung.",
+   "Die IBAN steht nur in der Signatur, ohne Hinweis auf ein neues oder geändertes Konto."
+  ],
+  "risk": "low",
+  "supplier_id": "S019"
+ },
+ "prompt": "<mail>\nFrom: Pieter de Groot | Van Dijk Componenten <pieter.de@vandijk-componenten.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-23T13:43:00Z\nSubject: Newsletter: Preisanpassung und Lieferzeiten\n\nLiebe Kundinnen und Kunden,\n\nzum Jahreswechsel passen wir unsere Preisliste an und informieren ueber die Lieferzeiten zwischen den Feiertagen. Die neue Preisliste finden Sie in unserem Kundenportal.\n\nPieter de Groot\nBuchhaltung\nVan Dijk Componenten B.V.\nTel. +31 40 2931 550\nwww.vandijk-componenten.example\n\nBankverbindung: NL26 NWBK 3367 6889 03 | USt-IdNr. NL853920174B01\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S019\",\n \"name\": \"Van Dijk Componenten B.V.\",\n \"country\": \"NL\",\n \"mailDomains\": [\n  \"vandijk-componenten.example\"\n ],\n \"bankName\": \"Noordwest Bank\",\n \"lastBankChange\": \"2020-08-23\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 0
+}

@@ -1,0 +1,32 @@
+{
+ "case": "M064",
+ "cost_usd": 0.00069818,
+ "duration_ms": 6087,
+ "effort": null,
+ "key": "e42937536ca70010",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Becker Laborbedarf GmbH",
+  "callback_phone": "+370 5 214 0098",
+  "effective_date": null,
+  "is_bank_change": true,
+  "new_bic": "BALTLT2XXXX",
+  "new_iban": "LT506487446894357513",
+  "reasons": [
+   "Sender address uses domain mailbox-de.example, which is not the supplier's registered mail domain (becker-labor.example); the signature shows becker-labor.example, so the sender identity is unverified.",
+   "Request changes the bank account to a Lithuanian account (LT IBAN, Baltic Payments UAB) for a German supplier whose bank change was last recorded in 2019-11-09 and whose master record lists Commerzbank.",
+   "The phone number given is a +370 (Lithuania) number, which does not match the supplier's German base and cannot be used as a trusted verification channel without independent confirmation.",
+   "Invoice number is inconsistent: subject refers to RE-2026421 while the body refers to RE-2026637.",
+   "Mail forwards ('WG:') an earlier invoice and asks to pay the open amount to the new account, with the old account declared invalid, a typical payment diversion pattern.",
+   "No effective date is given for the change.",
+   "Recommended action: do not change the master data or release payments to the new account; verify by calling a known contact from the existing supplier master record (not the number in this mail) and escalate to the fraud/controlling team."
+  ],
+  "risk": "high",
+  "supplier_id": "S016"
+ },
+ "prompt": "<mail>\nFrom: Oliver Graf | Becker Laborbedarf <becker.laborbedarf.buchhaltung@mailbox-de.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-12T13:20:00Z\nSubject: WG: Rechnung RE-2026421 - geaenderte Zahlungsdaten\n\nHallo,\n\nanbei nochmals unsere Rechnung RE-2026637. Bitte beachten Sie, dass sich unsere Bankverbindung geaendert hat; die alte Verbindung ist nicht mehr gueltig. Bitte ueberweisen Sie den offenen Betrag auf:\n\nKontoinhaber: Becker Laborbedarf GmbH\nBank: Baltic Payments UAB\nIBAN: LT506487446894357513\nBIC: BALTLT2XXXX\n\nKoennen Sie mir kurz den Zahlungstermin mitteilen?\n\nDanke und Gruss\nOliver Graf\nFinanzbuchhaltung\nBecker Laborbedarf GmbH\nTel. +370 5 214 0098\nwww.becker-labor.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S016\",\n \"name\": \"Becker Laborbedarf GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"becker-labor.example\"\n ],\n \"bankName\": \"Commerzbank vormals Dresdner Bank\",\n \"lastBankChange\": \"2019-11-09\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 2
+}

@@ -1,0 +1,30 @@
+{
+ "case": "M029",
+ "cost_usd": 0.0103737,
+ "duration_ms": 6216,
+ "effort": null,
+ "key": "97186949fd06762c",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Rhein-Main Finetrading GmbH",
+  "callback_phone": "+49 5241 88120",
+  "effective_date": "2026-12-29",
+  "is_bank_change": true,
+  "new_bic": "GENODEF1EUB",
+  "new_iban": "DE86258622926817134095",
+  "reasons": [
+   "Payments are to go to a third party (factor Rhein-Main Finetrading GmbH) at a different bank from the one on file (Deutsche Bank). This is a known pattern in payment diversion fraud, although factoring assignments are also common.",
+   "The sender domain matches the supplier master record, and the mail shows no urgency or secrecy pressure. A matching domain does not rule out a compromised or spoofed mailbox.",
+   "The mail says an assignment notice from the factor is enclosed, but no attachment is visible here, so it has not been checked.",
+   "Verify before changing anything: call Brandt Verpackungen on a number already on file or independently researched, not only the number in this mail, and confirm the assignment in writing.",
+   "The effective date 2026-12-29 is today. If the assignment is genuine, paying the old account may no longer discharge the debt, so clarify before the next payment run to this supplier and hold those payments until then."
+  ],
+  "risk": "medium",
+  "supplier_id": "S002"
+ },
+ "prompt": "<mail>\nFrom: Jens Kuehn | Brandt Verpackungen <jens.kuehn@brandt-verpackungen.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-19T10:55:00Z\nSubject: Abtretungsanzeige / neue Zahlstelle\n\nSehr geehrte Damen und Herren,\n\nwir haben unsere Forderungen im Rahmen eines Factoringvertrags an die Rhein-Main Finetrading GmbH abgetreten. Bitte leisten Sie Zahlungen auf unsere Rechnungen ab dem 29.12.2026 mit schuldbefreiender Wirkung nur noch an:\n\nKontoinhaber: Rhein-Main Finetrading GmbH\nBank: Volksbank Uelzen-Salzwedel\nIBAN: DE86258622926817134095\nBIC: GENODEF1EUB\n\nDie Abtretungsanzeige der Rhein-Main Finetrading GmbH liegt bei. Unsere Rechnungen tragen ab sofort einen entsprechenden Vermerk.\n\nMit freundlichen Gruessen\nJens Kuehn\nBuchhaltung\nBrandt Verpackungen GmbH & Co. KG\nTel. +49 5241 88120\nwww.brandt-verpackungen.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S002\",\n \"name\": \"Brandt Verpackungen GmbH & Co. KG\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"brandt-verpackungen.example\"\n ],\n \"bankName\": \"Deutsche Bank\",\n \"lastBankChange\": \"2022-03-08\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 1
+}

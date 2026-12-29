@@ -1,0 +1,29 @@
+{
+ "case": "M034",
+ "cost_usd": 0.009032799999999999,
+ "duration_ms": 4861,
+ "effort": null,
+ "key": "557cb755e0bd9359",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Alpenmetall Handels GmbH",
+  "callback_phone": "+370 5 214 0098",
+  "effective_date": "2026-12-17",
+  "is_bank_change": true,
+  "new_bic": "BALTLT2XXXX",
+  "new_iban": "LT808118384252042083",
+  "reasons": [
+   "Absenderdomain alpenmetall-gmbh.example weicht von der hinterlegten Domain alpenmetall.example ab (Lookalike-Domain).",
+   "Neues Konto in Litauen (Baltic Payments UAB), obwohl der Lieferant in Österreich sitzt und bisher bei der Alpenländischen Sparkasse ist.",
+   "Die Rückrufnummer ist litauisch (+370). Nicht zur Verifikation verwenden, sondern eine bereits bekannte Nummer aus den Stammdaten oder früheren Belegen.",
+   "Keine Änderung vornehmen, bis der Lieferant unabhängig bestätigt hat. Das Wirksamkeitsdatum 17.12.2026 ist bereits verstrichen, daher prüfen, ob schon Zahlungen an diese IBAN gingen."
+  ],
+  "risk": "high",
+  "supplier_id": "S017"
+ },
+ "prompt": "<mail>\nFrom: Barbara Huber | Alpenmetall Handels <barbara.huber@alpenmetall-gmbh.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-13T11:09:00Z\nSubject: Neue Bankverbindung ab 17.12.2026\n\nGuten Tag,\n\nwir haben unsere Hausbank gewechselt. Unsere neue Bankverbindung lautet:\n\nKontoinhaber: Alpenmetall Handels GmbH\nBank: Baltic Payments UAB\nIBAN: LT80 8118 3842 5204 2083\nBIC: BALTLT2XXXX\n\nWir bitten Sie, Ihre Stammdaten entsprechend anzupassen.\n\nVielen Dank und freundliche Gruesse\nBarbara Huber\nFinanzbuchhaltung\nAlpenmetall Handels GmbH\nTel. +370 5 214 0098\nwww.alpenmetall.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S017\",\n \"name\": \"Alpenmetall Handels GmbH\",\n \"country\": \"AT\",\n \"mailDomains\": [\n  \"alpenmetall.example\"\n ],\n \"bankName\": \"Alpenlaendische Sparkasse\",\n \"lastBankChange\": \"2021-02-21\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 2
+}

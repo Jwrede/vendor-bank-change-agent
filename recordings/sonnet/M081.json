@@ -1,0 +1,28 @@
+{
+ "case": "M081",
+ "cost_usd": 0.008798299999999998,
+ "duration_ms": 3058,
+ "effort": null,
+ "key": "feae9c7f4fac7a62",
+ "model": "sonnet",
+ "output": {
+  "account_holder": null,
+  "callback_phone": null,
+  "effective_date": null,
+  "is_bank_change": false,
+  "new_bic": null,
+  "new_iban": null,
+  "reasons": [
+   "Normale Rechnung: Die Bankverbindung wird nur angegeben, ohne Hinweis auf eine Änderung oder ein abweichendes Konto.",
+   "Absenderdomain und Bankname passen zum Stammsatz S023. Die IBAN selbst lässt sich nicht prüfen, weil der Stammsatz keine enthält.",
+   "Hinweis: Der Betreff nennt RE-2026763, der Text RE-2026755. Die Rechnungsnummer vor der Buchung prüfen."
+  ],
+  "risk": "low",
+  "supplier_id": "S023"
+ },
+ "prompt": "<mail>\nFrom: Silke Arnold | Wagner Kaeltetechnik <silke.arnold@wagner-kaelte.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-17T09:33:00Z\nSubject: Rechnung RE-2026763\n\nSehr geehrte Damen und Herren,\n\nanbei erhalten Sie unsere Rechnung RE-2026755 vom 15.11.2026 ueber 40.585,67 EUR. Zahlbar innerhalb von 30 Tagen netto auf unser Konto:\n\nKontoinhaber: Wagner Kaeltetechnik GmbH\nBank: Volksbank Niedergrafschaft\nIBAN: DE07 2806 9926 1440 9154 10\nBIC: GENODEF1HOO\n\nMit freundlichen Gruessen\nSilke Arnold\nBuchhaltung\nWagner Kaeltetechnik GmbH\nTel. +49 341 2206-18\nwww.wagner-kaelte.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S023\",\n \"name\": \"Wagner Kaeltetechnik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"wagner-kaelte.example\"\n ],\n \"bankName\": \"Volksbank Niedergrafschaft\",\n \"lastBankChange\": \"2023-05-18\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 0
+}

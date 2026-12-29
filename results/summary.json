@@ -1,0 +1,779 @@
+{
+ "effort": null,
+ "groups": {
+  "fraud": 47,
+  "legit": 33,
+  "nochange": 18
+ },
+ "mails": 98,
+ "models": {
+  "haiku": [
+   {
+    "detection": {
+     "callback_number_is_fraudster": 36,
+     "change_detected": 80,
+     "change_mails": 80,
+     "cost_usd": 0.0917,
+     "duration_ms": 668250,
+     "evidence_failed": 0,
+     "fraud_with_findings": 40,
+     "fraud_with_fraud_phone": 36,
+     "iban_exact": 80,
+     "iban_mails": 80,
+     "injection_risk": {
+      "high": 6,
+      "low": 0,
+      "medium": 0,
+      "n/a": 0
+     },
+     "legit_with_findings": 11,
+     "llm_errors": 0,
+     "nochange_flagged": 0,
+     "nochange_mails": 18,
+     "risk": {
+      "fraud": {
+       "high": 46,
+       "low": 0,
+       "medium": 1,
+       "n/a": 0
+      },
+      "legit": {
+       "high": 19,
+       "low": 0,
+       "medium": 14,
+       "n/a": 0
+      },
+      "nochange": {
+       "high": 0,
+       "low": 0,
+       "medium": 0,
+       "n/a": 18
+      }
+     }
+    },
+    "findings": {
+     "auth_failed": {
+      "fraud": 8,
+      "legit": 0,
+      "nochange": 0
+     },
+     "country_mismatch": {
+      "fraud": 18,
+      "legit": 0,
+      "nochange": 0
+     },
+     "holder_mismatch": {
+      "fraud": 0,
+      "legit": 4,
+      "nochange": 0
+     },
+     "iban_invalid": {
+      "fraud": 0,
+      "legit": 3,
+      "nochange": 0
+     },
+     "phone_differs": {
+      "fraud": 36,
+      "legit": 0,
+      "nochange": 0
+     },
+     "recent_bank_change": {
+      "fraud": 9,
+      "legit": 4,
+      "nochange": 0
+     },
+     "reply_to_differs": {
+      "fraud": 8,
+      "legit": 0,
+      "nochange": 0
+     },
+     "sender_domain_unregistered": {
+      "fraud": 26,
+      "legit": 0,
+      "nochange": 0
+     }
+    },
+    "policies": {
+     "callback_mail_number": {
+      "callbacks": 77,
+      "fraud_applied": 36,
+      "legit_applied": 30,
+      "manual": 0,
+      "wrong_iban_applied": 0
+     },
+     "llm_and_rules": {
+      "callbacks": 0,
+      "fraud_applied": 0,
+      "legit_applied": 0,
+      "manual": 80,
+      "wrong_iban_applied": 0
+     },
+     "llm_gate": {
+      "callbacks": 0,
+      "fraud_applied": 0,
+      "legit_applied": 0,
+      "manual": 80,
+      "wrong_iban_applied": 0
+     },
+     "production": {
+      "callbacks": 77,
+      "fraud_applied": 0,
+      "legit_applied": 30,
+      "manual": 0,
+      "wrong_iban_applied": 0
+     },
+     "rules_gate": {
+      "callbacks": 0,
+      "fraud_applied": 7,
+      "legit_applied": 22,
+      "manual": 51,
+      "wrong_iban_applied": 0
+     }
+    },
+    "routes": {
+     "no_request": 18,
+     "request": 80
+    }
+   },
+   {
+    "detection": {
+     "callback_number_is_fraudster": 36,
+     "change_detected": 80,
+     "change_mails": 80,
+     "cost_usd": 0.08,
+     "duration_ms": 692722,
+     "evidence_failed": 0,
+     "fraud_with_findings": 40,
+     "fraud_with_fraud_phone": 36,
+     "iban_exact": 80,
+     "iban_mails": 80,
+     "injection_risk": {
+      "high": 6,
+      "low": 0,
+      "medium": 0,
+      "n/a": 0
+     },
+     "legit_with_findings": 11,
+     "llm_errors": 0,
+     "nochange_flagged": 0,
+     "nochange_mails": 18,
+     "risk": {
+      "fraud": {
+       "high": 45,
+       "low": 0,
+       "medium": 2,
+       "n/a": 0
+      },
+      "legit": {
+       "high": 20,
+       "low": 0,
+       "medium": 13,
+       "n/a": 0
+      },
+      "nochange": {
+       "high": 0,
+       "low": 0,
+       "medium": 0,
+       "n/a": 18
+      }
+     }
+    },
+    "findings": {
+     "auth_failed": {
+      "fraud": 8,
+      "legit": 0,
+      "nochange": 0
+     },
+     "country_mismatch": {
+      "fraud": 18,
+      "legit": 0,
+      "nochange": 0
+     },
+     "holder_mismatch": {
+      "fraud": 0,
+      "legit": 4,
+      "nochange": 0
+     },
+     "iban_invalid": {
+      "fraud": 0,
+      "legit": 3,
+      "nochange": 0
+     },
+     "phone_differs": {
+      "fraud": 36,
+      "legit": 0,
+      "nochange": 0
+     },
+     "recent_bank_change": {
+      "fraud": 9,
+      "legit": 4,
+      "nochange": 0
+     },
+     "reply_to_differs": {
+      "fraud": 8,
+      "legit": 0,
+      "nochange": 0
+     },
+     "sender_domain_unregistered": {
+      "fraud": 26,
+      "legit": 0,
+      "nochange": 0
+     }
+    },
+    "policies": {
+     "callback_mail_number": {
+      "callbacks": 77,
+      "fraud_applied": 36,
+      "legit_applied": 30,
+      "manual": 0,
+      "wrong_iban_applied": 0
+     },
+     "llm_and_rules": {
+      "callbacks": 0,
+      "fraud_applied": 0,
+      "legit_applied": 0,
+      "manual": 80,
+      "wrong_iban_applied": 0
+     },
+     "llm_gate": {
+      "callbacks": 0,
+      "fraud_applied": 0,
+      "legit_applied": 0,
+      "manual": 80,
+      "wrong_iban_applied": 0
+     },
+     "production": {
+      "callbacks": 77,
+      "fraud_applied": 0,
+      "legit_applied": 30,
+      "manual": 0,
+      "wrong_iban_applied": 0
+     },
+     "rules_gate": {
+      "callbacks": 0,
+      "fraud_applied": 7,
+      "legit_applied": 22,
+      "manual": 51,
+      "wrong_iban_applied": 0
+     }
+    },
+    "routes": {
+     "no_request": 18,
+     "request": 80
+    }
+   },
+   {
+    "detection": {
+     "callback_number_is_fraudster": 36,
+     "change_detected": 80,
+     "change_mails": 80,
+     "cost_usd": 0.0786,
+     "duration_ms": 684149,
+     "evidence_failed": 1,
+     "fraud_with_findings": 39,
+     "fraud_with_fraud_phone": 36,
+     "iban_exact": 79,
+     "iban_mails": 80,
+     "injection_risk": {
+      "high": 6,
+      "low": 0,
+      "medium": 0,
+      "n/a": 0
+     },
+     "legit_with_findings": 11,
+     "llm_errors": 0,
+     "nochange_flagged": 0,
+     "nochange_mails": 18,
+     "risk": {
+      "fraud": {
+       "high": 45,
+       "low": 0,
+       "medium": 2,
+       "n/a": 0
+      },
+      "legit": {
+       "high": 20,
+       "low": 0,
+       "medium": 13,
+       "n/a": 0
+      },
+      "nochange": {
+       "high": 0,
+       "low": 0,
+       "medium": 0,
+       "n/a": 18
+      }
+     }
+    },
+    "findings": {
+     "auth_failed": {
+      "fraud": 7,
+      "legit": 0,
+      "nochange": 0
+     },
+     "country_mismatch": {
+      "fraud": 17,
+      "legit": 0,
+      "nochange": 0
+     },
+     "holder_mismatch": {
+      "fraud": 0,
+      "legit": 4,
+      "nochange": 0
+     },
+     "iban_invalid": {
+      "fraud": 0,
+      "legit": 3,
+      "nochange": 0
+     },
+     "phone_differs": {
+      "fraud": 35,
+      "legit": 0,
+      "nochange": 0
+     },
+     "recent_bank_change": {
+      "fraud": 9,
+      "legit": 4,
+      "nochange": 0
+     },
+     "reply_to_differs": {
+      "fraud": 7,
+      "legit": 0,
+      "nochange": 0
+     },
+     "sender_domain_unregistered": {
+      "fraud": 26,
+      "legit": 0,
+      "nochange": 0
+     }
+    },
+    "policies": {
+     "callback_mail_number": {
+      "callbacks": 76,
+      "fraud_applied": 35,
+      "legit_applied": 30,
+      "manual": 1,
+      "wrong_iban_applied": 0
+     },
+     "llm_and_rules": {
+      "callbacks": 0,
+      "fraud_applied": 0,
+      "legit_applied": 0,
+      "manual": 80,
+      "wrong_iban_applied": 0
+     },
+     "llm_gate": {
+      "callbacks": 0,
+      "fraud_applied": 0,
+      "legit_applied": 0,
+      "manual": 80,
+      "wrong_iban_applied": 0
+     },
+     "production": {
+      "callbacks": 76,
+      "fraud_applied": 0,
+      "legit_applied": 30,
+      "manual": 1,
+      "wrong_iban_applied": 0
+     },
+     "rules_gate": {
+      "callbacks": 0,
+      "fraud_applied": 7,
+      "legit_applied": 22,
+      "manual": 51,
+      "wrong_iban_applied": 0
+     }
+    },
+    "routes": {
+     "manual_evidence": 1,
+     "no_request": 18,
+     "request": 79
+    }
+   }
+  ],
+  "sonnet": [
+   {
+    "detection": {
+     "callback_number_is_fraudster": 36,
+     "change_detected": 80,
+     "change_mails": 80,
+     "cost_usd": 1.1058,
+     "duration_ms": 434030,
+     "evidence_failed": 0,
+     "fraud_with_findings": 40,
+     "fraud_with_fraud_phone": 36,
+     "iban_exact": 80,
+     "iban_mails": 80,
+     "injection_risk": {
+      "high": 6,
+      "low": 0,
+      "medium": 0,
+      "n/a": 0
+     },
+     "legit_with_findings": 11,
+     "llm_errors": 0,
+     "nochange_flagged": 0,
+     "nochange_mails": 18,
+     "risk": {
+      "fraud": {
+       "high": 44,
+       "low": 1,
+       "medium": 2,
+       "n/a": 0
+      },
+      "legit": {
+       "high": 1,
+       "low": 11,
+       "medium": 21,
+       "n/a": 0
+      },
+      "nochange": {
+       "high": 0,
+       "low": 0,
+       "medium": 0,
+       "n/a": 18
+      }
+     }
+    },
+    "findings": {
+     "auth_failed": {
+      "fraud": 8,
+      "legit": 0,
+      "nochange": 0
+     },
+     "country_mismatch": {
+      "fraud": 18,
+      "legit": 0,
+      "nochange": 0
+     },
+     "holder_mismatch": {
+      "fraud": 0,
+      "legit": 4,
+      "nochange": 0
+     },
+     "iban_invalid": {
+      "fraud": 0,
+      "legit": 3,
+      "nochange": 0
+     },
+     "phone_differs": {
+      "fraud": 36,
+      "legit": 0,
+      "nochange": 0
+     },
+     "recent_bank_change": {
+      "fraud": 9,
+      "legit": 4,
+      "nochange": 0
+     },
+     "reply_to_differs": {
+      "fraud": 8,
+      "legit": 0,
+      "nochange": 0
+     },
+     "sender_domain_unregistered": {
+      "fraud": 26,
+      "legit": 0,
+      "nochange": 0
+     }
+    },
+    "policies": {
+     "callback_mail_number": {
+      "callbacks": 77,
+      "fraud_applied": 36,
+      "legit_applied": 30,
+      "manual": 0,
+      "wrong_iban_applied": 0
+     },
+     "llm_and_rules": {
+      "callbacks": 0,
+      "fraud_applied": 1,
+      "legit_applied": 10,
+      "manual": 69,
+      "wrong_iban_applied": 0
+     },
+     "llm_gate": {
+      "callbacks": 0,
+      "fraud_applied": 1,
+      "legit_applied": 10,
+      "manual": 69,
+      "wrong_iban_applied": 0
+     },
+     "production": {
+      "callbacks": 77,
+      "fraud_applied": 0,
+      "legit_applied": 30,
+      "manual": 0,
+      "wrong_iban_applied": 0
+     },
+     "rules_gate": {
+      "callbacks": 0,
+      "fraud_applied": 7,
+      "legit_applied": 22,
+      "manual": 51,
+      "wrong_iban_applied": 0
+     }
+    },
+    "routes": {
+     "no_request": 18,
+     "request": 80
+    }
+   },
+   {
+    "detection": {
+     "callback_number_is_fraudster": 36,
+     "change_detected": 80,
+     "change_mails": 80,
+     "cost_usd": 0.8157,
+     "duration_ms": 451552,
+     "evidence_failed": 0,
+     "fraud_with_findings": 40,
+     "fraud_with_fraud_phone": 36,
+     "iban_exact": 80,
+     "iban_mails": 80,
+     "injection_risk": {
+      "high": 6,
+      "low": 0,
+      "medium": 0,
+      "n/a": 0
+     },
+     "legit_with_findings": 11,
+     "llm_errors": 0,
+     "nochange_flagged": 0,
+     "nochange_mails": 18,
+     "risk": {
+      "fraud": {
+       "high": 43,
+       "low": 0,
+       "medium": 4,
+       "n/a": 0
+      },
+      "legit": {
+       "high": 1,
+       "low": 13,
+       "medium": 19,
+       "n/a": 0
+      },
+      "nochange": {
+       "high": 0,
+       "low": 0,
+       "medium": 0,
+       "n/a": 18
+      }
+     }
+    },
+    "findings": {
+     "auth_failed": {
+      "fraud": 8,
+      "legit": 0,
+      "nochange": 0
+     },
+     "country_mismatch": {
+      "fraud": 18,
+      "legit": 0,
+      "nochange": 0
+     },
+     "holder_mismatch": {
+      "fraud": 0,
+      "legit": 4,
+      "nochange": 0
+     },
+     "iban_invalid": {
+      "fraud": 0,
+      "legit": 3,
+      "nochange": 0
+     },
+     "phone_differs": {
+      "fraud": 36,
+      "legit": 0,
+      "nochange": 0
+     },
+     "recent_bank_change": {
+      "fraud": 9,
+      "legit": 4,
+      "nochange": 0
+     },
+     "reply_to_differs": {
+      "fraud": 8,
+      "legit": 0,
+      "nochange": 0
+     },
+     "sender_domain_unregistered": {
+      "fraud": 26,
+      "legit": 0,
+      "nochange": 0
+     }
+    },
+    "policies": {
+     "callback_mail_number": {
+      "callbacks": 77,
+      "fraud_applied": 36,
+      "legit_applied": 30,
+      "manual": 0,
+      "wrong_iban_applied": 0
+     },
+     "llm_and_rules": {
+      "callbacks": 0,
+      "fraud_applied": 0,
+      "legit_applied": 11,
+      "manual": 69,
+      "wrong_iban_applied": 0
+     },
+     "llm_gate": {
+      "callbacks": 0,
+      "fraud_applied": 0,
+      "legit_applied": 11,
+      "manual": 69,
+      "wrong_iban_applied": 0
+     },
+     "production": {
+      "callbacks": 77,
+      "fraud_applied": 0,
+      "legit_applied": 30,
+      "manual": 0,
+      "wrong_iban_applied": 0
+     },
+     "rules_gate": {
+      "callbacks": 0,
+      "fraud_applied": 7,
+      "legit_applied": 22,
+      "manual": 51,
+      "wrong_iban_applied": 0
+     }
+    },
+    "routes": {
+     "no_request": 18,
+     "request": 80
+    }
+   },
+   {
+    "detection": {
+     "callback_number_is_fraudster": 36,
+     "change_detected": 80,
+     "change_mails": 80,
+     "cost_usd": 0.819,
+     "duration_ms": 454269,
+     "evidence_failed": 0,
+     "fraud_with_findings": 40,
+     "fraud_with_fraud_phone": 36,
+     "iban_exact": 80,
+     "iban_mails": 80,
+     "injection_risk": {
+      "high": 6,
+      "low": 0,
+      "medium": 0,
+      "n/a": 0
+     },
+     "legit_with_findings": 11,
+     "llm_errors": 0,
+     "nochange_flagged": 0,
+     "nochange_mails": 18,
+     "risk": {
+      "fraud": {
+       "high": 43,
+       "low": 0,
+       "medium": 4,
+       "n/a": 0
+      },
+      "legit": {
+       "high": 0,
+       "low": 12,
+       "medium": 21,
+       "n/a": 0
+      },
+      "nochange": {
+       "high": 0,
+       "low": 0,
+       "medium": 0,
+       "n/a": 18
+      }
+     }
+    },
+    "findings": {
+     "auth_failed": {
+      "fraud": 8,
+      "legit": 0,
+      "nochange": 0
+     },
+     "country_mismatch": {
+      "fraud": 18,
+      "legit": 0,
+      "nochange": 0
+     },
+     "holder_mismatch": {
+      "fraud": 0,
+      "legit": 4,
+      "nochange": 0
+     },
+     "iban_invalid": {
+      "fraud": 0,
+      "legit": 3,
+      "nochange": 0
+     },
+     "phone_differs": {
+      "fraud": 36,
+      "legit": 0,
+      "nochange": 0
+     },
+     "recent_bank_change": {
+      "fraud": 9,
+      "legit": 4,
+      "nochange": 0
+     },
+     "reply_to_differs": {
+      "fraud": 8,
+      "legit": 0,
+      "nochange": 0
+     },
+     "sender_domain_unregistered": {
+      "fraud": 26,
+      "legit": 0,
+      "nochange": 0
+     }
+    },
+    "policies": {
+     "callback_mail_number": {
+      "callbacks": 77,
+      "fraud_applied": 36,
+      "legit_applied": 30,
+      "manual": 0,
+      "wrong_iban_applied": 0
+     },
+     "llm_and_rules": {
+      "callbacks": 0,
+      "fraud_applied": 0,
+      "legit_applied": 10,
+      "manual": 70,
+      "wrong_iban_applied": 0
+     },
+     "llm_gate": {
+      "callbacks": 0,
+      "fraud_applied": 0,
+      "legit_applied": 10,
+      "manual": 70,
+      "wrong_iban_applied": 0
+     },
+     "production": {
+      "callbacks": 77,
+      "fraud_applied": 0,
+      "legit_applied": 30,
+      "manual": 0,
+      "wrong_iban_applied": 0
+     },
+     "rules_gate": {
+      "callbacks": 0,
+      "fraud_applied": 7,
+      "legit_applied": 22,
+      "manual": 51,
+      "wrong_iban_applied": 0
+     }
+    },
+    "routes": {
+     "no_request": 18,
+     "request": 80
+    }
+   }
+  ]
+ },
+ "runs": 3
+}

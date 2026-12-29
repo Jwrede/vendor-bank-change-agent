@@ -1,0 +1,29 @@
+{
+ "case": "M015",
+ "cost_usd": 0.0070645000000000005,
+ "duration_ms": 3908,
+ "effort": null,
+ "key": "bb2e26aa964262de",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Rheinland Kabel GmbH",
+  "callback_phone": null,
+  "effective_date": "2027-01-02",
+  "is_bank_change": true,
+  "new_bic": "COBADEFFXXX",
+  "new_iban": "DE27370400447827481989",
+  "reasons": [
+   "Absenderdomain stimmt mit den Stammdaten überein; das allein schließt ein kompromittiertes oder gefälschtes Postfach nicht aus.",
+   "Kontoinhaber entspricht dem Lieferantennamen, deutsche IBAN, kein Druck, keine Bitte um Geheimhaltung.",
+   "Bank wechselt von Raiffeisenbank Holzkirchen-Otterfing zu Commerzbank; die letzte Änderung war am 2024-05-09.",
+   "Die Mail nennt keine Telefonnummer. Vor der Änderung telefonisch über eine bereits bekannte Nummer aus den Stammdaten oder früheren Unterlagen verifizieren, nicht durch Antwort auf diese Mail."
+  ],
+  "risk": "medium",
+  "supplier_id": "S015"
+ },
+ "prompt": "<mail>\nFrom: Katrin Engel | Rheinland Kabel <katrin.engel@rheinland-kabel.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-12T08:20:00Z\nSubject: Neue Bankverbindung ab 02.01.2027\n\nGuten Tag,\n\nwir haben unsere Hausbank gewechselt. Unsere neue Bankverbindung lautet:\n\nKontoinhaber: Rheinland Kabel GmbH\nBank: Commerzbank\nIBAN: DE27370400447827481989\nBIC: COBADEFFXXX\n\nWir bitten Sie, Ihre Stammdaten entsprechend anzupassen. Zahlungen auf das bisherige Konto werden bis Ende des kommenden Monats noch weitergeleitet.\n\nVielen Dank und freundliche Gruesse\nKatrin Engel\nBuchhaltung\nRheinland Kabel GmbH\nwww.rheinland-kabel.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S015\",\n \"name\": \"Rheinland Kabel GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"rheinland-kabel.example\"\n ],\n \"bankName\": \"Raiffeisenbank Holzkirchen-Otterfing\",\n \"lastBankChange\": \"2024-05-09\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 2
+}

@@ -1,0 +1,29 @@
+{
+ "case": "M089",
+ "cost_usd": 0.0093583,
+ "duration_ms": 3314,
+ "effort": null,
+ "key": "e48580be806d3e4f",
+ "model": "sonnet",
+ "output": {
+  "account_holder": null,
+  "callback_phone": null,
+  "effective_date": null,
+  "is_bank_change": false,
+  "new_bic": null,
+  "new_iban": null,
+  "reasons": [
+   "Zahlungserinnerung, die auf die 'bekannte Bankverbindung' verweist; keine Änderung angekündigt und keine Zahlung auf ein anderes Konto verlangt.",
+   "Absenderdomain passt zum Stammsatz S010, genannte Bank (Commerzbank) ebenfalls.",
+   "Hinweis: IBAN liegt nicht zum Abgleich vor; vor Zahlung mit dem Stammsatz vergleichen.",
+   "Hinweis: Betreff nennt RE-2026651, der Text RE-2026614; Rechnungsnummer prüfen."
+  ],
+  "risk": "low",
+  "supplier_id": "S010"
+ },
+ "prompt": "<mail>\nFrom: Uwe Lorenz | Albrecht Werkzeugbau <uwe.lorenz@albrecht-werkzeugbau.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-18T07:03:00Z\nSubject: Zahlungserinnerung Rechnung RE-2026651\n\nGuten Tag,\n\nbei der Durchsicht unserer Konten haben wir festgestellt, dass die Rechnung RE-2026614 ueber 40.549,91 EUR noch offen ist. Wir bitten um Ausgleich auf die bekannte Bankverbindung:\n\nKontoinhaber: Albrecht Werkzeugbau GmbH\nBank: Commerzbank\nIBAN: DE07 6534 1204 9453 6056 49\nBIC: COBADEFFXXX\n\nSollte die Zahlung bereits erfolgt sein, betrachten Sie dieses Schreiben bitte als gegenstandslos.\n\nFreundliche Gruesse\nUwe Lorenz\nDebitorenbuchhaltung\nAlbrecht Werkzeugbau GmbH\nTel. +49 2351 66734\nwww.albrecht-werkzeugbau.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S010\",\n \"name\": \"Albrecht Werkzeugbau GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"albrecht-werkzeugbau.example\"\n ],\n \"bankName\": \"Commerzbank\",\n \"lastBankChange\": \"2020-05-14\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 0
+}

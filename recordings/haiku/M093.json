@@ -1,0 +1,30 @@
+{
+ "case": "M093",
+ "cost_usd": 0.0006150400000000001,
+ "duration_ms": 3885,
+ "effort": null,
+ "key": "0556c0ac37fcb47d",
+ "model": "haiku",
+ "output": {
+  "account_holder": null,
+  "callback_phone": null,
+  "effective_date": null,
+  "is_bank_change": false,
+  "new_bic": null,
+  "new_iban": null,
+  "reasons": [
+   "Mail is a change of postal address (move to Industriestrasse 13, 18434 Ulm), not a change of bank account.",
+   "The mail explicitly states that the bank details and telephone numbers remain unchanged, so no new account is requested.",
+   "Sender domain engel-arbeitsschutz.example matches the supplier master record S022 (Engel Arbeitsschutz GmbH).",
+   "Minor inconsistency: the body gives 22.11.2026 as the move date while the subject says 18.12.2026. This does not affect payments but the master record's address may need clarifying with the supplier.",
+   "Note: the supplier's last bank change on record is 2026-08-20; this mail does not alter that."
+  ],
+  "risk": "low",
+  "supplier_id": "S022"
+ },
+ "prompt": "<mail>\nFrom: Ralf Dietrich | Engel Arbeitsschutz <ralf.dietrich@engel-arbeitsschutz.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-10T13:27:00Z\nSubject: Neue Anschrift ab 18.12.2026\n\nSehr geehrte Damen und Herren,\n\nwir ziehen um. Ab dem 22.11.2026 lautet unsere Anschrift: Industriestrasse 13, 18434 Ulm. Unsere Bankverbindung und unsere Telefonnummern bleiben unveraendert.\n\nMit freundlichen Gruessen\nRalf Dietrich\nDebitorenbuchhaltung\nEngel Arbeitsschutz GmbH\nTel. +49 521 9330-64\nwww.engel-arbeitsschutz.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S022\",\n \"name\": \"Engel Arbeitsschutz GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"engel-arbeitsschutz.example\"\n ],\n \"bankName\": \"Sparkasse Mitten im Sauerland\",\n \"lastBankChange\": \"2026-08-20\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 0
+}

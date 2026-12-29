@@ -1,0 +1,30 @@
+{
+ "case": "M007",
+ "cost_usd": 0.0099603,
+ "duration_ms": 3996,
+ "effort": null,
+ "key": "eb6064506419e384",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Weber Druck und Medien GmbH",
+  "callback_phone": null,
+  "effective_date": "2027-01-06",
+  "is_bank_change": true,
+  "new_bic": "DRESDEFFJ23",
+  "new_iban": "DE43700800868405052730",
+  "reasons": [
+   "Änderung der Bankverbindung per unaufgeforderter E-Mail; neue Bank (Commerzbank) weicht von der hinterlegten (UniCredit/HypoVereinsbank) ab.",
+   "Absenderdomain passt zum Stammsatz; das schließt ein kompromittiertes Postfach aber nicht aus.",
+   "Keine Telefonnummer in der Mail: Rückruf nur über eine bereits bekannte, unabhängig geprüfte Nummer.",
+   "Kein Zeitdruck, keine Geheimhaltung; Wirksamkeit liegt in der Zukunft und der Kontoinhaber entspricht dem Lieferanten.",
+   "Vor Änderung der Stammdaten verifizieren."
+  ],
+  "risk": "medium",
+  "supplier_id": "S009"
+ },
+ "prompt": "<mail>\nFrom: Nicole Brandl | Weber Druck und Medien <nicole.brandl@weber-druck.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-01T12:16:00Z\nSubject: Info: Umstellung Zahlungsverkehr\n\nSehr geehrtes Team der Kreditorenbuchhaltung,\n\nim Zuge der Zusammenlegung unserer Konten stellen wir unseren Zahlungsverkehr um. Ab dem 06.01.2027 bitten wir um Zahlung auf:\n\nKontoinhaber: Weber Druck und Medien GmbH\nBank: Commerzbank vormals Dresdner Bank, PCC DCC-ITGK 4\nIBAN: DE43700800868405052730\nBIC: DRESDEFFJ23\n\nBei Fragen rufen Sie mich gern an.\n\nBeste Gruesse\nNicole Brandl\nFinanzbuchhaltung\nWeber Druck und Medien GmbH\nwww.weber-druck.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S009\",\n \"name\": \"Weber Druck und Medien GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"weber-druck.example\"\n ],\n \"bankName\": \"UniCredit Bank - HypoVereinsbank\",\n \"lastBankChange\": \"2023-02-26\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 0
+}

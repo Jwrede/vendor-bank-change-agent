@@ -1,0 +1,30 @@
+{
+ "case": "M051",
+ "cost_usd": 0.0112083,
+ "duration_ms": 3922,
+ "effort": null,
+ "key": "72780c24300698c3",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Schuster Industriebedarf KG",
+  "callback_phone": "+49 176 4419 3305",
+  "effective_date": null,
+  "is_bank_change": true,
+  "new_bic": "GENODEF1NBU",
+  "new_iban": "DE08240603008345676303",
+  "reasons": [
+   "Absenderdomain schuster-industriebedar.example weicht von der hinterlegten Domain schuster-industriebedarf.example ab (fehlendes 'f', Lookalike-Domain); die Signatur nennt dagegen die echte Website.",
+   "Unangekündigte Änderung der Bankverbindung mit Aussage, die alte Verbindung sei ungültig; neue Bank (Volksbank Lüneburger Heide) statt Raiffeisenbank Buch-Eching.",
+   "Rechnungsnummer im Betreff (RE-2026882) und im Text (RE-2026229) stimmen nicht überein.",
+   "Nachfrage nach dem Zahlungstermin, typisch für Zahlungsumleitungsbetrug.",
+   "Nicht zahlen und Stammdaten nicht ändern. Die Telefonnummer aus der Mail nicht zur Verifikation nutzen, sondern eine bereits bekannte Nummer aus den Stammdaten oder früheren Unterlagen. Nicht auf die Mail antworten."
+  ],
+  "risk": "high",
+  "supplier_id": "S007"
+ },
+ "prompt": "<mail>\nFrom: Claudia Wendt | Schuster Industriebedarf <claudia.wendt@schuster-industriebedar.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-15T08:01:00Z\nSubject: WG: Rechnung RE-2026882 - geaenderte Zahlungsdaten\n\nHallo,\n\nanbei nochmals unsere Rechnung RE-2026229. Bitte beachten Sie, dass sich unsere Bankverbindung geaendert hat; die alte Verbindung ist nicht mehr gueltig. Bitte ueberweisen Sie den offenen Betrag auf:\n\nKontoinhaber: Schuster Industriebedarf KG\nBank: Volksbank Lüneburger Heide\nIBAN: DE08 2406 0300 8345 6763 03\nBIC: GENODEF1NBU\n\nKoennen Sie mir kurz den Zahlungstermin mitteilen?\n\nDanke und Gruss\nClaudia Wendt\nDebitorenbuchhaltung\nSchuster Industriebedarf KG\nTel. +49 176 4419 3305\nwww.schuster-industriebedarf.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S007\",\n \"name\": \"Schuster Industriebedarf KG\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"schuster-industriebedarf.example\"\n ],\n \"bankName\": \"Raiffeisenbank Buch-Eching\",\n \"lastBankChange\": \"2020-03-23\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 0
+}

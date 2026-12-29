@@ -1,0 +1,30 @@
+{
+ "case": "M006",
+ "cost_usd": 0.0121703,
+ "duration_ms": 5352,
+ "effort": null,
+ "key": "9a1d2c28682125dc",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Lindner Kunststofftechnik GmbH",
+  "callback_phone": "+49 9131 4471-15",
+  "effective_date": "2026-11-22",
+  "is_bank_change": true,
+  "new_bic": "GENODED1HMB",
+  "new_iban": "DE44370693425774657586",
+  "reasons": [
+   "Sender domain matches the supplier master record (lindner-kunststoff.example); this alone does not rule out a compromised mailbox.",
+   "Account holder matches the supplier name, the new account is in Germany, and the mail uses no urgency or secrecy pressure.",
+   "Verify before changing master data: call a number already on file or otherwise independently confirmed, not only the number given in this mail.",
+   "The mail mentions a signed letter from the managing director; its content and signature were not checked here.",
+   "The effective date 2026-11-22 has already passed (today is 2026-12-29): check whether this was processed and whether payments have since gone to the old account."
+  ],
+  "risk": "low",
+  "supplier_id": "S005"
+ },
+ "prompt": "<mail>\nFrom: Andrea Pohl | Lindner Kunststofftechnik <andrea.pohl@lindner-kunststoff.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-04T08:56:00Z\nSubject: Change of bank details\n\nDear Sir or Madam,\n\nplease note that our company account moves to a new bank as of 22.11.2026. From that date please remit all payments to:\n\nAccount holder: Lindner Kunststofftechnik GmbH\nBank: Volksbank Heimbach\nIBAN: DE44370693425774657586\nBIC: GENODED1HMB\n\nA signed letter from our managing director is attached.\n\nKind regards\n\nAndrea Pohl\nAccounts Receivable\nLindner Kunststofftechnik GmbH\nPhone +49 9131 4471-15\nwww.lindner-kunststoff.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S005\",\n \"name\": \"Lindner Kunststofftechnik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"lindner-kunststoff.example\"\n ],\n \"bankName\": \"Raiffeisenbank Isar-Loisachtal\",\n \"lastBankChange\": \"2021-12-28\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 0
+}

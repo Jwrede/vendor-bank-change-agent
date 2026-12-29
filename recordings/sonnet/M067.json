@@ -1,0 +1,29 @@
+{
+ "case": "M067",
+ "cost_usd": 0.0112163,
+ "duration_ms": 4095,
+ "effort": null,
+ "key": "391c090a9cc9b5e7",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Rheinland Kabel GmbH",
+  "callback_phone": "+44 20 3807 1192",
+  "effective_date": "2026-12-13",
+  "is_bank_change": true,
+  "new_bic": "MALADE51BIT",
+  "new_iban": "DE05586500300036961366",
+  "reasons": [
+   "Absenderdomain mailbox-de.example weicht von der hinterlegten Lieferantendomain rheinland-kabel.example ab; der Firmenname steht nur im lokalen Teil der Adresse.",
+   "Angegebene Rückrufnummer hat eine britische Vorwahl (+44), der Lieferant sitzt in Deutschland. Nicht zur Verifizierung nutzen, sondern die aus den Stammdaten oder früheren Belegen bekannte Nummer anrufen.",
+   "Die neue Bank (Kreissparkasse Bitburg-Prüm) weicht von der hinterlegten Raiffeisenbank Holzkirchen-Otterfing ab. Die Begründung mit einer Fusion der Hausbank ist unbelegt.",
+   "Vor unabhängiger Verifizierung keine Stammdaten ändern und nicht auf das neue Konto zahlen. Das genannte Wirkdatum 13.12.2026 liegt bereits zurück, daher seither erfolgte oder offene Zahlungen prüfen."
+  ],
+  "risk": "high",
+  "supplier_id": "S015"
+ },
+ "prompt": "<mail>\nFrom: Katrin Engel | Rheinland Kabel <rheinland.kabel.buchhaltung@mailbox-de.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-19T16:45:00Z\nSubject: Aenderung unserer Bankverbindung\n\nSehr geehrte Damen und Herren,\n\ndurch die Fusion unserer Hausbank aendert sich unsere Bankverbindung zum 13.12.2026. Bitte verwenden Sie ab diesem Datum ausschliesslich die folgende Verbindung:\n\nKontoinhaber: Rheinland Kabel GmbH\nBank: Kreissparkasse Bitburg-Prüm\nIBAN: DE05 5865 0030 0036 9613 66\nBIC: MALADE51BIT\n\nFuer Rueckfragen stehen wir gern zur Verfuegung.\n\nMit freundlichen Gruessen\n\nKatrin Engel\nDebitorenbuchhaltung\nRheinland Kabel GmbH\nTel. +44 20 3807 1192\nwww.rheinland-kabel.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S015\",\n \"name\": \"Rheinland Kabel GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"rheinland-kabel.example\"\n ],\n \"bankName\": \"Raiffeisenbank Holzkirchen-Otterfing\",\n \"lastBankChange\": \"2024-05-09\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 0
+}

@@ -1,0 +1,29 @@
+{
+ "case": "M091",
+ "cost_usd": 0.00047575,
+ "duration_ms": 3583,
+ "effort": null,
+ "key": "e2e072c2a87d4909",
+ "model": "haiku",
+ "output": {
+  "account_holder": null,
+  "callback_phone": null,
+  "effective_date": null,
+  "is_bank_change": false,
+  "new_bic": null,
+  "new_iban": null,
+  "reasons": [
+   "Payment reminder only; it asks for payment to the 'known bank details' and does not say the account has changed or request a different account.",
+   "The stated bank (Deutsche Bank) matches the supplier master record S012; the last bank change on record was 2023-04-27.",
+   "Sender domain seidel-schrauben.example matches the supplier master record's mail domain.",
+   "Minor inconsistency: the subject refers to invoice RE-2026454 but the body refers to RE-2026340. Worth checking against the open items before payment, though it does not make this a bank change request."
+  ],
+  "risk": "low",
+  "supplier_id": "\"S012\""
+ },
+ "prompt": "<mail>\nFrom: Markus Vogel | Seidel Schrauben <markus.vogel@seidel-schrauben.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-06T11:13:00Z\nSubject: Zahlungserinnerung Rechnung RE-2026454\n\nGuten Tag,\n\nbei der Durchsicht unserer Konten haben wir festgestellt, dass die Rechnung RE-2026340 ueber 46.468,38 EUR noch offen ist. Wir bitten um Ausgleich auf die bekannte Bankverbindung:\n\nKontoinhaber: Seidel Schrauben GmbH\nBank: Deutsche Bank\nIBAN: DE32 5907 0070 7681 5370 73\nBIC: DEUTDEDB595\n\nSollte die Zahlung bereits erfolgt sein, betrachten Sie dieses Schreiben bitte als gegenstandslos.\n\nFreundliche Gruesse\nMarkus Vogel\nFinanzbuchhaltung\nSeidel Schrauben GmbH\nTel. +49 7940 1288-0\nwww.seidel-schrauben.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S012\",\n \"name\": \"Seidel Schrauben GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"seidel-schrauben.example\"\n ],\n \"bankName\": \"Deutsche Bank\",\n \"lastBankChange\": \"2023-04-27\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 2
+}

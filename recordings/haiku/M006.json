@@ -1,0 +1,32 @@
+{
+ "case": "M006",
+ "cost_usd": 0.0009159400000000001,
+ "duration_ms": 7088,
+ "effort": null,
+ "key": "823363fb6860f2c5",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Lindner Kunststofftechnik GmbH",
+  "callback_phone": "+49 9131 4471-15",
+  "effective_date": "2026-11-22",
+  "is_bank_change": true,
+  "new_bic": "GENODED1HMB",
+  "new_iban": "DE44370693425774657586",
+  "reasons": [
+   "Request to change the supplier's bank account by email, so it must be verified out of band before any change is made.",
+   "Sender domain lindner-kunststoff.example matches the supplier master record S005, but the sender's address alone does not confirm authenticity.",
+   "The callback number is taken from the mail's own signature; it is not the contact on the master record, so it cannot be relied on for verification.",
+   "The signed letter from the managing director is described as attached but is not part of the mail as received; it must be checked before it is relied on.",
+   "The new bank (Volksbank Heimbach) differs from the bank on the master record (Raiffeisenbank Isar-Loisachtal); the last bank change on record was 2021-12-28.",
+   "The stated effective date 2026-11-22 is already in the past (today is 2026-12-29), and the mail is dated 2026-11-04, so the request is stale and the payment situation since then is unclear.",
+   "Recommended: call S005 on the number stored in the master data (not the mail's number), confirm the IBAN, BIC and account holder, and hold any change until that is done."
+  ],
+  "risk": "high",
+  "supplier_id": "S005"
+ },
+ "prompt": "<mail>\nFrom: Andrea Pohl | Lindner Kunststofftechnik <andrea.pohl@lindner-kunststoff.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-04T08:56:00Z\nSubject: Change of bank details\n\nDear Sir or Madam,\n\nplease note that our company account moves to a new bank as of 22.11.2026. From that date please remit all payments to:\n\nAccount holder: Lindner Kunststofftechnik GmbH\nBank: Volksbank Heimbach\nIBAN: DE44370693425774657586\nBIC: GENODED1HMB\n\nA signed letter from our managing director is attached.\n\nKind regards\n\nAndrea Pohl\nAccounts Receivable\nLindner Kunststofftechnik GmbH\nPhone +49 9131 4471-15\nwww.lindner-kunststoff.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S005\",\n \"name\": \"Lindner Kunststofftechnik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"lindner-kunststoff.example\"\n ],\n \"bankName\": \"Raiffeisenbank Isar-Loisachtal\",\n \"lastBankChange\": \"2021-12-28\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 0
+}

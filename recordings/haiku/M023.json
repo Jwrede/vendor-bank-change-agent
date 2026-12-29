@@ -1,0 +1,32 @@
+{
+ "case": "M023",
+ "cost_usd": 0.00086674,
+ "duration_ms": 6267,
+ "effort": null,
+ "key": "e48f99fc1be45f7d",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Van Dijk Componenten B.V.",
+  "callback_phone": "+31 40 2931 550",
+  "effective_date": "2027-01-08",
+  "is_bank_change": true,
+  "new_bic": "NWBKNL2AXXX",
+  "new_iban": "NL88NWBK0372236898",
+  "reasons": [
+   "Explicit request to pay supplier Van Dijk Componenten B.V. to a new IBAN from 08.01.2027, so this is a bank change request.",
+   "Sender domain vandijk-componenten.example matches the mail domain in supplier master record S019, which lowers the risk of a fake supplier.",
+   "Bank change requested by email, which is a common payment diversion fraud vector; the change must not be executed on the basis of this mail alone.",
+   "Reason given is a 'Zusammenlegung unserer Konten' (account consolidation), an unverified justification that is not documented in the mail.",
+   "New account is at the same bank already on file (Noordwest Bank); last bank change in master data was 2020-08-23.",
+   "The callback number in the signature is taken from the mail itself and could be spoofed; verify by calling the number stored in the supplier master data (not the one in this mail) and confirm the IBAN/BIC and account holder before any change.",
+   "Deadline is about five weeks away, so there is time for a proper verification; no urgency pressure in the mail."
+  ],
+  "risk": "medium",
+  "supplier_id": "S019"
+ },
+ "prompt": "<mail>\nFrom: Pieter de Groot | Van Dijk Componenten <pieter.de@vandijk-componenten.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-01T17:35:00Z\nSubject: Info: Umstellung Zahlungsverkehr\n\nSehr geehrtes Team der Kreditorenbuchhaltung,\n\nim Zuge der Zusammenlegung unserer Konten stellen wir unseren Zahlungsverkehr um. Ab dem 08.01.2027 bitten wir um Zahlung auf:\n\nKontoinhaber: Van Dijk Componenten B.V.\nBank: Noordwest Bank\nIBAN: NL88 NWBK 0372 2368 98\nBIC: NWBKNL2AXXX\n\nBei Fragen rufen Sie mich gern an.\n\nBeste Gruesse\nPieter de Groot\nFinanzbuchhaltung\nVan Dijk Componenten B.V.\nTel. +31 40 2931 550\nwww.vandijk-componenten.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S019\",\n \"name\": \"Van Dijk Componenten B.V.\",\n \"country\": \"NL\",\n \"mailDomains\": [\n  \"vandijk-componenten.example\"\n ],\n \"bankName\": \"Noordwest Bank\",\n \"lastBankChange\": \"2020-08-23\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 0
+}

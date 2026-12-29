@@ -1,0 +1,30 @@
+{
+ "case": "M004",
+ "cost_usd": 0.013380300000000001,
+ "duration_ms": 6864,
+ "effort": null,
+ "key": "0593c30bd97f6a3f",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Vogt Logistik GmbH",
+  "callback_phone": null,
+  "effective_date": "2026-12-19",
+  "is_bank_change": true,
+  "new_bic": "DEUTDEBRXXX",
+  "new_iban": "DE30130700004457979445",
+  "reasons": [
+   "The sender domain matches the master record, the account holder matches the supplier name, and the mail uses no pressure or secrecy. This does not rule out a compromised mailbox or a spoofed sender.",
+   "The master record shows a bank change on 2026-09-14, only about ten weeks before this mail. A second change so soon is unusual.",
+   "The BIC (DEUTDEBRXXX) appears to belong to a Deutsche Bank branch in the Rostock area, while the bank on record is in Kempten/Allgäu. Please check whether this is plausible.",
+   "The mail gives no callback number. Verify by phone using a number already on file or independently sourced, not one from a later reply, before changing the master data.",
+   "The stated effective date of 2026-12-19 has already passed (today is 2026-12-29). Check whether any payments are pending or have already gone to the old account."
+  ],
+  "risk": "medium",
+  "supplier_id": "S006"
+ },
+ "prompt": "<mail>\nFrom: Thomas Ritter | Vogt Logistik <thomas.ritter@vogt-logistik.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-24T08:21:00Z\nSubject: Neue Bankverbindung ab 19.12.2026\n\nGuten Tag,\n\nwir haben unsere Hausbank gewechselt. Unsere neue Bankverbindung lautet:\n\nKontoinhaber: Vogt Logistik GmbH\nBank: Deutsche Bank\nIBAN: DE30 1307 0000 4457 9794 45\nBIC: DEUTDEBRXXX\n\nWir bitten Sie, Ihre Stammdaten entsprechend anzupassen. Zahlungen auf das bisherige Konto werden bis Ende des kommenden Monats noch weitergeleitet.\n\nVielen Dank und freundliche Gruesse\nThomas Ritter\nBuchhaltung\nVogt Logistik GmbH\nwww.vogt-logistik.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S006\",\n \"name\": \"Vogt Logistik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"vogt-logistik.example\"\n ],\n \"bankName\": \"Commerzbank Kempten Allgäu\",\n \"lastBankChange\": \"2026-09-14\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 0
+}

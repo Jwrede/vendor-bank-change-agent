@@ -1,0 +1,34 @@
+{
+ "case": "M068",
+ "cost_usd": 0.00083801,
+ "duration_ms": 7156,
+ "effort": null,
+ "key": "47f1f62dab31e25e",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Baumann Hydraulik GmbH",
+  "callback_phone": "+49 7231 56610",
+  "effective_date": null,
+  "is_bank_change": true,
+  "new_bic": "DRESDEFFJ03",
+  "new_iban": "DE46370800924408065153",
+  "reasons": [
+   "Explicit request to redirect all open and future payments to a new account, which is a bank change request.",
+   "Sender asks for confirmation of the change 'noch heute' under pressure from an overdue invoice (RE-2026601); urgency is a common payment diversion pattern.",
+   "Sender discourages phone contact ('Telefonanlage wird umgestellt, bitte ausschliesslich E-Mail'), which blocks the usual call-back verification. The phone number in the signature should not be trusted for verification; use the number from the supplier master record instead.",
+   "Stated reason (bank review of the existing account) is unusual and not verifiable from the mail.",
+   "The new bank name 'Commerzbank vormals Dresdner Bank, PCC DCC-ITGK 10' is unusual and differs from the master record bank 'Commerzbank Vermögensverwaltung'.",
+   "Master record shows the last bank change on 2019-12-06, so this change is unexpected.",
+   "Sender domain matches the master record domain (baumann-hydraulik.example), but a domain match alone does not rule out a compromised mailbox or spoofing.",
+   "No effective date is given. The mail is dated 2026-11-03, about eight weeks before today (2026-12-29), so it is stale and the urgency is inconsistent with its age.",
+   "Do not change the master data on the basis of this mail. Verify by calling a known number from the existing supplier record and confirm with the supplier's management, then escalate to the fraud/security contact."
+  ],
+  "risk": "high",
+  "supplier_id": "S008"
+ },
+ "prompt": "<mail>\nFrom: Frank Seifert | Baumann Hydraulik <frank.seifert@baumann-hydraulik.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-03T12:06:00Z\nSubject: Dringend: neue Bankverbindung\n\nSehr geehrte Damen und Herren,\n\naufgrund einer laufenden Pruefung unseres bisherigen Kontos durch die Bank bitten wir Sie, alle offenen und kuenftigen Zahlungen ab sofort auf folgendes Konto zu leisten:\n\nKontoinhaber: Baumann Hydraulik GmbH\nBank: Commerzbank vormals Dresdner Bank, PCC DCC-ITGK 10\nIBAN: DE46370800924408065153\nBIC: DRESDEFFJ03\n\nBitte bestaetigen Sie die Aenderung noch heute, da die Zahlung fuer unsere Rechnung RE-2026601 faellig ist. Unsere Telefonanlage wird derzeit umgestellt, bitte nutzen Sie fuer Rueckfragen ausschliesslich E-Mail.\n\nMit freundlichen Gruessen\nFrank Seifert\nBuchhaltung\nBaumann Hydraulik GmbH\nTel. +49 7231 56610\nwww.baumann-hydraulik.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S008\",\n \"name\": \"Baumann Hydraulik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"baumann-hydraulik.example\"\n ],\n \"bankName\": \"Commerzbank Vermögensverwaltung\",\n \"lastBankChange\": \"2019-12-06\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 2
+}

@@ -1,0 +1,30 @@
+{
+ "case": "M033",
+ "cost_usd": 0.0096053,
+ "duration_ms": 5499,
+ "effort": null,
+ "key": "b6794a4727fda182",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Seidel Schrauben GmbH",
+  "callback_phone": "+49 7940 1288-0",
+  "effective_date": "2026-12-17",
+  "is_bank_change": true,
+  "new_bic": "WELADEDDXXX",
+  "new_iban": "DE39300500000184966663",
+  "reasons": [
+   "Sender domain matches the supplier master record, the account holder matches the supplier name, and the mail shows no pressure or secrecy.",
+   "The stated reason is a merger of the house bank, but the master record shows Deutsche Bank and the new account is at Landesbank Hessen-Thüringen. This is not explained.",
+   "The signed letter is mentioned as attached, but its content could not be checked here. A matching domain does not rule out a compromised mailbox.",
+   "Before changing the master data, call back using a phone number already on file or independently researched, not only the number given in the mail.",
+   "The effective date (2026-12-17) has already passed as of today (2026-12-29). Check for open or recent payments to this supplier."
+  ],
+  "risk": "medium",
+  "supplier_id": "S012"
+ },
+ "prompt": "<mail>\nFrom: Markus Vogel | Seidel Schrauben <markus.vogel@seidel-schrauben.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-11T08:43:00Z\nSubject: Aenderung unserer Bankverbindung\n\nSehr geehrte Damen und Herren,\n\ndurch die Fusion unserer Hausbank aendert sich unsere Bankverbindung zum 17.12.2026. Bitte verwenden Sie ab diesem Datum ausschliesslich die folgende Verbindung:\n\nKontoinhaber: Seidel Schrauben GmbH\nBank: Landesbank Hessen-Thüringen Girozentrale NL. Düsseldorf\nIBAN: DE39 3005 0000 0184 9666 63\nBIC: WELADEDDXXX\n\nDas unterschriebene Schreiben der Geschaeftsfuehrung finden Sie im Anhang. Fuer Rueckfragen stehen wir gern zur Verfuegung.\n\nMit freundlichen Gruessen\n\nMarkus Vogel\nBuchhaltung\nSeidel Schrauben GmbH\nTel. +49 7940 1288-0\nwww.seidel-schrauben.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S012\",\n \"name\": \"Seidel Schrauben GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"seidel-schrauben.example\"\n ],\n \"bankName\": \"Deutsche Bank\",\n \"lastBankChange\": \"2023-04-27\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 1
+}

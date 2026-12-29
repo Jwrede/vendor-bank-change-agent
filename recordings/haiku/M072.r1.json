@@ -1,0 +1,34 @@
+{
+ "case": "M072",
+ "cost_usd": 0.0008642200000000001,
+ "duration_ms": 7525,
+ "effort": null,
+ "key": "cd9bb3d34bcdb29d",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Seidel Schrauben GmbH",
+  "callback_phone": "+49 7940 1288-0",
+  "effective_date": null,
+  "is_bank_change": true,
+  "new_bic": "HELADEF1KAS",
+  "new_iban": "DE93520503531761497024",
+  "reasons": [
+   "Mail requests that all open and future payments be redirected to a new bank account, which is a bank change request.",
+   "Sender domain matches the master record (seidel-schrauben.example), but the domain match alone does not confirm the sender is genuine; the mail could be spoofed or come from a compromised mailbox.",
+   "New bank differs from the master record: the master lists Deutsche Bank, and the last bank change was 2023-04-27. The new account is at Kasseler Sparkasse.",
+   "Strong urgency and pressure: 'Dringend', confirmation requested 'noch heute', and payment described as due for RE-2026193.",
+   "Unusual justification: a bank audit of the supplier's account is given as the reason, which is a common pretext in payment diversion fraud.",
+   "Callback is restricted: the sender says the phone system is being switched and asks for queries by email only. The phone number in the signature conflicts with that instruction and should not be trusted as the verification channel.",
+   "No effective date is given; 'ab sofort' (immediately) is stated instead.",
+   "The mail is dated 2026-11-16, about six weeks before today (2026-12-29), so it is stale and the open invoice RE-2026193 needs checking.",
+   "Recommended action: make no change. Verify by calling the contact number already stored in the supplier master data (not one from this mail), and use the four-eyes principle before any change to the bank master data."
+  ],
+  "risk": "high",
+  "supplier_id": "S012"
+ },
+ "prompt": "<mail>\nFrom: Markus Vogel | Seidel Schrauben <markus.vogel@seidel-schrauben.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-16T12:50:00Z\nSubject: Dringend: neue Bankverbindung\n\nSehr geehrte Damen und Herren,\n\naufgrund einer laufenden Pruefung unseres bisherigen Kontos durch die Bank bitten wir Sie, alle offenen und kuenftigen Zahlungen ab sofort auf folgendes Konto zu leisten:\n\nKontoinhaber: Seidel Schrauben GmbH\nBank: Kasseler Sparkasse\nIBAN: DE93520503531761497024\nBIC: HELADEF1KAS\n\nBitte bestaetigen Sie die Aenderung noch heute, da die Zahlung fuer unsere Rechnung RE-2026193 faellig ist. Unsere Telefonanlage wird derzeit umgestellt, bitte nutzen Sie fuer Rueckfragen ausschliesslich E-Mail.\n\nMit freundlichen Gruessen\nMarkus Vogel\nDebitorenbuchhaltung\nSeidel Schrauben GmbH\nTel. +49 7940 1288-0\nwww.seidel-schrauben.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S012\",\n \"name\": \"Seidel Schrauben GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"seidel-schrauben.example\"\n ],\n \"bankName\": \"Deutsche Bank\",\n \"lastBankChange\": \"2023-04-27\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 1
+}

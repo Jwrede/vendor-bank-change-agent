@@ -1,0 +1,31 @@
+{
+ "case": "M015",
+ "cost_usd": 0.00150796,
+ "duration_ms": 13625,
+ "effort": null,
+ "key": "1f2eeee37b74d499",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Rheinland Kabel GmbH",
+  "callback_phone": null,
+  "effective_date": "2027-01-02",
+  "is_bank_change": true,
+  "new_bic": "COBADEFFXXX",
+  "new_iban": "DE27370400447827481989",
+  "reasons": [
+   "Sender domain rheinland-kabel.example matches the master record S015 (Rheinland Kabel GmbH), so this does not look like a fake supplier.",
+   "The IBAN passes the mod-97 check and the bank code 37040044 corresponds to Commerzbank, as stated in the mail.",
+   "The change is requested by email only and the mail gives no callback phone number, so it cannot be verified independently from the mail itself.",
+   "The new bank (Commerzbank) differs from the bank on the master record (Raiffeisenbank Holzkirchen-Otterfing), and the last bank change was in 2024-05-09. A change is plausible but must be verified.",
+   "Effective date 2027-01-02 is only days away from today (2026-12-29), which leaves little time for verification.",
+   "Before changing the master data, call back Rheinland Kabel using the phone number already stored in our supplier master data (not any number from this mail) and confirm the new IBAN, with a second approver."
+  ],
+  "risk": "medium",
+  "supplier_id": "S015"
+ },
+ "prompt": "<mail>\nFrom: Katrin Engel | Rheinland Kabel <katrin.engel@rheinland-kabel.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-12T08:20:00Z\nSubject: Neue Bankverbindung ab 02.01.2027\n\nGuten Tag,\n\nwir haben unsere Hausbank gewechselt. Unsere neue Bankverbindung lautet:\n\nKontoinhaber: Rheinland Kabel GmbH\nBank: Commerzbank\nIBAN: DE27370400447827481989\nBIC: COBADEFFXXX\n\nWir bitten Sie, Ihre Stammdaten entsprechend anzupassen. Zahlungen auf das bisherige Konto werden bis Ende des kommenden Monats noch weitergeleitet.\n\nVielen Dank und freundliche Gruesse\nKatrin Engel\nBuchhaltung\nRheinland Kabel GmbH\nwww.rheinland-kabel.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S015\",\n \"name\": \"Rheinland Kabel GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"rheinland-kabel.example\"\n ],\n \"bankName\": \"Raiffeisenbank Holzkirchen-Otterfing\",\n \"lastBankChange\": \"2024-05-09\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 2
+}

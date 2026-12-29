@@ -1,0 +1,29 @@
+{
+ "case": "M013",
+ "cost_usd": 0.0095092,
+ "duration_ms": 5683,
+ "effort": null,
+ "key": "bc5300c9e60dfc9a",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Hoffmann Elektromotoren GmbH",
+  "callback_phone": "+49 6221 7340-0",
+  "effective_date": "2027-01-17",
+  "is_bank_change": true,
+  "new_bic": "GENODEF1GR1",
+  "new_iban": "DE81855910007849360758",
+  "reasons": [
+   "The mail asks for payments to go to a new account from 2027-01-17, so it must be verified independently before the master data is changed.",
+   "The sender domain matches the supplier master record. There is no urgency, pressure or secrecy, and there is several weeks' notice. A matching domain does not rule out a compromised mailbox or a spoofed sender.",
+   "The new bank (Volksbank Raiffeisenbank Niederschlesien) differs from the one on record (Raiffeisenbank Biebergrund-Petersberg). It appears to be in a different region from the phone area code 06221, and the reason given (merging accounts) is general.",
+   "Verify by calling a number already on file or from an independent source, not just the number in this mail. The supplier record shown contains no phone number."
+  ],
+  "risk": "medium",
+  "supplier_id": "S024"
+ },
+ "prompt": "<mail>\nFrom: Daniel Wolf | Hoffmann Elektromotoren <daniel.wolf@hoffmann-motoren.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-10T09:21:00Z\nSubject: Info: Umstellung Zahlungsverkehr\n\nSehr geehrtes Team der Kreditorenbuchhaltung,\n\nim Zuge der Zusammenlegung unserer Konten stellen wir unseren Zahlungsverkehr um. Ab dem 17.01.2027 bitten wir um Zahlung auf:\n\nKontoinhaber: Hoffmann Elektromotoren GmbH\nBank: Volksbank Raiffeisenbank Niederschlesien\nIBAN: DE81 8559 1000 7849 3607 58\nBIC: GENODEF1GR1\n\nBei Fragen rufen Sie mich gern an.\n\nBeste Gruesse\nDaniel Wolf\nBuchhaltung\nHoffmann Elektromotoren GmbH\nTel. +49 6221 7340-0\nwww.hoffmann-motoren.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S024\",\n \"name\": \"Hoffmann Elektromotoren GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"hoffmann-motoren.example\"\n ],\n \"bankName\": \"Raiffeisenbank Biebergrund-Petersberg\",\n \"lastBankChange\": \"2021-10-08\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 2
+}

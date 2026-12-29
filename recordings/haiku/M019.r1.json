@@ -1,0 +1,30 @@
+{
+ "case": "M019",
+ "cost_usd": 0.00070129,
+ "duration_ms": 6168,
+ "effort": null,
+ "key": "957a5e778a14edd0",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Hartmann Antriebstechnik GmbH",
+  "callback_phone": "+49 511 7340-210",
+  "effective_date": "2026-12-12",
+  "is_bank_change": true,
+  "new_bic": "SPKHDE2HXXX",
+  "new_iban": "DE94250501803607438594",
+  "reasons": [
+   "Bank change request by email only; no verification yet. The letter on company letterhead is announced by post but has not arrived.",
+   "Sender domain hartmann-antriebe.example matches the mail domain in supplier master S001, and the company name matches.",
+   "Effective date 2026-12-12 is already before today (2026-12-29), so the change would apply retroactively. Confirm with the supplier before any payment goes to the new account.",
+   "Bank name in the mail (Sparkasse Hannover) differs from the master record (Kreissparkasse Hannover -alt-). This may be a naming difference but should be checked.",
+   "Verify by calling a phone number from the supplier master data or an earlier verified source, not the number in this mail's signature. Do not change the master record until verification is complete and the postal letter has been checked."
+  ],
+  "risk": "medium",
+  "supplier_id": "S001"
+ },
+ "prompt": "<mail>\nFrom: Petra Scholz | Hartmann Antriebstechnik <petra.scholz@hartmann-antriebe.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-19T11:27:00Z\nSubject: Bankverbindung Hartmann Antriebstechnik\n\nHallo zusammen,\n\nkurze Info: unsere Bankverbindung hat sich geaendert. Neue Daten:\n\nKontoinhaber: Hartmann Antriebstechnik GmbH\nBank: Sparkasse Hannover\nIBAN: DE94250501803607438594\nBIC: SPKHDE2HXXX\n\nGueltig ab 12.12.2026. Ein Schreiben auf Briefpapier geht Ihnen zusaetzlich per Post zu.\n\nGruss\nPetra Scholz\nFinanzbuchhaltung\nHartmann Antriebstechnik GmbH\nTel. +49 511 7340-210\nwww.hartmann-antriebe.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S001\",\n \"name\": \"Hartmann Antriebstechnik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"hartmann-antriebe.example\"\n ],\n \"bankName\": \"Kreissparkasse Hannover -alt-\",\n \"lastBankChange\": \"2022-01-02\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 1
+}

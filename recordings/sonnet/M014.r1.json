@@ -1,0 +1,29 @@
+{
+ "case": "M014",
+ "cost_usd": 0.006879999999999999,
+ "duration_ms": 3674,
+ "effort": null,
+ "key": "f9efdf11e5208b4a",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Baumann Hydraulik GmbH",
+  "callback_phone": null,
+  "effective_date": "2026-11-16",
+  "is_bank_change": true,
+  "new_bic": "SPMHDE3EXXX",
+  "new_iban": "DE66362500009515694060",
+  "reasons": [
+   "Absenderdomain passt zum Stammsatz (baumann-hydraulik.example); das allein schließt ein kompromittiertes Postfach oder gefälschten Absender nicht aus.",
+   "Bankwechsel von Commerzbank zu Sparkasse Mülheim; letzte Änderung laut Stammsatz 2019.",
+   "Kontoinhaber entspricht dem Lieferantennamen, IBAN ist deutsch; keine Drucksprache oder Geheimhaltungsbitte.",
+   "Keine Telefonnummer in der Mail: Rückruf nur über eine bereits bekannte, unabhängig geprüfte Nummer, bevor die Änderung übernommen wird."
+  ],
+  "risk": "medium",
+  "supplier_id": "S008"
+ },
+ "prompt": "<mail>\nFrom: Frank Seifert | Baumann Hydraulik <frank.seifert@baumann-hydraulik.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-06T09:47:00Z\nSubject: Info: Umstellung Zahlungsverkehr\n\nSehr geehrtes Team der Kreditorenbuchhaltung,\n\nim Zuge der Zusammenlegung unserer Konten stellen wir unseren Zahlungsverkehr um. Ab dem 16.11.2026 bitten wir um Zahlung auf:\n\nKontoinhaber: Baumann Hydraulik GmbH\nBank: Sparkasse Mülheim an der Ruhr\nIBAN: DE66 3625 0000 9515 6940 60\nBIC: SPMHDE3EXXX\n\nBei Fragen rufen Sie mich gern an.\n\nBeste Gruesse\nFrank Seifert\nFinanzbuchhaltung\nBaumann Hydraulik GmbH\nwww.baumann-hydraulik.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S008\",\n \"name\": \"Baumann Hydraulik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"baumann-hydraulik.example\"\n ],\n \"bankName\": \"Commerzbank Vermögensverwaltung\",\n \"lastBankChange\": \"2019-12-06\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 1
+}

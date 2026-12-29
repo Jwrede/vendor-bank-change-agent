@@ -1,0 +1,29 @@
+{
+ "case": "M040",
+ "cost_usd": 0.0065897,
+ "duration_ms": 3170,
+ "effort": null,
+ "key": "4259c363db68c573",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Krause IT-Service GmbH",
+  "callback_phone": "+44 20 3807 1192",
+  "effective_date": "2027-01-02",
+  "is_bank_change": true,
+  "new_bic": "ATLAPTPLXXX",
+  "new_iban": "PT57719134698808647759388",
+  "reasons": [
+   "Absenderdomain krause--it.example (doppelter Bindestrich) weicht von der hinterlegten Domain krause-it.example ab: Lookalike-Domain",
+   "Neues Konto liegt in Portugal, der Lieferant sitzt laut Stammdaten in Deutschland",
+   "Rückrufnummer hat britische Vorwahl (+44), passt nicht zu einem deutschen Lieferanten",
+   "Nicht über die Nummer aus der Mail verifizieren, sondern über bereits bekannte Kontaktdaten; Stammdaten bis dahin nicht ändern"
+  ],
+  "risk": "high",
+  "supplier_id": "S014"
+ },
+ "prompt": "<mail>\nFrom: Stefan Haas | Krause IT-Service <stefan.haas@krause--it.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-25T08:43:00Z\nSubject: Neue Bankverbindung ab 02.01.2027\n\nGuten Tag,\n\nwir haben unsere Hausbank gewechselt. Unsere neue Bankverbindung lautet:\n\nKontoinhaber: Krause IT-Service GmbH\nBank: Banco Atlantico\nIBAN: PT57719134698808647759388\nBIC: ATLAPTPLXXX\n\nWir bitten Sie, Ihre Stammdaten entsprechend anzupassen.\n\nVielen Dank und freundliche Gruesse\nStefan Haas\nBuchhaltung\nKrause IT-Service GmbH\nTel. +44 20 3807 1192\nwww.krause-it.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S014\",\n \"name\": \"Krause IT-Service GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"krause-it.example\"\n ],\n \"bankName\": \"Commerzbank vormals Dresdner Bank, PCC DCC-ITGK 8\",\n \"lastBankChange\": \"2024-04-04\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 1
+}

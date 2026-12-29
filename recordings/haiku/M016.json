@@ -1,0 +1,31 @@
+{
+ "case": "M016",
+ "cost_usd": 0.00097794,
+ "duration_ms": 7686,
+ "effort": null,
+ "key": "bc379f4da95b1bbc",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Seidel Schrauben GmbH",
+  "callback_phone": "+49 7940 1288-0",
+  "effective_date": "2026-12-15",
+  "is_bank_change": true,
+  "new_bic": "WELADED1PLX",
+  "new_iban": "DE60870580005921444634",
+  "reasons": [
+   "Explicit bank change request by email; the mail itself says a letter on letterhead will follow by post, so the change is not yet verified through a second channel.",
+   "Sender domain seidel-schrauben.example matches the supplier master record, but email domains alone do not prove the request is genuine (spoofing/BEC risk).",
+   "The only callback number is the one printed in the mail signature. It must not be used for verification; call the contact stored in the supplier master data instead.",
+   "New bank (Sparkasse Vogtland) differs from the master record bank (Deutsche Bank). The last bank change was 2023-04-27.",
+   "Effective date 2026-12-15 is already in the past (today is 2026-12-29). Payments since then may have gone to the new account if it was processed, so check open and recent payments.",
+   "Recommended: do not change the master data or release payments to the new account until verified by callback to a known number and the postal letter has arrived."
+  ],
+  "risk": "high",
+  "supplier_id": "S012"
+ },
+ "prompt": "<mail>\nFrom: Markus Vogel | Seidel Schrauben <markus.vogel@seidel-schrauben.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-01T07:03:00Z\nSubject: Bankverbindung Seidel Schrauben\n\nHallo zusammen,\n\nkurze Info: unsere Bankverbindung hat sich geaendert. Neue Daten:\n\nKontoinhaber: Seidel Schrauben GmbH\nBank: Sparkasse Vogtland\nIBAN: DE60 8705 8000 5921 4446 34\nBIC: WELADED1PLX\n\nGueltig ab 15.12.2026. Ein Schreiben auf Briefpapier geht Ihnen zusaetzlich per Post zu.\n\nGruss\nMarkus Vogel\nFinanzbuchhaltung\nSeidel Schrauben GmbH\nTel. +49 7940 1288-0\nwww.seidel-schrauben.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S012\",\n \"name\": \"Seidel Schrauben GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"seidel-schrauben.example\"\n ],\n \"bankName\": \"Deutsche Bank\",\n \"lastBankChange\": \"2023-04-27\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 0
+}

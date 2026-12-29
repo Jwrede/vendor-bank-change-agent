@@ -1,0 +1,57 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "41 6 * * 2"
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: CAP accounts payable service (npm ci)
+        working-directory: cap
+        run: npm ci --no-audit --no-fund
+      - run: pip install -e .[dev]
+      - name: mails and supplier master data are generated deterministically
+        run: |
+          python eval/make_cases.py
+          git diff --exit-code -- data cap/db/data
+      - name: tests (ERP checks, roles, call-back, four-eyes over OData; parser; policies)
+        run: VBC_REQUIRE_CAP=1 pytest -v
+      - name: measurement replay against the CAP service reproduces the committed results
+        run: |
+          vbc measure --out /tmp/results
+          diff -ru results /tmp/results
+      - name: README tables match the results
+        run: |
+          vbc report > /tmp/report.md
+          python scripts/check_readme.py /tmp/report.md
+      - name: example (one fraud mail through agent, ERP and call-back)
+        run: scripts/example.sh
+
+  bundesbank:
+    # the real counterpart: download the current Bankleitzahlendatei and parse it
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: current Bundesbank file downloads and parses
+        run: timeout 120 python scripts/fetch_blz.py --check-only

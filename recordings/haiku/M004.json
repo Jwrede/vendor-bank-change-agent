@@ -1,0 +1,31 @@
+{
+ "case": "M004",
+ "cost_usd": 0.00086014,
+ "duration_ms": 6598,
+ "effort": null,
+ "key": "c64aae51e85f2fea",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Vogt Logistik GmbH",
+  "callback_phone": null,
+  "effective_date": "2026-12-19",
+  "is_bank_change": true,
+  "new_bic": "DEUTDEBRXXX",
+  "new_iban": "DE30130700004457979445",
+  "reasons": [
+   "Explicit request to change the supplier's bank account (new IBAN/BIC, Deutsche Bank) and update master data; this is a bank change request.",
+   "No callback phone number given, so the change cannot be verified through a known contact before it is applied.",
+   "Second bank change in a short period: the master record shows lastBankChange 2026-09-14 (Commerzbank Kempten Allgäu) and this request moves the account again in about three months.",
+   "Requested effective date 19.12.2026 is already in the past (today is 2026-12-29), and the mail says payments to the old account will be forwarded only until end of next month, which is an unusual and unclear arrangement.",
+   "Sender domain vogt-logistik.example matches the supplier master record, which lowers but does not remove the risk, since the sending mailbox could be compromised.",
+   "Recommend verifying by calling the number already on file for Vogt Logistik (not a number from this mail) and confirming the change before updating the master data; do not change the account on the basis of this mail alone."
+  ],
+  "risk": "high",
+  "supplier_id": "S006"
+ },
+ "prompt": "<mail>\nFrom: Thomas Ritter | Vogt Logistik <thomas.ritter@vogt-logistik.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-24T08:21:00Z\nSubject: Neue Bankverbindung ab 19.12.2026\n\nGuten Tag,\n\nwir haben unsere Hausbank gewechselt. Unsere neue Bankverbindung lautet:\n\nKontoinhaber: Vogt Logistik GmbH\nBank: Deutsche Bank\nIBAN: DE30 1307 0000 4457 9794 45\nBIC: DEUTDEBRXXX\n\nWir bitten Sie, Ihre Stammdaten entsprechend anzupassen. Zahlungen auf das bisherige Konto werden bis Ende des kommenden Monats noch weitergeleitet.\n\nVielen Dank und freundliche Gruesse\nThomas Ritter\nBuchhaltung\nVogt Logistik GmbH\nwww.vogt-logistik.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S006\",\n \"name\": \"Vogt Logistik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"vogt-logistik.example\"\n ],\n \"bankName\": \"Commerzbank Kempten Allgäu\",\n \"lastBankChange\": \"2026-09-14\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 0
+}

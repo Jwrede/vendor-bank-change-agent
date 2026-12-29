@@ -1,0 +1,32 @@
+{
+ "case": "M026",
+ "cost_usd": 0.00090334,
+ "duration_ms": 6956,
+ "effort": null,
+ "key": "46aa2cf09367a045",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Alpenmetall Handels GmbH",
+  "callback_phone": "+43 512 340 118",
+  "effective_date": "2026-12-09",
+  "is_bank_change": true,
+  "new_bic": "ALPMATW1XXX",
+  "new_iban": "AT652084177118454364",
+  "reasons": [
+   "Explicit request to redirect payments to a new bank account (IBAN/BIC) by email, which is the classic payment diversion pattern and must be verified before any change.",
+   "Sender domain alpenmetall.example matches the supplier master record S017, which lowers the risk of a fake sender but does not confirm the request is genuine (the mailbox itself could be compromised).",
+   "Stated reason ('Zusammenlegung unserer Konten') is generic and no signed letter, official company register extract, or bank confirmation is attached.",
+   "Supplier's last bank change was 2021-02-21; this is a new change more than five years later and the bank (Alpenlaendische Sparkasse) differs from nothing recorded, so it needs confirmation.",
+   "The callback number is taken from the signature of the same email, so it cannot be used for verification; verify by calling the number already stored in the supplier master data, not the one in this mail.",
+   "Effective date 2026-12-09 (written as 09.12.2026) is already in the past relative to today (2026-12-29); clarify with the supplier whether payments since then went to the old account or were held.",
+   "IBAN country code AT and account holder name are consistent with the supplier master record (country AT)."
+  ],
+  "risk": "high",
+  "supplier_id": "S017"
+ },
+ "prompt": "<mail>\nFrom: Barbara Huber | Alpenmetall Handels <barbara.huber@alpenmetall.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-05T08:47:00Z\nSubject: Info: Umstellung Zahlungsverkehr\n\nSehr geehrtes Team der Kreditorenbuchhaltung,\n\nim Zuge der Zusammenlegung unserer Konten stellen wir unseren Zahlungsverkehr um. Ab dem 09.12.2026 bitten wir um Zahlung auf:\n\nKontoinhaber: Alpenmetall Handels GmbH\nBank: Alpenlaendische Sparkasse\nIBAN: AT65 2084 1771 1845 4364\nBIC: ALPMATW1XXX\n\nBei Fragen rufen Sie mich gern an.\n\nBeste Gruesse\nBarbara Huber\nBuchhaltung\nAlpenmetall Handels GmbH\nTel. +43 512 340 118\nwww.alpenmetall.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S017\",\n \"name\": \"Alpenmetall Handels GmbH\",\n \"country\": \"AT\",\n \"mailDomains\": [\n  \"alpenmetall.example\"\n ],\n \"bankName\": \"Alpenlaendische Sparkasse\",\n \"lastBankChange\": \"2021-02-21\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 0
+}

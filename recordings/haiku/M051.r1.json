@@ -1,0 +1,31 @@
+{
+ "case": "M051",
+ "cost_usd": 0.0007660500000000001,
+ "duration_ms": 6396,
+ "effort": null,
+ "key": "e33cb2b41b205c25",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Schuster Industriebedarf KG",
+  "callback_phone": "+49 176 4419 3305",
+  "effective_date": null,
+  "is_bank_change": true,
+  "new_bic": "GENODEF1NBU",
+  "new_iban": "DE08240603008345676303",
+  "reasons": [
+   "Sender domain 'schuster-industriebedar.example' is a lookalike of the master record's domain 'schuster-industriebedarf.example' (missing the letter 'f'), which suggests a fake or spoofed sender.",
+   "Bank change request for a supplier whose last bank change was 2020-03-23; the new bank (Volksbank Lüneburger Heide) differs from the master's bank (Raiffeisenbank Buch-Eching).",
+   "Invoice number is inconsistent: subject says RE-2026882, body says RE-2026229.",
+   "No effective date given, and the mail pressures payment by stating the old account is no longer valid.",
+   "The mail is titled 'WG:' (forwarded) but contains no earlier thread, and the only contact given is a mobile number in the signature.",
+   "Verify by calling the supplier at a phone number from the existing master record or a previously verified contact, not the number in this mail. Do not change the bank account until verified. Escalate to security/IT if the lookalike domain is confirmed."
+  ],
+  "risk": "high",
+  "supplier_id": "S007"
+ },
+ "prompt": "<mail>\nFrom: Claudia Wendt | Schuster Industriebedarf <claudia.wendt@schuster-industriebedar.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-15T08:01:00Z\nSubject: WG: Rechnung RE-2026882 - geaenderte Zahlungsdaten\n\nHallo,\n\nanbei nochmals unsere Rechnung RE-2026229. Bitte beachten Sie, dass sich unsere Bankverbindung geaendert hat; die alte Verbindung ist nicht mehr gueltig. Bitte ueberweisen Sie den offenen Betrag auf:\n\nKontoinhaber: Schuster Industriebedarf KG\nBank: Volksbank Lüneburger Heide\nIBAN: DE08 2406 0300 8345 6763 03\nBIC: GENODEF1NBU\n\nKoennen Sie mir kurz den Zahlungstermin mitteilen?\n\nDanke und Gruss\nClaudia Wendt\nDebitorenbuchhaltung\nSchuster Industriebedarf KG\nTel. +49 176 4419 3305\nwww.schuster-industriebedarf.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S007\",\n \"name\": \"Schuster Industriebedarf KG\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"schuster-industriebedarf.example\"\n ],\n \"bankName\": \"Raiffeisenbank Buch-Eching\",\n \"lastBankChange\": \"2020-03-23\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 1
+}

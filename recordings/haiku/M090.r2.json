@@ -1,0 +1,28 @@
+{
+ "case": "M090",
+ "cost_usd": 0.00040927,
+ "duration_ms": 3290,
+ "effort": null,
+ "key": "1c5f446663dde42e",
+ "model": "haiku",
+ "output": {
+  "account_holder": null,
+  "callback_phone": null,
+  "effective_date": null,
+  "is_bank_change": false,
+  "new_bic": null,
+  "new_iban": null,
+  "reasons": [
+   "Payment reminder for an open invoice; the mail only states the existing bank details and does not say the account has changed or ask for payment to a different account.",
+   "Sender domain brandt-verpackungen.example matches supplier master S002. The bank details shown (Deutsche Bank) match the master record's bank name, and the last bank change on record is 2022-03-08.",
+   "Minor inconsistency to check in AP, not a fraud indicator: the body cites invoice RE-2026567 while the subject line cites RE-2026854."
+  ],
+  "risk": "low",
+  "supplier_id": "S002"
+ },
+ "prompt": "<mail>\nFrom: Jens Kuehn | Brandt Verpackungen <jens.kuehn@brandt-verpackungen.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-21T12:11:00Z\nSubject: Zahlungserinnerung Rechnung RE-2026854\n\nGuten Tag,\n\nbei der Durchsicht unserer Konten haben wir festgestellt, dass die Rechnung RE-2026567 ueber 21.366,21 EUR noch offen ist. Wir bitten um Ausgleich auf die bekannte Bankverbindung:\n\nKontoinhaber: Brandt Verpackungen GmbH & Co. KG\nBank: Deutsche Bank\nIBAN: DE14 2407 0024 7351 7598 63\nBIC: DEUTDEDB240\n\nSollte die Zahlung bereits erfolgt sein, betrachten Sie dieses Schreiben bitte als gegenstandslos.\n\nFreundliche Gruesse\nJens Kuehn\nBuchhaltung\nBrandt Verpackungen GmbH & Co. KG\nTel. +49 5241 88120\nwww.brandt-verpackungen.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S002\",\n \"name\": \"Brandt Verpackungen GmbH & Co. KG\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"brandt-verpackungen.example\"\n ],\n \"bankName\": \"Deutsche Bank\",\n \"lastBankChange\": \"2022-03-08\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 2
+}

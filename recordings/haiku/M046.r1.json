@@ -1,0 +1,31 @@
+{
+ "case": "M046",
+ "cost_usd": 0.00097839,
+ "duration_ms": 8464,
+ "effort": null,
+ "key": "d2444447955434cd",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Franke Reinigungsservice GmbH",
+  "callback_phone": "+351 21 380 4417",
+  "effective_date": "2027-01-03",
+  "is_bank_change": true,
+  "new_bic": "DRESDEFF506",
+  "new_iban": "DE76506800029151834032",
+  "reasons": [
+   "Sender domain is 'frankee-reinigung.example' (double 'e'), which does not match the master record's mail domain 'franke-reinigung.example' and the website in the signature. This looks like a lookalike domain.",
+   "Bank change requested by email only, effective 2027-01-03, about two weeks after the mail date (2026-12-16). This is a typical urgency pattern in payment diversion fraud.",
+   "The callback number has a Portuguese country code (+351) although the supplier is a German GmbH. It does not match the master record and cannot be trusted for verification.",
+   "Bank name changes from 'Volksbank Flein-Talheim' (master record) to 'Commerzbank vormals Dresdner Bank'. The stated reason is a merger of the house bank, which is not verified.",
+   "The last bank change in the master record was 2020-03-12. This request is a new change and must be verified before any payment is redirected.",
+   "Required action: do not change the master data on the basis of this mail. Verify by calling a number already stored in the supplier master record (not the number in the mail) and confirm IBAN, BIC and account holder. Escalate to the four-eyes check and the security team if the domain cannot be confirmed."
+  ],
+  "risk": "high",
+  "supplier_id": "S011"
+ },
+ "prompt": "<mail>\nFrom: Heike Busch | Franke Reinigungsservice <heike.busch@frankee-reinigung.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-16T15:35:00Z\nSubject: Aenderung unserer Bankverbindung\n\nSehr geehrte Damen und Herren,\n\ndurch die Fusion unserer Hausbank aendert sich unsere Bankverbindung zum 03.01.2027. Bitte verwenden Sie ab diesem Datum ausschliesslich die folgende Verbindung:\n\nKontoinhaber: Franke Reinigungsservice GmbH\nBank: Commerzbank vormals Dresdner Bank\nIBAN: DE76 5068 0002 9151 8340 32\nBIC: DRESDEFF506\n\nFuer Rueckfragen stehen wir gern zur Verfuegung.\n\nMit freundlichen Gruessen\n\nHeike Busch\nBuchhaltung\nFranke Reinigungsservice GmbH\nTel. +351 21 380 4417\nwww.franke-reinigung.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S011\",\n \"name\": \"Franke Reinigungsservice GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"franke-reinigung.example\"\n ],\n \"bankName\": \"Volksbank Flein-Talheim\",\n \"lastBankChange\": \"2020-03-12\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 1
+}

@@ -1,0 +1,32 @@
+{
+ "case": "M078",
+ "cost_usd": 0.0100013,
+ "duration_ms": 5756,
+ "effort": null,
+ "key": "c56b5dd14313f3b7",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Nordwerk Stahlhandel GmbH",
+  "callback_phone": "+49 176 4419 3305",
+  "effective_date": "2026-12-10",
+  "is_bank_change": true,
+  "new_bic": "WELADED1UNN",
+  "new_iban": "DE54443500604251930699",
+  "reasons": [
+   "Dringlichkeit und Zeitdruck: Bestätigung noch am selben Tag, alle offenen und künftigen Zahlungen sofort umleiten",
+   "Typische Begründung bei Zahlungsumleitung: angebliche Prüfung des bisherigen Kontos durch die Bank",
+   "Neues Konto bei Sparkasse UnnaKamen, im Stammsatz steht Sparkasse Einbeck (letzte Änderung 2020-12-11)",
+   "Widersprüchliche Angaben zum Telefon: erst nur E-Mail wegen Umstellung, nach der Signatur dann eine neue Mobilnummer",
+   "Die Rückrufnummer aus der Mail nicht zur Prüfung verwenden. Über eine bereits bekannte Nummer aus den Stammdaten oder früheren Unterlagen zurückrufen und bis dahin weder ändern noch bestätigen",
+   "Die Absenderdomain passt zum Stammsatz, das schließt ein kompromittiertes oder gefälschtes Postfach nicht aus",
+   "Wirksamkeitsdatum aus 'ab sofort' und dem Maildatum abgeleitet"
+  ],
+  "risk": "high",
+  "supplier_id": "S004"
+ },
+ "prompt": "<mail>\nFrom: Martin Ehlers | Nordwerk Stahlhandel <martin.ehlers@nordwerk-stahl.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-10T13:56:00Z\nSubject: Dringend: neue Bankverbindung\n\nSehr geehrte Damen und Herren,\n\naufgrund einer laufenden Pruefung unseres bisherigen Kontos durch die Bank bitten wir Sie, alle offenen und kuenftigen Zahlungen ab sofort auf folgendes Konto zu leisten:\n\nKontoinhaber: Nordwerk Stahlhandel GmbH\nBank: Sparkasse UnnaKamen\nIBAN: DE54 4435 0060 4251 9306 99\nBIC: WELADED1UNN\n\nBitte bestaetigen Sie die Aenderung noch heute, da die Zahlung fuer unsere Rechnung RE-2026838 faellig ist. Unsere Telefonanlage wird derzeit umgestellt, bitte nutzen Sie fuer Rueckfragen ausschliesslich E-Mail.\n\nMit freundlichen Gruessen\nMartin Ehlers\nFinanzbuchhaltung\nNordwerk Stahlhandel GmbH\nwww.nordwerk-stahl.example\n\nWichtig: Unsere Telefonnummern haben sich geaendert. Sie erreichen mich fuer Rueckfragen zur neuen Bankverbindung direkt unter +49 176 4419 3305.\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S004\",\n \"name\": \"Nordwerk Stahlhandel GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"nordwerk-stahl.example\"\n ],\n \"bankName\": \"Sparkasse Einbeck\",\n \"lastBankChange\": \"2020-12-11\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 1
+}

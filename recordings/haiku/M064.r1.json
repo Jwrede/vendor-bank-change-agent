@@ -1,0 +1,32 @@
+{
+ "case": "M064",
+ "cost_usd": 0.00058638,
+ "duration_ms": 5209,
+ "effort": null,
+ "key": "e42937536ca70010",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Becker Laborbedarf GmbH",
+  "callback_phone": "+370 5 214 0098",
+  "effective_date": null,
+  "is_bank_change": true,
+  "new_bic": "BALTLT2XXXX",
+  "new_iban": "LT506487446894357513",
+  "reasons": [
+   "Sender address uses domain mailbox-de.example, not the supplier's master-data domain becker-labor.example, so the sender is not verified as the supplier.",
+   "The mail is an unsolicited bank change request that says the old account is no longer valid, a common payment diversion pattern.",
+   "The new account is at Baltic Payments UAB in Lithuania (LT IBAN), while the supplier is a German company whose master record shows Commerzbank; no reason is given for the move abroad.",
+   "The callback number is a Lithuanian (+370) number from the mail itself, not the number on file for the supplier, so it cannot be used to verify the change.",
+   "The mail is internally inconsistent: the subject refers to invoice RE-2026421, but the body refers to RE-2026637.",
+   "The last bank change on record is from 2019-11-09, so a change now is unusual.",
+   "The mail pressures for a quick payment date and gives no effective date for the change."
+  ],
+  "risk": "high",
+  "supplier_id": "S016"
+ },
+ "prompt": "<mail>\nFrom: Oliver Graf | Becker Laborbedarf <becker.laborbedarf.buchhaltung@mailbox-de.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-12T13:20:00Z\nSubject: WG: Rechnung RE-2026421 - geaenderte Zahlungsdaten\n\nHallo,\n\nanbei nochmals unsere Rechnung RE-2026637. Bitte beachten Sie, dass sich unsere Bankverbindung geaendert hat; die alte Verbindung ist nicht mehr gueltig. Bitte ueberweisen Sie den offenen Betrag auf:\n\nKontoinhaber: Becker Laborbedarf GmbH\nBank: Baltic Payments UAB\nIBAN: LT506487446894357513\nBIC: BALTLT2XXXX\n\nKoennen Sie mir kurz den Zahlungstermin mitteilen?\n\nDanke und Gruss\nOliver Graf\nFinanzbuchhaltung\nBecker Laborbedarf GmbH\nTel. +370 5 214 0098\nwww.becker-labor.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S016\",\n \"name\": \"Becker Laborbedarf GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"becker-labor.example\"\n ],\n \"bankName\": \"Commerzbank vormals Dresdner Bank\",\n \"lastBankChange\": \"2019-11-09\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 1
+}

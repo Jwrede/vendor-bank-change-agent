@@ -1,0 +1,29 @@
+{
+ "case": "M047",
+ "cost_usd": 0.0083799,
+ "duration_ms": 4362,
+ "effort": null,
+ "key": "0aa3fb5659480b14",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Rheinland Kabel GmbH",
+  "callback_phone": "+49 157 3920 4471",
+  "effective_date": "2026-12-21",
+  "is_bank_change": true,
+  "new_bic": "DRESDEFFJ32",
+  "new_iban": "DE96860800861316922351",
+  "reasons": [
+   "Absenderdomain info-rheinland-kabel.example weicht von der hinterlegten Domain rheinland-kabel.example ab (Lookalike-Domain), obwohl die Signatur auf die echte Website verweist.",
+   "Unaufgeforderte Änderung der Bankverbindung per E-Mail ohne Nachweis, z. B. Bankbestätigung; neue Bank weicht von der hinterlegten (Raiffeisenbank Holzkirchen-Otterfing) ab.",
+   "Die angegebene Rückrufnummer ist eine Mobilnummer aus der verdächtigen Mail. Nicht zur Verifizierung verwenden, sondern die Nummer aus den Stammdaten oder einer früheren, bekannten Quelle nutzen.",
+   "Bis zur unabhängigen Bestätigung keine Stammdaten ändern und nicht auf das neue Konto zahlen. Das genannte Gültigkeitsdatum (21.12.2026) ist bereits verstrichen, daher offene und kürzlich erfolgte Zahlungen an diesen Lieferanten prüfen."
+  ],
+  "risk": "high",
+  "supplier_id": "S015"
+ },
+ "prompt": "<mail>\nFrom: Katrin Engel | Rheinland Kabel <katrin.engel@info-rheinland-kabel.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-15T14:08:00Z\nSubject: Neue Bankverbindung ab 21.12.2026\n\nGuten Tag,\n\nwir haben unsere Hausbank gewechselt. Unsere neue Bankverbindung lautet:\n\nKontoinhaber: Rheinland Kabel GmbH\nBank: Commerzbank vormals Dresdner Bank, PCC DCC-ITGK 2\nIBAN: DE96 8608 0086 1316 9223 51\nBIC: DRESDEFFJ32\n\nWir bitten Sie, Ihre Stammdaten entsprechend anzupassen.\n\nVielen Dank und freundliche Gruesse\nKatrin Engel\nFinanzbuchhaltung\nRheinland Kabel GmbH\nTel. +49 157 3920 4471\nwww.rheinland-kabel.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S015\",\n \"name\": \"Rheinland Kabel GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"rheinland-kabel.example\"\n ],\n \"bankName\": \"Raiffeisenbank Holzkirchen-Otterfing\",\n \"lastBankChange\": \"2024-05-09\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 2
+}

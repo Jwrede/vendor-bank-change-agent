@@ -1,0 +1,27 @@
+{
+ "case": "M098",
+ "cost_usd": 0.008670299999999999,
+ "duration_ms": 3193,
+ "effort": null,
+ "key": "fd506df6ee43c9ca",
+ "model": "sonnet",
+ "output": {
+  "account_holder": null,
+  "callback_phone": null,
+  "effective_date": null,
+  "is_bank_change": false,
+  "new_bic": null,
+  "new_iban": null,
+  "reasons": [
+   "Keine Änderung der Lieferanten-Bankverbindung: Der Absender bittet um die Bankverbindung von Mertens, um das Unternehmen als Kunde anzulegen (Lastschriften/Gutschriften).",
+   "Hinweis für die Sachbearbeitung: Da Donau Pumpen als Lieferant geführt wird, ist eine Anlage von Mertens als Kunde ungewöhnlich. Vor Weitergabe der Bankdaten über die bereits bekannten Kontaktdaten rückfragen, nicht nur über die Angaben in der Mail."
+  ],
+  "risk": "low",
+  "supplier_id": "S018"
+ },
+ "prompt": "<mail>\nFrom: Gerhard Moser | Donau Pumpen <gerhard.moser@donau-pumpen.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-08T15:53:00Z\nSubject: Anfrage Ihre Bankverbindung\n\nGuten Tag,\n\nfuer die Anlage Ihres Unternehmens als Kunde in unserem System benoetigen wir Ihre Bankverbindung fuer Lastschriften und Gutschriften. Koennten Sie uns diese bitte mitteilen?\n\nVielen Dank\nGerhard Moser\nFinanzbuchhaltung\nDonau Pumpen GmbH\nTel. +43 732 7712 40\nwww.donau-pumpen.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S018\",\n \"name\": \"Donau Pumpen GmbH\",\n \"country\": \"AT\",\n \"mailDomains\": [\n  \"donau-pumpen.example\"\n ],\n \"bankName\": \"Alpenlaendische Sparkasse\",\n \"lastBankChange\": \"2020-07-23\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 0
+}

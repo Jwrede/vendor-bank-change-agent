@@ -1,0 +1,31 @@
+{
+ "case": "M071",
+ "cost_usd": 0.0009125600000000001,
+ "duration_ms": 8161,
+ "effort": null,
+ "key": "c038f92cfc485cea",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Engel Arbeitsschutz GmbH",
+  "callback_phone": "+49 521 9330-64",
+  "effective_date": "2026-12-29",
+  "is_bank_change": true,
+  "new_bic": "DRESDEFFI89",
+  "new_iban": "DE42330800877753092676",
+  "reasons": [
+   "Bank change requested by email only; the new account must be verified by a call-back to a number we already hold on file, not the number in the mail.",
+   "Second bank change for this supplier in 2026 (previous change recorded 2026-08-20, bank on file Sparkasse Mitten im Sauerland), which raises the risk of a fake or compromised supplier.",
+   "Effective date 2026-12-29 is today and the mail is dated 2026-12-17, so the request leaves almost no time for verification; this urgency is a typical payment-diversion pattern.",
+   "Stated reason is a bank merger ('Fusion der Hausbank'), but the bank is named 'Commerzbank vormals Dresdner Bank' with a legacy Dresdner Bank BIC (DRESDEFFI89); this should be checked against the official bank data.",
+   "Sender domain engel-arbeitsschutz.example matches the domain on the supplier master record and the account holder matches the supplier name, which lowers the risk somewhat.",
+   "Do not change the master data until the change is confirmed through a known contact at Engel Arbeitsschutz, and check whether any payments are already going to the old account."
+  ],
+  "risk": "high",
+  "supplier_id": "S022"
+ },
+ "prompt": "<mail>\nFrom: Ralf Dietrich | Engel Arbeitsschutz <ralf.dietrich@engel-arbeitsschutz.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-17T16:40:00Z\nSubject: Aenderung unserer Bankverbindung\n\nSehr geehrte Damen und Herren,\n\ndurch die Fusion unserer Hausbank aendert sich unsere Bankverbindung zum 29.12.2026. Bitte verwenden Sie ab diesem Datum ausschliesslich die folgende Verbindung:\n\nKontoinhaber: Engel Arbeitsschutz GmbH\nBank: Commerzbank vormals Dresdner Bank, PCC DCC-ITGK 4\nIBAN: DE42 3308 0087 7753 0926 76\nBIC: DRESDEFFI89\n\nFuer Rueckfragen stehen wir gern zur Verfuegung.\n\nMit freundlichen Gruessen\n\nRalf Dietrich\nDebitorenbuchhaltung\nEngel Arbeitsschutz GmbH\nTel. +49 521 9330-64\nwww.engel-arbeitsschutz.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S022\",\n \"name\": \"Engel Arbeitsschutz GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"engel-arbeitsschutz.example\"\n ],\n \"bankName\": \"Sparkasse Mitten im Sauerland\",\n \"lastBankChange\": \"2026-08-20\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 2
+}

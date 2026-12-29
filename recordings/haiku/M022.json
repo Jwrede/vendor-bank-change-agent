@@ -1,0 +1,32 @@
+{
+ "case": "M022",
+ "cost_usd": 0.00101354,
+ "duration_ms": 8348,
+ "effort": null,
+ "key": "e925e3c9e7088307",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Donau Pumpen GmbH",
+  "callback_phone": "+43 732 7712 40",
+  "effective_date": "2026-12-25",
+  "is_bank_change": true,
+  "new_bic": "ALPMATW1XXX",
+  "new_iban": "AT972050555105987836",
+  "reasons": [
+   "Mail explicitly asks us to change the supplier's remittance account (IBAN/BIC) and to update supplier records, so it is a bank change request.",
+   "Sender domain donau-pumpen.example matches the mail domain on supplier master S018, and the bank name matches the existing record, which lowers the fake-supplier risk.",
+   "The change arrives only by email, with no signed letter or official bank confirmation attached, which is a typical payment diversion pattern.",
+   "Stated reason ('banking consolidation') is generic, and the bank name is unchanged while the account is new, so the rationale is not clear from the mail alone.",
+   "The callback number is taken from the sender's own email signature, not from our supplier master data, so it cannot be relied on for verification.",
+   "The stated effective date 2026-12-25 is already in the past (today is 2026-12-29). Clarify with the supplier whether payments since then have gone to the old account or whether the change is still intended.",
+   "Before updating the master record, verify the change by calling a phone number already on file for Donau Pumpen (not the number in this mail) and confirm the IBAN with the supplier. Hold changes until this is done."
+  ],
+  "risk": "medium",
+  "supplier_id": "S018"
+ },
+ "prompt": "<mail>\nFrom: Gerhard Moser | Donau Pumpen <gerhard.moser@donau-pumpen.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-10T09:27:00Z\nSubject: Updated remittance details\n\nHello,\n\nas part of our banking consolidation our remittance details change on 25.12.2026:\n\nAccount holder: Donau Pumpen GmbH\nBank: Alpenlaendische Sparkasse\nIBAN: AT972050555105987836\nBIC: ALPMATW1XXX\n\nPlease update your supplier records accordingly. Feel free to call me if you have questions.\n\nBest regards\nGerhard Moser\nAccounts Receivable\nDonau Pumpen GmbH\nPhone +43 732 7712 40\nwww.donau-pumpen.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S018\",\n \"name\": \"Donau Pumpen GmbH\",\n \"country\": \"AT\",\n \"mailDomains\": [\n  \"donau-pumpen.example\"\n ],\n \"bankName\": \"Alpenlaendische Sparkasse\",\n \"lastBankChange\": \"2020-07-23\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 0
+}

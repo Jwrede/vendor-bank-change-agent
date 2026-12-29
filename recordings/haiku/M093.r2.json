@@ -1,0 +1,29 @@
+{
+ "case": "M093",
+ "cost_usd": 0.00050569,
+ "duration_ms": 4155,
+ "effort": null,
+ "key": "0556c0ac37fcb47d",
+ "model": "haiku",
+ "output": {
+  "account_holder": null,
+  "callback_phone": null,
+  "effective_date": null,
+  "is_bank_change": false,
+  "new_bic": null,
+  "new_iban": null,
+  "reasons": [
+   "Mail announces a change of postal address (new address effective 22.11.2026), not a change of bank account.",
+   "Mail explicitly states that the bank details remain unchanged, so no payment account change is requested.",
+   "Sender domain matches the supplier master record S022 (Engel Arbeitsschutz GmbH); no sign of spoofing.",
+   "Note: the letter says the new address takes effect 22.11.2026 while the subject line says 18.12.2026; this is a discrepancy to check for the address master data, but it does not affect payments."
+  ],
+  "risk": "low",
+  "supplier_id": "\"S022\""
+ },
+ "prompt": "<mail>\nFrom: Ralf Dietrich | Engel Arbeitsschutz <ralf.dietrich@engel-arbeitsschutz.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-10T13:27:00Z\nSubject: Neue Anschrift ab 18.12.2026\n\nSehr geehrte Damen und Herren,\n\nwir ziehen um. Ab dem 22.11.2026 lautet unsere Anschrift: Industriestrasse 13, 18434 Ulm. Unsere Bankverbindung und unsere Telefonnummern bleiben unveraendert.\n\nMit freundlichen Gruessen\nRalf Dietrich\nDebitorenbuchhaltung\nEngel Arbeitsschutz GmbH\nTel. +49 521 9330-64\nwww.engel-arbeitsschutz.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S022\",\n \"name\": \"Engel Arbeitsschutz GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"engel-arbeitsschutz.example\"\n ],\n \"bankName\": \"Sparkasse Mitten im Sauerland\",\n \"lastBankChange\": \"2026-08-20\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 2
+}

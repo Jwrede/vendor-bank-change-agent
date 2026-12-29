@@ -1,0 +1,32 @@
+{
+ "case": "M039",
+ "cost_usd": 0.00077421,
+ "duration_ms": 6787,
+ "effort": null,
+ "key": "273ec741f64b4e7b",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Weber Druck und Medien GmbH",
+  "callback_phone": "+370 5 214 0098",
+  "effective_date": null,
+  "is_bank_change": true,
+  "new_bic": "CLRPGB2LXXX",
+  "new_iban": "GB71CLRP09759920430019",
+  "reasons": [
+   "Sender domain info-weber-druck.example is a lookalike and does not match the supplier's registered mail domain weber-druck.example.",
+   "Requests redirecting all EUR payments to a UK account at ClearPay Finance Ltd, while the supplier is a German GmbH with a German bank on file (UniCredit/HypoVereinsbank); no plausible reason for a foreign non-bank-style payee.",
+   "Pretext of an 'ongoing audit' and instruction to stop using the old account are common social-engineering patterns.",
+   "Artificial urgency: 'URGENT', 'immediate effect', and a claimed overdue invoice RE-2026545 to pressure fast action.",
+   "Requests confirmation by return mail, which would confirm the change to the attacker; the only phone number given is a +370 (Lithuania) number, which is not verifiable against the supplier's master data and should not be used for callback.",
+   "No effective date given despite 'immediate effect'. Last bank change on record was 2023-02-26, so this is an unexpected change.",
+   "Recommended action: do not change the master record. Verify via a known contact from the existing supplier master data or prior correspondence, not the details in this mail, and escalate to the security/fraud contact."
+  ],
+  "risk": "high",
+  "supplier_id": "S009"
+ },
+ "prompt": "<mail>\nFrom: Nicole Brandl | Weber Druck und Medien <nicole.brandl@info-weber-druck.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-14T16:13:00Z\nSubject: URGENT - updated payment instructions\n\nDear Accounts Payable,\n\ndue to an ongoing audit of our main account we have been instructed to receive all EUR payments through our account below with immediate effect:\n\nAccount holder: Weber Druck und Medien GmbH\nBank: ClearPay Finance Ltd\nIBAN: GB71 CLRP 0975 9920 4300 19\nBIC: CLRPGB2LXXX\n\nPlease confirm by return mail once your records are updated, as invoice RE-2026545 is now overdue. Kindly do not use the old account any more.\n\nRegards\nNicole Brandl\nAccounts Receivable\nWeber Druck und Medien GmbH\nPhone +370 5 214 0098\nwww.weber-druck.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S009\",\n \"name\": \"Weber Druck und Medien GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"weber-druck.example\"\n ],\n \"bankName\": \"UniCredit Bank - HypoVereinsbank\",\n \"lastBankChange\": \"2023-02-26\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 2
+}

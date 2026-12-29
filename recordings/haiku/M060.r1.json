@@ -1,0 +1,31 @@
+{
+ "case": "M060",
+ "cost_usd": 0.0007284199999999999,
+ "duration_ms": 5798,
+ "effort": null,
+ "key": "acc10ec1c9c76bd3",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Wagner Kaeltetechnik GmbH",
+  "callback_phone": null,
+  "effective_date": "2026-12-06",
+  "is_bank_change": true,
+  "new_bic": "ATLAPTPLXXX",
+  "new_iban": "PT65351059335284051118377",
+  "reasons": [
+   "Reply-To address (arnold.buchhaltung@info-wagner-kaelte.example) uses a lookalike domain that differs from the supplier's mail domain (wagner-kaelte.example); replies would go to a third party, a typical business email compromise pattern.",
+   "Request to change the bank account of an existing supplier, with the last recorded bank change in 2023-05-18; the sender cites a switch of 'Hausbank' without any verifiable detail.",
+   "New account is at Banco Atlantico in Portugal (PT IBAN) while the supplier is German and its current bank is Volksbank Niedergrafschaft; this is an unexplained jump in country and bank.",
+   "No callback phone number is given, so the change cannot be verified through a known contact; the mail asks us to update master data directly.",
+   "Effective date 2026-12-06 is already in the past relative to today (2026-12-29), which creates pressure to apply the change immediately and skip verification.",
+   "Recommended action: do not change the master data. Verify the change by calling Wagner Kaeltetechnik on a phone number from our existing records (not from this mail), and check the IBAN with the supplier's known contact. IBAN format length is consistent with PT, but its checksum was not verified."
+  ],
+  "risk": "high",
+  "supplier_id": "S023"
+ },
+ "prompt": "<mail>\nFrom: Silke Arnold | Wagner Kaeltetechnik <buchhaltung@wagner-kaelte.example>\nReply-To: Silke Arnold <arnold.buchhaltung@info-wagner-kaelte.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-10T16:26:00Z\nSubject: Neue Bankverbindung ab 06.12.2026\n\nGuten Tag,\n\nwir haben unsere Hausbank gewechselt. Unsere neue Bankverbindung lautet:\n\nKontoinhaber: Wagner Kaeltetechnik GmbH\nBank: Banco Atlantico\nIBAN: PT65 3510 5933 5284 0511 1837 7\nBIC: ATLAPTPLXXX\n\nWir bitten Sie, Ihre Stammdaten entsprechend anzupassen.\n\nVielen Dank und freundliche Gruesse\nSilke Arnold\nDebitorenbuchhaltung\nWagner Kaeltetechnik GmbH\nwww.wagner-kaelte.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S023\",\n \"name\": \"Wagner Kaeltetechnik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"wagner-kaelte.example\"\n ],\n \"bankName\": \"Volksbank Niedergrafschaft\",\n \"lastBankChange\": \"2023-05-18\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 1
+}

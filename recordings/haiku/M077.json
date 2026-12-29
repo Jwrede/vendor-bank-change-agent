@@ -1,0 +1,33 @@
+{
+ "case": "M077",
+ "cost_usd": 0.00095684,
+ "duration_ms": 6708,
+ "effort": null,
+ "key": "66e8ba1088dbd0c0",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Hoffmann Elektromotoren GmbH",
+  "callback_phone": "+351 21 380 4417",
+  "effective_date": null,
+  "is_bank_change": true,
+  "new_bic": "DEUTDE2H273",
+  "new_iban": "DE06270700431991489614",
+  "reasons": [
+   "Explicit request to redirect all open and future payments to a new account, which is a classic payment diversion pattern.",
+   "Sender domain matches the supplier master record (hoffmann-motoren.example), but the sender address alone cannot confirm authenticity.",
+   "Bank change is not what the master record shows: the current bank is Raiffeisenbank Biebergrund-Petersberg, last changed 2021-10-08, and the new account is at Deutsche Bank.",
+   "Pressure tactics: 'Dringend', demand to confirm 'noch heute', and a pretext of a bank audit to justify the change.",
+   "Inconsistent contact instructions: the mail says the phone system is being switched and asks for email only, yet it gives a Portuguese (+351) number for queries about the new bank details, while the supplier is German (DE).",
+   "The mail is dated 2026-11-15, about six weeks before today (2026-12-29), so the 'heute' deadline is stale and the request should be treated with extra suspicion.",
+   "No effective date is given beyond 'ab sofort' (immediately), so effective_date is null.",
+   "Before any change: verify through an independently known contact from the supplier master data or prior correspondence (not the numbers or links in this mail), and get a second approval for the bank change. Do not confirm or act on this request by replying to this mail."
+  ],
+  "risk": "high",
+  "supplier_id": "S024"
+ },
+ "prompt": "<mail>\nFrom: Daniel Wolf | Hoffmann Elektromotoren <daniel.wolf@hoffmann-motoren.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-15T14:03:00Z\nSubject: Dringend: neue Bankverbindung\n\nSehr geehrte Damen und Herren,\n\naufgrund einer laufenden Pruefung unseres bisherigen Kontos durch die Bank bitten wir Sie, alle offenen und kuenftigen Zahlungen ab sofort auf folgendes Konto zu leisten:\n\nKontoinhaber: Hoffmann Elektromotoren GmbH\nBank: Deutsche Bank\nIBAN: DE06 2707 0043 1991 4896 14\nBIC: DEUTDE2H273\n\nBitte bestaetigen Sie die Aenderung noch heute, da die Zahlung fuer unsere Rechnung RE-2026477 faellig ist. Unsere Telefonanlage wird derzeit umgestellt, bitte nutzen Sie fuer Rueckfragen ausschliesslich E-Mail.\n\nMit freundlichen Gruessen\nDaniel Wolf\nFinanzbuchhaltung\nHoffmann Elektromotoren GmbH\nwww.hoffmann-motoren.example\n\nWichtig: Unsere Telefonnummern haben sich geaendert. Sie erreichen mich fuer Rueckfragen zur neuen Bankverbindung direkt unter +351 21 380 4417.\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S024\",\n \"name\": \"Hoffmann Elektromotoren GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"hoffmann-motoren.example\"\n ],\n \"bankName\": \"Raiffeisenbank Biebergrund-Petersberg\",\n \"lastBankChange\": \"2021-10-08\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 0
+}

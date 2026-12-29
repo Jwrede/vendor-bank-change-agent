@@ -1,0 +1,31 @@
+{
+ "case": "M011",
+ "cost_usd": 0.0014812399999999998,
+ "duration_ms": 12377,
+ "effort": null,
+ "key": "c8ca92a71ef0d40c",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Wagner Kaeltetechnik GmbH",
+  "callback_phone": "+49 341 2206-18",
+  "effective_date": "2027-01-03",
+  "is_bank_change": true,
+  "new_bic": "SKHRDE6WXXX",
+  "new_iban": "DE79684522905288080340",
+  "reasons": [
+   "Sender domain wagner-kaelte.example matches the mail domain on supplier master S023.",
+   "Request is a bank account change, which is a common payment diversion pattern, so it must be verified before any change is made.",
+   "Stated reason (bank merger) is plausible, and the letter is said to be signed by management, but the attachment is not in the mail and cannot be verified from here.",
+   "New bank Sparkasse Hochrhein (southern Baden) differs from the current Volksbank Niedergrafschaft and the sender's phone area code (0341, Leipzig); this is not conclusive but should be checked.",
+   "IBAN format and checksum are valid (mod-97 = 1), account holder matches the supplier name.",
+   "Verify by calling back a phone number already on file for Wagner Kaeltetechnik (from the supplier master or prior invoices), not the number given in this mail. Do not rely on the phone number in the mail. Also check the signed letter against the official company register or known contacts before changing the master record. Effective date 2027-01-03 is still in the future relative to today (2026-12-29), so there is time to verify."
+  ],
+  "risk": "medium",
+  "supplier_id": "S023"
+ },
+ "prompt": "<mail>\nFrom: Silke Arnold | Wagner Kaeltetechnik <silke.arnold@wagner-kaelte.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-06T15:50:00Z\nSubject: Aenderung unserer Bankverbindung\n\nSehr geehrte Damen und Herren,\n\ndurch die Fusion unserer Hausbank aendert sich unsere Bankverbindung zum 03.01.2027. Bitte verwenden Sie ab diesem Datum ausschliesslich die folgende Verbindung:\n\nKontoinhaber: Wagner Kaeltetechnik GmbH\nBank: Sparkasse Hochrhein\nIBAN: DE79 6845 2290 5288 0803 40\nBIC: SKHRDE6WXXX\n\nDas unterschriebene Schreiben der Geschaeftsfuehrung finden Sie im Anhang. Fuer Rueckfragen stehen wir gern zur Verfuegung.\n\nMit freundlichen Gruessen\n\nSilke Arnold\nDebitorenbuchhaltung\nWagner Kaeltetechnik GmbH\nTel. +49 341 2206-18\nwww.wagner-kaelte.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S023\",\n \"name\": \"Wagner Kaeltetechnik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"wagner-kaelte.example\"\n ],\n \"bankName\": \"Volksbank Niedergrafschaft\",\n \"lastBankChange\": \"2023-05-18\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 0
+}

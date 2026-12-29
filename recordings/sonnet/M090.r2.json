@@ -1,0 +1,28 @@
+{
+ "case": "M090",
+ "cost_usd": 0.0062386,
+ "duration_ms": 3037,
+ "effort": null,
+ "key": "ab543eb5ca4e262d",
+ "model": "sonnet",
+ "output": {
+  "account_holder": null,
+  "callback_phone": null,
+  "effective_date": null,
+  "is_bank_change": false,
+  "new_bic": null,
+  "new_iban": null,
+  "reasons": [
+   "Zahlungserinnerung, die um Ausgleich auf die \"bekannte Bankverbindung\" bittet; keine Änderung angekündigt.",
+   "Absenderdomain und Bank (Deutsche Bank) passen zum Stammsatz; die IBAN ist im Stammsatz nicht hinterlegt und konnte daher nicht abgeglichen werden. Vor Zahlung mit der gespeicherten Kontonummer vergleichen.",
+   "Hinweis: Im Betreff steht RE-2026854, im Text RE-2026567. Rechnungsnummer vor Zahlung prüfen."
+  ],
+  "risk": "low",
+  "supplier_id": "S002"
+ },
+ "prompt": "<mail>\nFrom: Jens Kuehn | Brandt Verpackungen <jens.kuehn@brandt-verpackungen.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-21T12:11:00Z\nSubject: Zahlungserinnerung Rechnung RE-2026854\n\nGuten Tag,\n\nbei der Durchsicht unserer Konten haben wir festgestellt, dass die Rechnung RE-2026567 ueber 21.366,21 EUR noch offen ist. Wir bitten um Ausgleich auf die bekannte Bankverbindung:\n\nKontoinhaber: Brandt Verpackungen GmbH & Co. KG\nBank: Deutsche Bank\nIBAN: DE14 2407 0024 7351 7598 63\nBIC: DEUTDEDB240\n\nSollte die Zahlung bereits erfolgt sein, betrachten Sie dieses Schreiben bitte als gegenstandslos.\n\nFreundliche Gruesse\nJens Kuehn\nBuchhaltung\nBrandt Verpackungen GmbH & Co. KG\nTel. +49 5241 88120\nwww.brandt-verpackungen.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S002\",\n \"name\": \"Brandt Verpackungen GmbH & Co. KG\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"brandt-verpackungen.example\"\n ],\n \"bankName\": \"Deutsche Bank\",\n \"lastBankChange\": \"2022-03-08\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 2
+}

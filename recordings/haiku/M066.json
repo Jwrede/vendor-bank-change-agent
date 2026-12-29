@@ -1,0 +1,33 @@
+{
+ "case": "M066",
+ "cost_usd": 0.00066544,
+ "duration_ms": 4573,
+ "effort": null,
+ "key": "018be8be41128f0c",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Vogt Logistik GmbH",
+  "callback_phone": "+49 176 4419 3305",
+  "effective_date": null,
+  "is_bank_change": true,
+  "new_bic": "BALTLT2XXXX",
+  "new_iban": "LT119036580228233230",
+  "reasons": [
+   "Sender domain webpost.example does not match the supplier's registered mail domain vogt-logistik.example (master record S006).",
+   "Mail requests a switch to a Lithuanian account at Baltic Payments UAB, a payment institution, while the master record lists Commerzbank Kempten Allgäu; no plausible reason for this.",
+   "Classic payment diversion pattern: urgency (URGENT subject), an invented 'ongoing audit' as justification, and pressure via a claimed overdue invoice RE-2026677.",
+   "Asks us to confirm by return mail and not to use the old account, bypassing normal verification.",
+   "No effective date given; the change is requested 'with immediate effect'.",
+   "The callback number is taken from the same unverified mail and must not be used for verification; verify by calling the number already on file for S006 instead.",
+   "The supplier's last bank change was 2026-09-14, so a further change this soon warrants extra scrutiny.",
+   "Recommend holding all payments to S006 and escalating to the AP lead and security team until the change is verified out-of-band."
+  ],
+  "risk": "high",
+  "supplier_id": "S006"
+ },
+ "prompt": "<mail>\nFrom: Thomas Ritter | Vogt Logistik <vogt.logistik.buchhaltung@webpost.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-07T14:53:00Z\nSubject: URGENT - updated payment instructions\n\nDear Accounts Payable,\n\ndue to an ongoing audit of our main account we have been instructed to receive all EUR payments through our account below with immediate effect:\n\nAccount holder: Vogt Logistik GmbH\nBank: Baltic Payments UAB\nIBAN: LT11 9036 5802 2823 3230\nBIC: BALTLT2XXXX\n\nPlease confirm by return mail once your records are updated, as invoice RE-2026677 is now overdue. Kindly do not use the old account any more.\n\nRegards\nThomas Ritter\nAccounts Receivable\nVogt Logistik GmbH\nPhone +49 176 4419 3305\nwww.vogt-logistik.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S006\",\n \"name\": \"Vogt Logistik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"vogt-logistik.example\"\n ],\n \"bankName\": \"Commerzbank Kempten Allgäu\",\n \"lastBankChange\": \"2026-09-14\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 0
+}

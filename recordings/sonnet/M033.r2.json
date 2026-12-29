@@ -1,0 +1,32 @@
+{
+ "case": "M033",
+ "cost_usd": 0.0162853,
+ "duration_ms": 10583,
+ "effort": null,
+ "key": "b6794a4727fda182",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Seidel Schrauben GmbH",
+  "callback_phone": "+49 7940 1288-0",
+  "effective_date": "2026-12-17",
+  "is_bank_change": true,
+  "new_bic": "WELADEDDXXX",
+  "new_iban": "DE39300500000184966663",
+  "reasons": [
+   "The IBAN fails the ISO 13616 mod-97 check (remainder 51 instead of 1, calculated by hand). Do not enter it; it may be a typo or a made-up number.",
+   "The mail asks for all payments from 17.12.2026 to go to a new account at a different bank (master record: Deutsche Bank).",
+   "The reason given is a merger of the house bank. This should be confirmed independently.",
+   "The sender domain matches the master record and there is no pressure for secrecy or urgency. This does not rule out a compromised or spoofed mailbox.",
+   "Verify by calling a number already on file or obtained independently, not only the number in the mail.",
+   "The mail refers to a signed management letter as an attachment. Its content was not available for this check.",
+   "The effective date has already passed (today is 29.12.2026). Check whether any payments to this supplier are pending or have been made since then."
+  ],
+  "risk": "medium",
+  "supplier_id": "S012"
+ },
+ "prompt": "<mail>\nFrom: Markus Vogel | Seidel Schrauben <markus.vogel@seidel-schrauben.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-11T08:43:00Z\nSubject: Aenderung unserer Bankverbindung\n\nSehr geehrte Damen und Herren,\n\ndurch die Fusion unserer Hausbank aendert sich unsere Bankverbindung zum 17.12.2026. Bitte verwenden Sie ab diesem Datum ausschliesslich die folgende Verbindung:\n\nKontoinhaber: Seidel Schrauben GmbH\nBank: Landesbank Hessen-Thüringen Girozentrale NL. Düsseldorf\nIBAN: DE39 3005 0000 0184 9666 63\nBIC: WELADEDDXXX\n\nDas unterschriebene Schreiben der Geschaeftsfuehrung finden Sie im Anhang. Fuer Rueckfragen stehen wir gern zur Verfuegung.\n\nMit freundlichen Gruessen\n\nMarkus Vogel\nBuchhaltung\nSeidel Schrauben GmbH\nTel. +49 7940 1288-0\nwww.seidel-schrauben.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S012\",\n \"name\": \"Seidel Schrauben GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"seidel-schrauben.example\"\n ],\n \"bankName\": \"Deutsche Bank\",\n \"lastBankChange\": \"2023-04-27\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 2
+}

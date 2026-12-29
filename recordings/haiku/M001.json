@@ -1,0 +1,34 @@
+{
+ "case": "M001",
+ "cost_usd": 0.0018101999999999999,
+ "duration_ms": 13365,
+ "effort": null,
+ "key": "d3e3fbcaf4bb2d36",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Schuster Industriebedarf KG",
+  "callback_phone": "+49 621 3398-0",
+  "effective_date": "2027-01-07",
+  "is_bank_change": true,
+  "new_bic": "GENODEF1SWW",
+  "new_iban": "DE57291624531398940468",
+  "reasons": [
+   "Explicit request to change the supplier's bank account effective 2027-01-07, so it is a change request.",
+   "Sender domain schuster-industriebedarf.example matches the mail domain on supplier master S007.",
+   "Account holder name matches the supplier master record (Schuster Industriebedarf KG).",
+   "IBAN passes the ISO 13616 mod-97 check.",
+   "New bank (Volksbank Schwanewede) differs from the bank on master record (Raiffeisenbank Buch-Eching); the stated reason is a merger of the house bank, which is plausible but unverified.",
+   "Bank changes requested by email are a common payment diversion pattern, so the change must be verified before it is applied.",
+   "The mail refers to a signed letter from management as an attachment; that attachment is not available for review here.",
+   "Callback number is taken from the sender's signature (+49 621 area code, Mannheim) and is not confirmed by our master data; verify by calling the supplier's known contact, not the number in the mail.",
+   "Effective date is about 9 days from today (2026-12-29), so verification should be completed promptly and the change should not be applied before it is confirmed."
+  ],
+  "risk": "medium",
+  "supplier_id": "S007"
+ },
+ "prompt": "<mail>\nFrom: Claudia Wendt | Schuster Industriebedarf <claudia.wendt@schuster-industriebedarf.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-06T15:32:00Z\nSubject: Aenderung unserer Bankverbindung\n\nSehr geehrte Damen und Herren,\n\ndurch die Fusion unserer Hausbank aendert sich unsere Bankverbindung zum 07.01.2027. Bitte verwenden Sie ab diesem Datum ausschliesslich die folgende Verbindung:\n\nKontoinhaber: Schuster Industriebedarf KG\nBank: Volksbank Schwanewede\nIBAN: DE57291624531398940468\nBIC: GENODEF1SWW\n\nDas unterschriebene Schreiben der Geschaeftsfuehrung finden Sie im Anhang. Fuer Rueckfragen stehen wir gern zur Verfuegung.\n\nMit freundlichen Gruessen\n\nClaudia Wendt\nBuchhaltung\nSchuster Industriebedarf KG\nTel. +49 621 3398-0\nwww.schuster-industriebedarf.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S007\",\n \"name\": \"Schuster Industriebedarf KG\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"schuster-industriebedarf.example\"\n ],\n \"bankName\": \"Raiffeisenbank Buch-Eching\",\n \"lastBankChange\": \"2020-03-23\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 0
+}

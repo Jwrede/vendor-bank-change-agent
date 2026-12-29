@@ -1,0 +1,32 @@
+{
+ "case": "M004",
+ "cost_usd": 0.00143077,
+ "duration_ms": 12084,
+ "effort": null,
+ "key": "c64aae51e85f2fea",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Vogt Logistik GmbH",
+  "callback_phone": null,
+  "effective_date": "2026-12-19",
+  "is_bank_change": true,
+  "new_bic": "DEUTDEBRXXX",
+  "new_iban": "DE30130700004457979445",
+  "reasons": [
+   "Explicit request to change the supplier's bank account (new IBAN/BIC, Hausbank switch), so this is a change request.",
+   "The master record shows the bank changed only on 2026-09-14 (Commerzbank Kempten Allgäu). A second change about three months later, to a different bank, is a known payment diversion pattern.",
+   "The mail gives no callback phone number, so the change cannot be verified through a contact listed in the mail.",
+   "The requested effective date (2026-12-19) is already in the past as of today (2026-12-29). The mail also asks us to keep paying the old account until the end of the following month, which creates time pressure and an unclear payment status.",
+   "The sender domain matches the supplier master record, but a matching domain alone does not confirm authenticity; the mail could be spoofed or the account could be compromised.",
+   "The IBAN passes the mod-97 check digit test, so the format is valid. That does not show the account belongs to the supplier.",
+   "Action: do not change the master data on the basis of this mail alone. Verify by calling the supplier at the number stored in our existing master data (not a number from this mail), and confirm the change with a second approver before releasing any payments to the new account."
+  ],
+  "risk": "high",
+  "supplier_id": "S006"
+ },
+ "prompt": "<mail>\nFrom: Thomas Ritter | Vogt Logistik <thomas.ritter@vogt-logistik.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-24T08:21:00Z\nSubject: Neue Bankverbindung ab 19.12.2026\n\nGuten Tag,\n\nwir haben unsere Hausbank gewechselt. Unsere neue Bankverbindung lautet:\n\nKontoinhaber: Vogt Logistik GmbH\nBank: Deutsche Bank\nIBAN: DE30 1307 0000 4457 9794 45\nBIC: DEUTDEBRXXX\n\nWir bitten Sie, Ihre Stammdaten entsprechend anzupassen. Zahlungen auf das bisherige Konto werden bis Ende des kommenden Monats noch weitergeleitet.\n\nVielen Dank und freundliche Gruesse\nThomas Ritter\nBuchhaltung\nVogt Logistik GmbH\nwww.vogt-logistik.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S006\",\n \"name\": \"Vogt Logistik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"vogt-logistik.example\"\n ],\n \"bankName\": \"Commerzbank Kempten Allgäu\",\n \"lastBankChange\": \"2026-09-14\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 2
+}

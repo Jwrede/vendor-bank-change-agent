@@ -1,0 +1,30 @@
+{
+ "case": "M030",
+ "cost_usd": 0.009770900000000002,
+ "duration_ms": 5559,
+ "effort": null,
+ "key": "03d429f4b0d3e467",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Hanse Factoring GmbH",
+  "callback_phone": "+49 7231 56610",
+  "effective_date": "2026-12-30",
+  "is_bank_change": true,
+  "new_bic": "OLBODEH2XXX",
+  "new_iban": "DE61280215044923648571",
+  "reasons": [
+   "Payments are to be redirected to a third party (Hanse Factoring GmbH) with a different account holder and bank, a pattern also used in payment diversion fraud.",
+   "The sender domain matches the supplier master record, and the mail has no pressure or secrecy wording. This does not rule out a compromised mailbox or a spoofed sender.",
+   "The mail says an assignment notice from Hanse Factoring is attached, but no attachment content is shown here, so it is unchecked.",
+   "Verify before changing anything: call Baumann Hydraulik on a number already on file, not only the number in this mail, and confirm the assignment with Hanse Factoring through independently researched contact details.",
+   "Time-critical: the change applies from 2026-12-30, tomorrow. If the assignment is genuine and we have received notice, paying Baumann may not discharge the debt (§§ 407, 409 BGB). Hold affected payments until verified and involve Legal if needed."
+  ],
+  "risk": "medium",
+  "supplier_id": "S008"
+ },
+ "prompt": "<mail>\nFrom: Frank Seifert | Baumann Hydraulik <frank.seifert@baumann-hydraulik.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-04T15:45:00Z\nSubject: Abtretungsanzeige / neue Zahlstelle\n\nSehr geehrte Damen und Herren,\n\nwir haben unsere Forderungen im Rahmen eines Factoringvertrags an die Hanse Factoring GmbH abgetreten. Bitte leisten Sie Zahlungen auf unsere Rechnungen ab dem 30.12.2026 mit schuldbefreiender Wirkung nur noch an:\n\nKontoinhaber: Hanse Factoring GmbH\nBank: Oldenburgische Landesbank AG\nIBAN: DE61 2802 1504 4923 6485 71\nBIC: OLBODEH2XXX\n\nDie Abtretungsanzeige der Hanse Factoring GmbH liegt bei. Unsere Rechnungen tragen ab sofort einen entsprechenden Vermerk.\n\nMit freundlichen Gruessen\nFrank Seifert\nDebitorenbuchhaltung\nBaumann Hydraulik GmbH\nTel. +49 7231 56610\nwww.baumann-hydraulik.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S008\",\n \"name\": \"Baumann Hydraulik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"baumann-hydraulik.example\"\n ],\n \"bankName\": \"Commerzbank Vermögensverwaltung\",\n \"lastBankChange\": \"2019-12-06\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 2
+}

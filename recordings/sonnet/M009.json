@@ -1,0 +1,30 @@
+{
+ "case": "M009",
+ "cost_usd": 0.0131423,
+ "duration_ms": 5863,
+ "effort": null,
+ "key": "5781ec242931f644",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Krause IT-Service GmbH",
+  "callback_phone": "+49 30 7789-220",
+  "effective_date": "2026-12-23",
+  "is_bank_change": true,
+  "new_bic": "COBADEFFXXX",
+  "new_iban": "DE84760400613051640905",
+  "reasons": [
+   "Die Absenderdomain krause-it.example entspricht der im Lieferantenstamm hinterlegten Domain.",
+   "Der Kontoinhaber entspricht dem Lieferantennamen; das neue Konto ist laut Mail eine deutsche IBAN bei der Commerzbank, die auch im Stammsatz als Bank genannt ist.",
+   "Kein Zeitdruck und keine Bitte um Vertraulichkeit; die Mail ist vom 03.12. und nennt eine Umstellung erst ab dem 23.12.",
+   "Vor der Änderung trotzdem telefonisch über eine bereits bekannte Nummer verifizieren, nicht allein über die Nummer aus der Mail, da die Absenderadresse gefälscht oder das Postfach kompromittiert sein könnte.",
+   "Das Wirksamkeitsdatum 23.12.2026 ist bereits verstrichen (heute 29.12.2026): offene und seither ausgeführte Zahlungen prüfen."
+  ],
+  "risk": "low",
+  "supplier_id": "S014"
+ },
+ "prompt": "<mail>\nFrom: Stefan Haas | Krause IT-Service <stefan.haas@krause-it.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-03T07:03:00Z\nSubject: Info: Umstellung Zahlungsverkehr\n\nSehr geehrtes Team der Kreditorenbuchhaltung,\n\nim Zuge der Zusammenlegung unserer Konten stellen wir unseren Zahlungsverkehr um. Ab dem 23.12.2026 bitten wir um Zahlung auf:\n\nKontoinhaber: Krause IT-Service GmbH\nBank: Commerzbank\nIBAN: DE84760400613051640905\nBIC: COBADEFFXXX\n\nBei Fragen rufen Sie mich gern an.\n\nBeste Gruesse\nStefan Haas\nBuchhaltung\nKrause IT-Service GmbH\nTel. +49 30 7789-220\nwww.krause-it.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S014\",\n \"name\": \"Krause IT-Service GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"krause-it.example\"\n ],\n \"bankName\": \"Commerzbank vormals Dresdner Bank, PCC DCC-ITGK 8\",\n \"lastBankChange\": \"2024-04-04\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 0
+}

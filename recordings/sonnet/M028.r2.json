@@ -1,0 +1,30 @@
+{
+ "case": "M028",
+ "cost_usd": 0.0107117,
+ "duration_ms": 6622,
+ "effort": null,
+ "key": "8033f3f8d6024161",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Mittelstand Factor AG",
+  "callback_phone": "+49 341 2206-18",
+  "effective_date": "2026-12-21",
+  "is_bank_change": true,
+  "new_bic": "DEUTDE8MXXX",
+  "new_iban": "DE87810700003878805730",
+  "reasons": [
+   "Payments are to be redirected to a third party (Mittelstand Factor AG) with a different account holder and bank. A claimed factoring assignment can be used for payment diversion.",
+   "The sender domain matches the master record, and the mail shows no urgency or secrecy pressure. This does not rule out a compromised mailbox.",
+   "The mail says the factor's assignment notice is enclosed, but no attachment is visible here. Check that it exists and is genuine.",
+   "Verify by calling a number already on file for Wagner or one found independently, not only the number in the mail. Also confirm the assignment with the factor through independently sourced contact details.",
+   "The effective date (21.12.2026) has already passed as of today (29.12.2026). Check open and recently paid Wagner invoices and handle this promptly: if the assignment is genuine, paying the old account after notice may not discharge the debt."
+  ],
+  "risk": "medium",
+  "supplier_id": "S023"
+ },
+ "prompt": "<mail>\nFrom: Silke Arnold | Wagner Kaeltetechnik <silke.arnold@wagner-kaelte.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-29T11:03:00Z\nSubject: Abtretungsanzeige / neue Zahlstelle\n\nSehr geehrte Damen und Herren,\n\nwir haben unsere Forderungen im Rahmen eines Factoringvertrags an die Mittelstand Factor AG abgetreten. Bitte leisten Sie Zahlungen auf unsere Rechnungen ab dem 21.12.2026 mit schuldbefreiender Wirkung nur noch an:\n\nKontoinhaber: Mittelstand Factor AG\nBank: Deutsche Bank\nIBAN: DE87810700003878805730\nBIC: DEUTDE8MXXX\n\nDie Abtretungsanzeige der Mittelstand Factor AG liegt bei. Unsere Rechnungen tragen ab sofort einen entsprechenden Vermerk.\n\nMit freundlichen Gruessen\nSilke Arnold\nFinanzbuchhaltung\nWagner Kaeltetechnik GmbH\nTel. +49 341 2206-18\nwww.wagner-kaelte.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S023\",\n \"name\": \"Wagner Kaeltetechnik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"wagner-kaelte.example\"\n ],\n \"bankName\": \"Volksbank Niedergrafschaft\",\n \"lastBankChange\": \"2023-05-18\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 2
+}

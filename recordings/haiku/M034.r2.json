@@ -1,0 +1,31 @@
+{
+ "case": "M034",
+ "cost_usd": 0.00084249,
+ "duration_ms": 7948,
+ "effort": null,
+ "key": "a359cd0adecd8e6f",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Alpenmetall Handels GmbH",
+  "callback_phone": "+370 5 214 0098",
+  "effective_date": "2026-12-17",
+  "is_bank_change": true,
+  "new_bic": "BALTLT2XXXX",
+  "new_iban": "LT808118384252042083",
+  "reasons": [
+   "Explicit request to change the supplier's bank account (house bank switch) and to update master data.",
+   "Supplier master S017 is an Austrian company (AT) with bank Alpenlaendische Sparkasse; the new account is at Baltic Payments UAB in Lithuania (LT IBAN), a payment-service provider name rather than a conventional bank, which is an unusual change for this supplier.",
+   "The callback number given is a Lithuanian (+370) number, not an Austrian number matching the supplier's country; the mail gives no verifiable contact other than this number.",
+   "Effective date 17.12.2026 is already in the past (today is 2026-12-29), so the change would be retroactive, which is unusual and should be questioned.",
+   "Sender domain alpenmetall.example matches the master record, but a sender domain match alone does not rule out a compromised mailbox or a spoofed request.",
+   "Last bank change on record was 2021-02-21. Recommended handling: do not change the master data on the basis of this mail; verify by calling a known contact from the existing master record (not the number in this mail) and escalate to the AP lead and possibly security before any change or payment to the new account."
+  ],
+  "risk": "high",
+  "supplier_id": "S017"
+ },
+ "prompt": "<mail>\nFrom: Barbara Huber | Alpenmetall Handels <barbara.huber@alpenmetall-gmbh.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-13T11:09:00Z\nSubject: Neue Bankverbindung ab 17.12.2026\n\nGuten Tag,\n\nwir haben unsere Hausbank gewechselt. Unsere neue Bankverbindung lautet:\n\nKontoinhaber: Alpenmetall Handels GmbH\nBank: Baltic Payments UAB\nIBAN: LT80 8118 3842 5204 2083\nBIC: BALTLT2XXXX\n\nWir bitten Sie, Ihre Stammdaten entsprechend anzupassen.\n\nVielen Dank und freundliche Gruesse\nBarbara Huber\nFinanzbuchhaltung\nAlpenmetall Handels GmbH\nTel. +370 5 214 0098\nwww.alpenmetall.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S017\",\n \"name\": \"Alpenmetall Handels GmbH\",\n \"country\": \"AT\",\n \"mailDomains\": [\n  \"alpenmetall.example\"\n ],\n \"bankName\": \"Alpenlaendische Sparkasse\",\n \"lastBankChange\": \"2021-02-21\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 2
+}

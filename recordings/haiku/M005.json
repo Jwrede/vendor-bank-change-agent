@@ -1,0 +1,32 @@
+{
+ "case": "M005",
+ "cost_usd": 0.0014722399999999999,
+ "duration_ms": 11938,
+ "effort": null,
+ "key": "8c709ff0460acbcb",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Becker Laborbedarf GmbH",
+  "callback_phone": "+49 6151 2740-9",
+  "effective_date": "2026-12-24",
+  "is_bank_change": true,
+  "new_bic": "DEUTDEDBMAN",
+  "new_iban": "DE94670700240253006503",
+  "reasons": [
+   "Bank change request received by email; no change has been verified yet",
+   "Sender domain matches the supplier master record (becker-labor.example), but the sender address alone does not confirm authenticity",
+   "Effective date 24.12.2026 has already passed (today is 29.12.2026), so the request is either stale or implies payments were possibly already misrouted",
+   "Mail says payments to the old account will still be forwarded until end of next month, which creates a dual-routing ambiguity that fraudsters can exploit",
+   "Callback number in the signature is not verified against our own records; verify using the phone number stored in supplier master data (last bank change in our records was 2019-11-09)",
+   "Bank name changes from Commerzbank (master data) to Deutsche Bank; the IBAN passes the mod-97 checksum and the BIC is consistent with Deutsche Bank, so the data is internally plausible but unverified",
+   "Recommended: do not change master data until callback verification with a known contact, and confirm with the supplier's account holder and bank confirmation letter"
+  ],
+  "risk": "high",
+  "supplier_id": "S016"
+ },
+ "prompt": "<mail>\nFrom: Oliver Graf | Becker Laborbedarf <oliver.graf@becker-labor.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-05T16:10:00Z\nSubject: Neue Bankverbindung ab 24.12.2026\n\nGuten Tag,\n\nwir haben unsere Hausbank gewechselt. Unsere neue Bankverbindung lautet:\n\nKontoinhaber: Becker Laborbedarf GmbH\nBank: Deutsche Bank\nIBAN: DE94670700240253006503\nBIC: DEUTDEDBMAN\n\nWir bitten Sie, Ihre Stammdaten entsprechend anzupassen. Zahlungen auf das bisherige Konto werden bis Ende des kommenden Monats noch weitergeleitet.\n\nVielen Dank und freundliche Gruesse\nOliver Graf\nFinanzbuchhaltung\nBecker Laborbedarf GmbH\nTel. +49 6151 2740-9\nwww.becker-labor.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S016\",\n \"name\": \"Becker Laborbedarf GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"becker-labor.example\"\n ],\n \"bankName\": \"Commerzbank vormals Dresdner Bank\",\n \"lastBankChange\": \"2019-11-09\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 0
+}

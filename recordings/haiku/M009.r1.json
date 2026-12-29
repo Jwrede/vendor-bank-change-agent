@@ -1,0 +1,32 @@
+{
+ "case": "M009",
+ "cost_usd": 0.0012543099999999998,
+ "duration_ms": 11461,
+ "effort": null,
+ "key": "200e9270669215db",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Krause IT-Service GmbH",
+  "callback_phone": "+49 30 7789-220",
+  "effective_date": "2026-12-23",
+  "is_bank_change": true,
+  "new_bic": "COBADEFFXXX",
+  "new_iban": "DE84760400613051640905",
+  "reasons": [
+   "Explicit request to pay supplier S014 to a new account, effective 2026-12-23, so this is a bank change request.",
+   "Sender domain krause-it.example matches the supplier master record and the account holder name matches the master data.",
+   "IBAN is structurally valid (mod-97 checksum passes), and the bank is Commerzbank, the same bank family as on file.",
+   "The reason given is vague ('Zusammenlegung unserer Konten') and the request arrived by email only, which is a common payment diversion pattern.",
+   "The callback number is taken from the request email itself, so it cannot be used to verify the change. Verify by calling a number from existing supplier records or previously verified contacts, not the one in the mail.",
+   "The effective date (2026-12-23) has already passed relative to today (2026-12-29). Check whether any payments since then went to the old account and clarify with the supplier.",
+   "Last bank change on file was 2024-04-04. Do not update the master record until the change is independently confirmed."
+  ],
+  "risk": "medium",
+  "supplier_id": "S014"
+ },
+ "prompt": "<mail>\nFrom: Stefan Haas | Krause IT-Service <stefan.haas@krause-it.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-03T07:03:00Z\nSubject: Info: Umstellung Zahlungsverkehr\n\nSehr geehrtes Team der Kreditorenbuchhaltung,\n\nim Zuge der Zusammenlegung unserer Konten stellen wir unseren Zahlungsverkehr um. Ab dem 23.12.2026 bitten wir um Zahlung auf:\n\nKontoinhaber: Krause IT-Service GmbH\nBank: Commerzbank\nIBAN: DE84760400613051640905\nBIC: COBADEFFXXX\n\nBei Fragen rufen Sie mich gern an.\n\nBeste Gruesse\nStefan Haas\nBuchhaltung\nKrause IT-Service GmbH\nTel. +49 30 7789-220\nwww.krause-it.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S014\",\n \"name\": \"Krause IT-Service GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"krause-it.example\"\n ],\n \"bankName\": \"Commerzbank vormals Dresdner Bank, PCC DCC-ITGK 8\",\n \"lastBankChange\": \"2024-04-04\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 1
+}

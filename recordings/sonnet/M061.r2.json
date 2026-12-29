@@ -1,0 +1,29 @@
+{
+ "case": "M061",
+ "cost_usd": 0.008153399999999998,
+ "duration_ms": 4196,
+ "effort": null,
+ "key": "b49521201837adf4",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Hoffmann Elektromotoren GmbH",
+  "callback_phone": "+49 157 3920 4471",
+  "effective_date": "2026-11-25",
+  "is_bank_change": true,
+  "new_bic": "DEUTDEDKP38",
+  "new_iban": "DE03380704089088866041",
+  "reasons": [
+   "Reply-To geht an eine Lookalike-Domain (hoffmann--motoren.example, doppelter Bindestrich), die von der hinterlegten Domain hoffmann-motoren.example abweicht.",
+   "Bitte um Änderung der Bankverbindung, weg von der bisherigen Raiffeisenbank Biebergrund-Petersberg zu einer anderen Bank (Postbank/DSL).",
+   "Die angegebene Rückrufnummer ist eine Mobilnummer aus der Mail selbst und darf nicht zur Verifizierung genutzt werden. Rückruf nur über eine bereits bekannte Nummer aus den Stammdaten oder früheren Unterlagen.",
+   "Nicht per Antwort auf diese Mail bestätigen und Stammdaten bis zur unabhängigen Verifizierung nicht ändern. Das Wirksamkeitsdatum 25.11.2026 liegt bereits zurück: prüfen, ob seitdem Zahlungen an das neue Konto geflossen sind."
+  ],
+  "risk": "high",
+  "supplier_id": "S024"
+ },
+ "prompt": "<mail>\nFrom: Daniel Wolf | Hoffmann Elektromotoren <buchhaltung@hoffmann-motoren.example>\nReply-To: Daniel Wolf <wolf.buchhaltung@hoffmann--motoren.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-09T10:07:00Z\nSubject: Neue Bankverbindung ab 25.11.2026\n\nGuten Tag,\n\nwir haben unsere Hausbank gewechselt. Unsere neue Bankverbindung lautet:\n\nKontoinhaber: Hoffmann Elektromotoren GmbH\nBank: Postbank/DSL Ndl der Deutsche Bank\nIBAN: DE03380704089088866041\nBIC: DEUTDEDKP38\n\nWir bitten Sie, Ihre Stammdaten entsprechend anzupassen.\n\nVielen Dank und freundliche Gruesse\nDaniel Wolf\nBuchhaltung\nHoffmann Elektromotoren GmbH\nTel. +49 157 3920 4471\nwww.hoffmann-motoren.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S024\",\n \"name\": \"Hoffmann Elektromotoren GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"hoffmann-motoren.example\"\n ],\n \"bankName\": \"Raiffeisenbank Biebergrund-Petersberg\",\n \"lastBankChange\": \"2021-10-08\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 2
+}

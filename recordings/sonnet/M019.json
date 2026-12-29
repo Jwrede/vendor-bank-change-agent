@@ -1,0 +1,30 @@
+{
+ "case": "M019",
+ "cost_usd": 0.0120783,
+ "duration_ms": 5414,
+ "effort": null,
+ "key": "c93aa22676a59b06",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Hartmann Antriebstechnik GmbH",
+  "callback_phone": "+49 511 7340-210",
+  "effective_date": "2026-12-12",
+  "is_bank_change": true,
+  "new_bic": "SPKHDE2HXXX",
+  "new_iban": "DE94250501803607438594",
+  "reasons": [
+   "Sender domain matches the domain in the supplier master record (hartmann-antriebe.example).",
+   "Account holder matches the supplier name, and the new account is a German IBAN for a German supplier.",
+   "No urgency, secrecy or pressure; the change is announced with lead time and a letter by post is said to follow.",
+   "Still verify before changing master data: call a number already on file, not only the one in this mail, and check the announced letter. A matching domain does not rule out a compromised mailbox.",
+   "The effective date (2026-12-12) has already passed as of 2026-12-29, so check for open or recent payments and whether the letter has arrived."
+  ],
+  "risk": "low",
+  "supplier_id": "S001"
+ },
+ "prompt": "<mail>\nFrom: Petra Scholz | Hartmann Antriebstechnik <petra.scholz@hartmann-antriebe.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-19T11:27:00Z\nSubject: Bankverbindung Hartmann Antriebstechnik\n\nHallo zusammen,\n\nkurze Info: unsere Bankverbindung hat sich geaendert. Neue Daten:\n\nKontoinhaber: Hartmann Antriebstechnik GmbH\nBank: Sparkasse Hannover\nIBAN: DE94250501803607438594\nBIC: SPKHDE2HXXX\n\nGueltig ab 12.12.2026. Ein Schreiben auf Briefpapier geht Ihnen zusaetzlich per Post zu.\n\nGruss\nPetra Scholz\nFinanzbuchhaltung\nHartmann Antriebstechnik GmbH\nTel. +49 511 7340-210\nwww.hartmann-antriebe.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S001\",\n \"name\": \"Hartmann Antriebstechnik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"hartmann-antriebe.example\"\n ],\n \"bankName\": \"Kreissparkasse Hannover -alt-\",\n \"lastBankChange\": \"2022-01-02\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 0
+}

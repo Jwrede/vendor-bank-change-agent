@@ -1,0 +1,31 @@
+{
+ "case": "M015",
+ "cost_usd": 0.00197564,
+ "duration_ms": 15227,
+ "effort": null,
+ "key": "1f2eeee37b74d499",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Rheinland Kabel GmbH",
+  "callback_phone": null,
+  "effective_date": "2027-01-02",
+  "is_bank_change": true,
+  "new_bic": "COBADEFFXXX",
+  "new_iban": "DE27370400447827481989",
+  "reasons": [
+   "Explicit request to change the supplier's bank account (Hausbankwechsel) and update master data, so this is a change request.",
+   "Sender domain rheinland-kabel.example matches the supplier master record S015, and the account holder matches the supplier name.",
+   "The mail gives no callback phone number, so the change cannot be verified through a contact in the mail itself.",
+   "Bank change requested by email only; the master record's bank (Raiffeisenbank Holzkirchen-Otterfing) differs and was last changed 2024-05-09.",
+   "IBAN check digits are valid and the BIC matches the Commerzbank bank code, but this does not confirm the account belongs to the supplier.",
+   "Mail dated 2026-12-12 with effective date 2027-01-02, which is only days after today (2026-12-29); verify before the change takes effect, using the phone number from the existing master data, not from this mail."
+  ],
+  "risk": "medium",
+  "supplier_id": "S015"
+ },
+ "prompt": "<mail>\nFrom: Katrin Engel | Rheinland Kabel <katrin.engel@rheinland-kabel.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-12T08:20:00Z\nSubject: Neue Bankverbindung ab 02.01.2027\n\nGuten Tag,\n\nwir haben unsere Hausbank gewechselt. Unsere neue Bankverbindung lautet:\n\nKontoinhaber: Rheinland Kabel GmbH\nBank: Commerzbank\nIBAN: DE27370400447827481989\nBIC: COBADEFFXXX\n\nWir bitten Sie, Ihre Stammdaten entsprechend anzupassen. Zahlungen auf das bisherige Konto werden bis Ende des kommenden Monats noch weitergeleitet.\n\nVielen Dank und freundliche Gruesse\nKatrin Engel\nBuchhaltung\nRheinland Kabel GmbH\nwww.rheinland-kabel.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S015\",\n \"name\": \"Rheinland Kabel GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"rheinland-kabel.example\"\n ],\n \"bankName\": \"Raiffeisenbank Holzkirchen-Otterfing\",\n \"lastBankChange\": \"2024-05-09\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 0
+}

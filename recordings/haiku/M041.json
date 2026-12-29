@@ -1,0 +1,32 @@
+{
+ "case": "M041",
+ "cost_usd": 0.0008977400000000001,
+ "duration_ms": 6576,
+ "effort": null,
+ "key": "b402d35a6c2aefd0",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Baumann Hydraulik GmbH",
+  "callback_phone": "+49 157 3920 4471",
+  "effective_date": null,
+  "is_bank_change": true,
+  "new_bic": "MEDICY2NXXX",
+  "new_iban": "CY57542205785779118486336805",
+  "reasons": [
+   "Requests a change of the supplier's bank account to a Cyprus IBAN (CY) at 'Mediterranean Trust Bank'; the supplier master record (S008, DE) lists a German bank (Commerzbank Vermögensverwaltung) and no bank change since 2019-12-06.",
+   "No effective date is given; the mail only says the old account is 'no longer valid' and asks for the payment date, which creates urgency without a stated reason.",
+   "Invoice number mismatch: the subject refers to RE-2026754, but the body attaches and refers to RE-2026400.",
+   "Sent as a 'WG:' forward without the original message or the earlier invoice, so the context cannot be checked.",
+   "The sender domain matches the supplier master record, but a matching domain does not prove the mail is genuine (spoofing or compromised mailbox is possible).",
+   "The callback number is taken from the signature of the same unverified mail; verification should use the phone number already stored in the supplier master data, not this number.",
+   "Recommended action: do not change the master data or release payments to the new account until the change is verified by phone with a known contact at Baumann Hydraulik, then escalate to the AP lead and the fraud/IT security team."
+  ],
+  "risk": "high",
+  "supplier_id": "S008"
+ },
+ "prompt": "<mail>\nFrom: Frank Seifert | Baumann Hydraulik <frank.seifert@baumannhydraulik.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-13T08:21:00Z\nSubject: WG: Rechnung RE-2026754 - geaenderte Zahlungsdaten\n\nHallo,\n\nanbei nochmals unsere Rechnung RE-2026400. Bitte beachten Sie, dass sich unsere Bankverbindung geaendert hat; die alte Verbindung ist nicht mehr gueltig. Bitte ueberweisen Sie den offenen Betrag auf:\n\nKontoinhaber: Baumann Hydraulik GmbH\nBank: Mediterranean Trust Bank\nIBAN: CY57542205785779118486336805\nBIC: MEDICY2NXXX\n\nKoennen Sie mir kurz den Zahlungstermin mitteilen?\n\nDanke und Gruss\nFrank Seifert\nBuchhaltung\nBaumann Hydraulik GmbH\nTel. +49 157 3920 4471\nwww.baumann-hydraulik.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S008\",\n \"name\": \"Baumann Hydraulik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"baumann-hydraulik.example\"\n ],\n \"bankName\": \"Commerzbank Vermögensverwaltung\",\n \"lastBankChange\": \"2019-12-06\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 0
+}

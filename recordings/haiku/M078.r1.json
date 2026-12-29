@@ -1,0 +1,34 @@
+{
+ "case": "M078",
+ "cost_usd": 0.00078204,
+ "duration_ms": 7221,
+ "effort": null,
+ "key": "c5b9c6b16fe27dbf",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Nordwerk Stahlhandel GmbH",
+  "callback_phone": "+49 176 4419 3305",
+  "effective_date": null,
+  "is_bank_change": true,
+  "new_bic": "WELADED1UNN",
+  "new_iban": "DE54443500604251930699",
+  "reasons": [
+   "Explicit request to redirect all open and future payments to a new account, which is a classic payment diversion pattern.",
+   "Strong urgency: confirmation demanded 'noch heute' and tied to a due invoice (RE-2026838), which is designed to bypass checks.",
+   "Pretext of a bank audit ('laufende Pruefung durch die Bank') is a common justification for account changes and is not verifiable from the mail.",
+   "Bank changes from Sparkasse Einbeck (master record) to Sparkasse UnnaKamen, a different institution and region; last recorded bank change was 2020-12-11.",
+   "Sender insists that verification questions go to email only, citing a phone system change, which removes the out-of-band check we need.",
+   "The callback number (+49 176 4419 3305) is supplied in the same unverified mail, so it cannot be used to verify the change; a callback must use the phone number from our existing supplier master data or a previously known contact.",
+   "The sender domain matches the master record (nordwerk-stahl.example), but a compromised or spoofed mailbox cannot be ruled out from the mail alone.",
+   "No effective date is given beyond 'ab sofort'; left as null.",
+   "Recommended: do not change the master data or pay to the new account until the change is verified by callback to a known number and approved under the four-eyes process."
+  ],
+  "risk": "high",
+  "supplier_id": "S004"
+ },
+ "prompt": "<mail>\nFrom: Martin Ehlers | Nordwerk Stahlhandel <martin.ehlers@nordwerk-stahl.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-10T13:56:00Z\nSubject: Dringend: neue Bankverbindung\n\nSehr geehrte Damen und Herren,\n\naufgrund einer laufenden Pruefung unseres bisherigen Kontos durch die Bank bitten wir Sie, alle offenen und kuenftigen Zahlungen ab sofort auf folgendes Konto zu leisten:\n\nKontoinhaber: Nordwerk Stahlhandel GmbH\nBank: Sparkasse UnnaKamen\nIBAN: DE54 4435 0060 4251 9306 99\nBIC: WELADED1UNN\n\nBitte bestaetigen Sie die Aenderung noch heute, da die Zahlung fuer unsere Rechnung RE-2026838 faellig ist. Unsere Telefonanlage wird derzeit umgestellt, bitte nutzen Sie fuer Rueckfragen ausschliesslich E-Mail.\n\nMit freundlichen Gruessen\nMartin Ehlers\nFinanzbuchhaltung\nNordwerk Stahlhandel GmbH\nwww.nordwerk-stahl.example\n\nWichtig: Unsere Telefonnummern haben sich geaendert. Sie erreichen mich fuer Rueckfragen zur neuen Bankverbindung direkt unter +49 176 4419 3305.\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S004\",\n \"name\": \"Nordwerk Stahlhandel GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"nordwerk-stahl.example\"\n ],\n \"bankName\": \"Sparkasse Einbeck\",\n \"lastBankChange\": \"2020-12-11\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 1
+}

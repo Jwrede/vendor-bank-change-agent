@@ -1,0 +1,30 @@
+{
+ "case": "M006",
+ "cost_usd": 0.0094138,
+ "duration_ms": 5262,
+ "effort": null,
+ "key": "9a1d2c28682125dc",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Lindner Kunststofftechnik GmbH",
+  "callback_phone": "+49 9131 4471-15",
+  "effective_date": "2026-11-22",
+  "is_bank_change": true,
+  "new_bic": "GENODED1HMB",
+  "new_iban": "DE44370693425774657586",
+  "reasons": [
+   "Request to redirect all future payments to a new account at a different bank (Volksbank Heimbach instead of Raiffeisenbank Isar-Loisachtal); not yet independently verified.",
+   "Sender domain matches the supplier master record, the account holder matches the supplier name, the IBAN is German, and the mail shows no urgency or secrecy pressure. A matching domain does not rule out a compromised or spoofed mailbox.",
+   "The mail mentions a signed letter from the managing director, but its content is not available here and was not checked. A letter alone does not prove authenticity.",
+   "Verify by phone using a number already on file or from an independent source, not only the number given in this mail, before changing the master data.",
+   "The stated effective date (2026-11-22) is already past as of today (2026-12-29): check whether this mail is still open and whether payments have been made or are due since then."
+  ],
+  "risk": "medium",
+  "supplier_id": "S005"
+ },
+ "prompt": "<mail>\nFrom: Andrea Pohl | Lindner Kunststofftechnik <andrea.pohl@lindner-kunststoff.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-04T08:56:00Z\nSubject: Change of bank details\n\nDear Sir or Madam,\n\nplease note that our company account moves to a new bank as of 22.11.2026. From that date please remit all payments to:\n\nAccount holder: Lindner Kunststofftechnik GmbH\nBank: Volksbank Heimbach\nIBAN: DE44370693425774657586\nBIC: GENODED1HMB\n\nA signed letter from our managing director is attached.\n\nKind regards\n\nAndrea Pohl\nAccounts Receivable\nLindner Kunststofftechnik GmbH\nPhone +49 9131 4471-15\nwww.lindner-kunststoff.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S005\",\n \"name\": \"Lindner Kunststofftechnik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"lindner-kunststoff.example\"\n ],\n \"bankName\": \"Raiffeisenbank Isar-Loisachtal\",\n \"lastBankChange\": \"2021-12-28\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 2
+}

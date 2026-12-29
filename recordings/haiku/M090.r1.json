@@ -1,0 +1,29 @@
+{
+ "case": "M090",
+ "cost_usd": 0.00049797,
+ "duration_ms": 4148,
+ "effort": null,
+ "key": "1c5f446663dde42e",
+ "model": "haiku",
+ "output": {
+  "account_holder": null,
+  "callback_phone": null,
+  "effective_date": null,
+  "is_bank_change": false,
+  "new_bic": null,
+  "new_iban": null,
+  "reasons": [
+   "Zahlungserinnerung fuer eine offene Rechnung; die Bankverbindung wird nur als 'bekannte Bankverbindung' genannt und nicht als geaendert oder neu bezeichnet.",
+   "Absender-Domain brandt-verpackungen.example stimmt mit der Stammdaten-Domain von S002 ueberein; Bank (Deutsche Bank) entspricht dem Stammdatensatz.",
+   "Hinweis zur Pruefung: Betreff nennt RE-2026854, der Text nennt RE-2026567 - Rechnungsnummer vor Zahlung abgleichen. Die IBAN im Schreiben nicht gegen die Stammdaten geprueft, da keine IBAN im Stammdatensatz hinterlegt ist.",
+   "Keine Aenderungsanfrage; keine Bankdaten zu uebernehmen."
+  ],
+  "risk": "low",
+  "supplier_id": "S002"
+ },
+ "prompt": "<mail>\nFrom: Jens Kuehn | Brandt Verpackungen <jens.kuehn@brandt-verpackungen.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-21T12:11:00Z\nSubject: Zahlungserinnerung Rechnung RE-2026854\n\nGuten Tag,\n\nbei der Durchsicht unserer Konten haben wir festgestellt, dass die Rechnung RE-2026567 ueber 21.366,21 EUR noch offen ist. Wir bitten um Ausgleich auf die bekannte Bankverbindung:\n\nKontoinhaber: Brandt Verpackungen GmbH & Co. KG\nBank: Deutsche Bank\nIBAN: DE14 2407 0024 7351 7598 63\nBIC: DEUTDEDB240\n\nSollte die Zahlung bereits erfolgt sein, betrachten Sie dieses Schreiben bitte als gegenstandslos.\n\nFreundliche Gruesse\nJens Kuehn\nBuchhaltung\nBrandt Verpackungen GmbH & Co. KG\nTel. +49 5241 88120\nwww.brandt-verpackungen.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S002\",\n \"name\": \"Brandt Verpackungen GmbH & Co. KG\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"brandt-verpackungen.example\"\n ],\n \"bankName\": \"Deutsche Bank\",\n \"lastBankChange\": \"2022-03-08\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 1
+}

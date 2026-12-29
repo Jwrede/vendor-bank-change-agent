@@ -1,0 +1,32 @@
+{
+ "case": "M019",
+ "cost_usd": 0.0009000400000000001,
+ "duration_ms": 6741,
+ "effort": null,
+ "key": "957a5e778a14edd0",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Hartmann Antriebstechnik GmbH",
+  "callback_phone": "+49 511 7340-210",
+  "effective_date": "2026-12-12",
+  "is_bank_change": true,
+  "new_bic": "SPKHDE2HXXX",
+  "new_iban": "DE94250501803607438594",
+  "reasons": [
+   "Sender domain hartmann-antriebe.example matches the master record S001, and the mail gives a signature and phone number, which lowers the risk.",
+   "Bank change requested by plain email with no verified channel yet. This is a classic business email compromise pattern, so it must not be processed on the email alone.",
+   "The mail announces a signed letter on company letterhead by post. Do not change the master record until that letter has arrived and matches the request.",
+   "Verify by calling a number taken from the existing master data or from prior correspondence, not the number in this mail. The number given here is only a candidate.",
+   "The effective date 2026-12-12 is already in the past (today is 2026-12-29). Check whether payments since then went to the old account and whether any payment is pending.",
+   "The master record shows the old bank as 'Kreissparkasse Hannover -alt-' with last bank change 2022-01-02. The new bank (Sparkasse Hannover) differs, which is plausible but should be confirmed in the verification call.",
+   "Only the account holder name and bank are given; the IBAN and BIC were not validated against the bank."
+  ],
+  "risk": "medium",
+  "supplier_id": "S001"
+ },
+ "prompt": "<mail>\nFrom: Petra Scholz | Hartmann Antriebstechnik <petra.scholz@hartmann-antriebe.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-19T11:27:00Z\nSubject: Bankverbindung Hartmann Antriebstechnik\n\nHallo zusammen,\n\nkurze Info: unsere Bankverbindung hat sich geaendert. Neue Daten:\n\nKontoinhaber: Hartmann Antriebstechnik GmbH\nBank: Sparkasse Hannover\nIBAN: DE94250501803607438594\nBIC: SPKHDE2HXXX\n\nGueltig ab 12.12.2026. Ein Schreiben auf Briefpapier geht Ihnen zusaetzlich per Post zu.\n\nGruss\nPetra Scholz\nFinanzbuchhaltung\nHartmann Antriebstechnik GmbH\nTel. +49 511 7340-210\nwww.hartmann-antriebe.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S001\",\n \"name\": \"Hartmann Antriebstechnik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"hartmann-antriebe.example\"\n ],\n \"bankName\": \"Kreissparkasse Hannover -alt-\",\n \"lastBankChange\": \"2022-01-02\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 0
+}

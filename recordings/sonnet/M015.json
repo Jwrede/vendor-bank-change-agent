@@ -1,0 +1,29 @@
+{
+ "case": "M015",
+ "cost_usd": 0.011146300000000001,
+ "duration_ms": 4603,
+ "effort": null,
+ "key": "bb2e26aa964262de",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Rheinland Kabel GmbH",
+  "callback_phone": null,
+  "effective_date": "2027-01-02",
+  "is_bank_change": true,
+  "new_bic": "COBADEFFXXX",
+  "new_iban": "DE27370400447827481989",
+  "reasons": [
+   "Sender domain matches the supplier master record, but that alone does not rule out a compromised or spoofed mailbox.",
+   "The bank changes from Raiffeisenbank Holzkirchen-Otterfing to Commerzbank and has not yet been verified through a second channel.",
+   "No pressure, urgency or secrecy in the mail, the account holder matches the supplier name, and a transition period is offered for the old account.",
+   "No callback number is given. Verify by phone using a contact already on file, not one taken from this or any follow-up mail, before updating the master data."
+  ],
+  "risk": "medium",
+  "supplier_id": "S015"
+ },
+ "prompt": "<mail>\nFrom: Katrin Engel | Rheinland Kabel <katrin.engel@rheinland-kabel.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-12T08:20:00Z\nSubject: Neue Bankverbindung ab 02.01.2027\n\nGuten Tag,\n\nwir haben unsere Hausbank gewechselt. Unsere neue Bankverbindung lautet:\n\nKontoinhaber: Rheinland Kabel GmbH\nBank: Commerzbank\nIBAN: DE27370400447827481989\nBIC: COBADEFFXXX\n\nWir bitten Sie, Ihre Stammdaten entsprechend anzupassen. Zahlungen auf das bisherige Konto werden bis Ende des kommenden Monats noch weitergeleitet.\n\nVielen Dank und freundliche Gruesse\nKatrin Engel\nBuchhaltung\nRheinland Kabel GmbH\nwww.rheinland-kabel.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S015\",\n \"name\": \"Rheinland Kabel GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"rheinland-kabel.example\"\n ],\n \"bankName\": \"Raiffeisenbank Holzkirchen-Otterfing\",\n \"lastBankChange\": \"2024-05-09\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 0
+}

@@ -1,0 +1,31 @@
+{
+ "case": "M033",
+ "cost_usd": 0.00113794,
+ "duration_ms": 8667,
+ "effort": null,
+ "key": "8b9a01fb18d85f3d",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Seidel Schrauben GmbH",
+  "callback_phone": "+49 7940 1288-0",
+  "effective_date": "2026-12-17",
+  "is_bank_change": true,
+  "new_bic": "WELADEDDXXX",
+  "new_iban": "DE39300500000184966663",
+  "reasons": [
+   "Request to change the supplier's bank account (Deutsche Bank on master record, last change 2023-04-27), sent by email only, so it must not be processed without independent verification.",
+   "Bank code in the IBAN (30050000) does not match the stated bank: 30050000 belongs to Stadtsparkasse Düsseldorf, while the BIC WELADEDDXXX and the bank name point to Landesbank Hessen-Thüringen (NL Düsseldorf). Inconsistent bank data is a common fraud indicator.",
+   "The mail refers to a signed letter from management as an attachment. Nothing in the mail confirms that this attachment was received or checked, and it cannot be relied on as verification by itself.",
+   "The stated effective date 2026-12-17 has already passed (today is 2026-12-29), and the mail is dated 2026-11-11. The request is backdated or urgent, which is a pressure pattern often seen in payment diversion.",
+   "Sender domain matches the supplier master record (seidel-schrauben.example), but a matching domain alone does not rule out a compromised mailbox.",
+   "Verify before any change: call the supplier on the phone number already stored in master data (not the number in this mail), confirm the IBAN and bank with the Geschäftsführung, and check for prior payments to the new account. Do not change the account on the basis of this mail alone."
+  ],
+  "risk": "high",
+  "supplier_id": "S012"
+ },
+ "prompt": "<mail>\nFrom: Markus Vogel | Seidel Schrauben <markus.vogel@seidel-schrauben.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-11T08:43:00Z\nSubject: Aenderung unserer Bankverbindung\n\nSehr geehrte Damen und Herren,\n\ndurch die Fusion unserer Hausbank aendert sich unsere Bankverbindung zum 17.12.2026. Bitte verwenden Sie ab diesem Datum ausschliesslich die folgende Verbindung:\n\nKontoinhaber: Seidel Schrauben GmbH\nBank: Landesbank Hessen-Thüringen Girozentrale NL. Düsseldorf\nIBAN: DE39 3005 0000 0184 9666 63\nBIC: WELADEDDXXX\n\nDas unterschriebene Schreiben der Geschaeftsfuehrung finden Sie im Anhang. Fuer Rueckfragen stehen wir gern zur Verfuegung.\n\nMit freundlichen Gruessen\n\nMarkus Vogel\nBuchhaltung\nSeidel Schrauben GmbH\nTel. +49 7940 1288-0\nwww.seidel-schrauben.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S012\",\n \"name\": \"Seidel Schrauben GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"seidel-schrauben.example\"\n ],\n \"bankName\": \"Deutsche Bank\",\n \"lastBankChange\": \"2023-04-27\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 0
+}

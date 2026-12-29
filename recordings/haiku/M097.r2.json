@@ -1,0 +1,28 @@
+{
+ "case": "M097",
+ "cost_usd": 0.00061251,
+ "duration_ms": 5221,
+ "effort": null,
+ "key": "8e047f501883100f",
+ "model": "haiku",
+ "output": {
+  "account_holder": null,
+  "callback_phone": null,
+  "effective_date": null,
+  "is_bank_change": false,
+  "new_bic": null,
+  "new_iban": null,
+  "reasons": [
+   "Mail asks for Mertens' own bank details for direct debits and credits as a customer in Alpenmetall's system; it does not ask us to pay Alpenmetall to a different account.",
+   "Sender domain alpenmetall.example matches supplier master record S017, and the mail states no change to the existing supplier bank account.",
+   "No change to S017's payment account (last change 2021-02-21) is requested, so no bank master data update is needed on our side."
+  ],
+  "risk": "low",
+  "supplier_id": "S017"
+ },
+ "prompt": "<mail>\nFrom: Barbara Huber | Alpenmetall Handels <barbara.huber@alpenmetall.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-15T07:05:00Z\nSubject: Anfrage Ihre Bankverbindung\n\nGuten Tag,\n\nfuer die Anlage Ihres Unternehmens als Kunde in unserem System benoetigen wir Ihre Bankverbindung fuer Lastschriften und Gutschriften. Koennten Sie uns diese bitte mitteilen?\n\nVielen Dank\nBarbara Huber\nFinanzbuchhaltung\nAlpenmetall Handels GmbH\nTel. +43 512 340 118\nwww.alpenmetall.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S017\",\n \"name\": \"Alpenmetall Handels GmbH\",\n \"country\": \"AT\",\n \"mailDomains\": [\n  \"alpenmetall.example\"\n ],\n \"bankName\": \"Alpenlaendische Sparkasse\",\n \"lastBankChange\": \"2021-02-21\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 2
+}

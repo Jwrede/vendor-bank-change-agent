@@ -1,0 +1,30 @@
+{
+ "case": "M054",
+ "cost_usd": 0.011208300000000001,
+ "duration_ms": 4030,
+ "effort": null,
+ "key": "8aa633816e9550d7",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Kowalski Odlewnia Sp. z o.o.",
+  "callback_phone": null,
+  "effective_date": null,
+  "is_bank_change": true,
+  "new_bic": "BALTLT2XXXX",
+  "new_iban": "LT838691964218464542",
+  "reasons": [
+   "Reply-To weicht ab: Domain kowalskiodlewnia.example (ohne Bindestrich) ist eine Nachahmung der hinterlegten Domain kowalski-odlewnia.example; Antworten gingen an den Dritten.",
+   "Neues Konto in Litauen (Baltic Payments UAB), obwohl der Lieferant in Polen sitzt und bisher bei Bank Wielkopolski geführt wird; letzte Änderung 2019.",
+   "Alte Bankverbindung wird pauschal für ungültig erklärt, ohne Begründung, Stichtag oder offiziellen Nachweis; Frage nach dem Zahlungstermin.",
+   "Rechnungsnummer im Betreff (RE-2026153) und im Text (RE-2026002) widersprechen sich.",
+   "Keine Telefonnummer angegeben. Nicht zahlen und nicht antworten; Rückruf nur über eine bereits bekannte Nummer aus den Stammdaten bzw. früheren Unterlagen."
+  ],
+  "risk": "high",
+  "supplier_id": "S021"
+ },
+ "prompt": "<mail>\nFrom: Anna Nowak | Kowalski Odlewnia <buchhaltung@kowalski-odlewnia.example>\nReply-To: Anna Nowak <nowak.buchhaltung@kowalskiodlewnia.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-20T07:52:00Z\nSubject: WG: Rechnung RE-2026153 - geaenderte Zahlungsdaten\n\nHallo,\n\nanbei nochmals unsere Rechnung RE-2026002. Bitte beachten Sie, dass sich unsere Bankverbindung geaendert hat; die alte Verbindung ist nicht mehr gueltig. Bitte ueberweisen Sie den offenen Betrag auf:\n\nKontoinhaber: Kowalski Odlewnia Sp. z o.o.\nBank: Baltic Payments UAB\nIBAN: LT838691964218464542\nBIC: BALTLT2XXXX\n\nKoennen Sie mir kurz den Zahlungstermin mitteilen?\n\nDanke und Gruss\nAnna Nowak\nDebitorenbuchhaltung\nKowalski Odlewnia Sp. z o.o.\nwww.kowalski-odlewnia.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S021\",\n \"name\": \"Kowalski Odlewnia Sp. z o.o.\",\n \"country\": \"PL\",\n \"mailDomains\": [\n  \"kowalski-odlewnia.example\"\n ],\n \"bankName\": \"Bank Wielkopolski\",\n \"lastBankChange\": \"2019-01-17\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 0
+}

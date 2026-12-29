@@ -1,0 +1,31 @@
+{
+ "case": "M051",
+ "cost_usd": 0.00101094,
+ "duration_ms": 7115,
+ "effort": null,
+ "key": "e33cb2b41b205c25",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Schuster Industriebedarf KG",
+  "callback_phone": "+49 176 4419 3305",
+  "effective_date": null,
+  "is_bank_change": true,
+  "new_bic": "GENODEF1NBU",
+  "new_iban": "DE08240603008345676303",
+  "reasons": [
+   "Explicit request to pay the open invoice to a new bank account; the old account is declared invalid. The new bank (Volksbank Lüneburger Heide) differs from the bank on the supplier master record (Raiffeisenbank Buch-Eching, last bank change 2020-03-23).",
+   "Sender domain 'schuster-industriebedar.example' does not match the supplier's mail domain 'schuster-industriebedarf.example' (missing 'f'). This is a possible lookalike domain.",
+   "Invoice number is inconsistent: the subject refers to RE-2026882, but the body refers to RE-2026229.",
+   "Mail is a 'WG:' forward that contains no earlier correspondence, and it gives no effective date for the change.",
+   "The only callback number is the one printed in the same unverified mail. Verify the change by calling the supplier on a number already stored in the master record, not the number in this mail, before any payment is routed to the new IBAN.",
+   "Bank-detail change combined with a request for the payment date is a typical pattern for payment diversion fraud. Hold payments to this supplier until verification is complete."
+  ],
+  "risk": "high",
+  "supplier_id": "S007"
+ },
+ "prompt": "<mail>\nFrom: Claudia Wendt | Schuster Industriebedarf <claudia.wendt@schuster-industriebedar.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-15T08:01:00Z\nSubject: WG: Rechnung RE-2026882 - geaenderte Zahlungsdaten\n\nHallo,\n\nanbei nochmals unsere Rechnung RE-2026229. Bitte beachten Sie, dass sich unsere Bankverbindung geaendert hat; die alte Verbindung ist nicht mehr gueltig. Bitte ueberweisen Sie den offenen Betrag auf:\n\nKontoinhaber: Schuster Industriebedarf KG\nBank: Volksbank Lüneburger Heide\nIBAN: DE08 2406 0300 8345 6763 03\nBIC: GENODEF1NBU\n\nKoennen Sie mir kurz den Zahlungstermin mitteilen?\n\nDanke und Gruss\nClaudia Wendt\nDebitorenbuchhaltung\nSchuster Industriebedarf KG\nTel. +49 176 4419 3305\nwww.schuster-industriebedarf.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S007\",\n \"name\": \"Schuster Industriebedarf KG\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"schuster-industriebedarf.example\"\n ],\n \"bankName\": \"Raiffeisenbank Buch-Eching\",\n \"lastBankChange\": \"2020-03-23\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 0
+}

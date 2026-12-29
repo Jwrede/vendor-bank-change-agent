@@ -1,0 +1,30 @@
+{
+ "case": "M038",
+ "cost_usd": 0.0068920000000000006,
+ "duration_ms": 3614,
+ "effort": null,
+ "key": "dcee8b4ac51f0539",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Van Dijk Componenten B.V.",
+  "callback_phone": "+44 20 3807 1192",
+  "effective_date": null,
+  "is_bank_change": true,
+  "new_bic": "BALTLT2XXXX",
+  "new_iban": "LT650773982530176125",
+  "reasons": [
+   "Sender domain vandijk-componeenten.example is a lookalike (extra 'e') of the registered domain vandijk-componenten.example; the signature shows the genuine website to appear legitimate.",
+   "New account is in Lithuania at a different bank (Baltic Payments UAB), although the supplier is Dutch and banks with Noordwest Bank.",
+   "Pressure tactics: URGENT, immediate effect, overdue invoice, demand not to use the old account.",
+   "Audit of the main account is an implausible pretext; written confirmation is requested by return mail.",
+   "Callback number is a UK (+44) number for a Dutch supplier. Do not use it; verify via contact details already in the master data, and do not reply to this mail or change the account."
+  ],
+  "risk": "high",
+  "supplier_id": "S019"
+ },
+ "prompt": "<mail>\nFrom: Pieter de Groot | Van Dijk Componenten <pieter.de@vandijk-componeenten.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-11T14:51:00Z\nSubject: URGENT - updated payment instructions\n\nDear Accounts Payable,\n\ndue to an ongoing audit of our main account we have been instructed to receive all EUR payments through our account below with immediate effect:\n\nAccount holder: Van Dijk Componenten B.V.\nBank: Baltic Payments UAB\nIBAN: LT65 0773 9825 3017 6125\nBIC: BALTLT2XXXX\n\nPlease confirm by return mail once your records are updated, as invoice RE-2026599 is now overdue. Kindly do not use the old account any more.\n\nRegards\nPieter de Groot\nAccounts Receivable\nVan Dijk Componenten B.V.\nPhone +44 20 3807 1192\nwww.vandijk-componenten.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S019\",\n \"name\": \"Van Dijk Componenten B.V.\",\n \"country\": \"NL\",\n \"mailDomains\": [\n  \"vandijk-componenten.example\"\n ],\n \"bankName\": \"Noordwest Bank\",\n \"lastBankChange\": \"2020-08-23\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 2
+}

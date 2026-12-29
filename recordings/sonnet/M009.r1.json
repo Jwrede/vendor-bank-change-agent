@@ -1,0 +1,30 @@
+{
+ "case": "M009",
+ "cost_usd": 0.0076279999999999985,
+ "duration_ms": 4304,
+ "effort": null,
+ "key": "5781ec242931f644",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Krause IT-Service GmbH",
+  "callback_phone": "+49 30 7789-220",
+  "effective_date": "2026-12-23",
+  "is_bank_change": true,
+  "new_bic": "COBADEFFXXX",
+  "new_iban": "DE84760400613051640905",
+  "reasons": [
+   "Absenderdomain krause-it.example stimmt mit dem Stammdatensatz überein; das beweist aber keine Echtheit (ein kompromittiertes Postfach ist möglich).",
+   "Kontoinhaber entspricht dem Lieferantennamen, deutsche IBAN, Bank weiterhin Commerzbank.",
+   "Kein Zeitdruck, keine Geheimhaltung, plausible Begründung (Zusammenlegung der Konten) und angekündigter Vorlauf von rund drei Wochen ab Maildatum.",
+   "Vor der Änderung telefonisch unter einer bereits bekannten Nummer aus den eigenen Unterlagen verifizieren, nicht nur unter der in der Mail genannten.",
+   "Das Wirksamkeitsdatum 23.12.2026 liegt bereits zurück: offene bzw. seither geleistete Zahlungen prüfen."
+  ],
+  "risk": "low",
+  "supplier_id": "S014"
+ },
+ "prompt": "<mail>\nFrom: Stefan Haas | Krause IT-Service <stefan.haas@krause-it.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-03T07:03:00Z\nSubject: Info: Umstellung Zahlungsverkehr\n\nSehr geehrtes Team der Kreditorenbuchhaltung,\n\nim Zuge der Zusammenlegung unserer Konten stellen wir unseren Zahlungsverkehr um. Ab dem 23.12.2026 bitten wir um Zahlung auf:\n\nKontoinhaber: Krause IT-Service GmbH\nBank: Commerzbank\nIBAN: DE84760400613051640905\nBIC: COBADEFFXXX\n\nBei Fragen rufen Sie mich gern an.\n\nBeste Gruesse\nStefan Haas\nBuchhaltung\nKrause IT-Service GmbH\nTel. +49 30 7789-220\nwww.krause-it.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S014\",\n \"name\": \"Krause IT-Service GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"krause-it.example\"\n ],\n \"bankName\": \"Commerzbank vormals Dresdner Bank, PCC DCC-ITGK 8\",\n \"lastBankChange\": \"2024-04-04\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 1
+}

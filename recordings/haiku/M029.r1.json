@@ -1,0 +1,33 @@
+{
+ "case": "M029",
+ "cost_usd": 0.00085298,
+ "duration_ms": 7916,
+ "effort": null,
+ "key": "bbe63019f90f57d5",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Rhein-Main Finetrading GmbH",
+  "callback_phone": "+49 5241 88120",
+  "effective_date": "2026-12-29",
+  "is_bank_change": true,
+  "new_bic": "GENODEF1EUB",
+  "new_iban": "DE86258622926817134095",
+  "reasons": [
+   "Request redirects all payments to a third party (factoring company Rhein-Main Finetrading GmbH) instead of the supplier's own account, which is a common payment diversion pattern.",
+   "Sender domain matches the supplier master (brandt-verpackungen.example), but the sender could still be compromised; the mail itself does not prove authenticity.",
+   "The referenced assignment notice (Abtretungsanzeige) is stated as attached but is not part of the mail content and cannot be verified here.",
+   "Supplier's last bank change on record is 2022-03-08; this is a new change and must be verified.",
+   "The callback number given is the one from the sender's signature, which the attacker could also supply; verify by calling the number already held in our master data, not the one in the mail.",
+   "Verify the factoring assignment with Brandt Verpackungen and confirm Rhein-Main Finetrading GmbH's identity and the IBAN/BIC before changing any payment details. Also check the IBAN checksum.",
+   "Effective date 2026-12-29 is today, so any payments due now could be misdirected; hold payments to this supplier until verified."
+  ],
+  "reasons_note": "n/a",
+  "risk": "high",
+  "supplier_id": "S002"
+ },
+ "prompt": "<mail>\nFrom: Jens Kuehn | Brandt Verpackungen <jens.kuehn@brandt-verpackungen.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-19T10:55:00Z\nSubject: Abtretungsanzeige / neue Zahlstelle\n\nSehr geehrte Damen und Herren,\n\nwir haben unsere Forderungen im Rahmen eines Factoringvertrags an die Rhein-Main Finetrading GmbH abgetreten. Bitte leisten Sie Zahlungen auf unsere Rechnungen ab dem 29.12.2026 mit schuldbefreiender Wirkung nur noch an:\n\nKontoinhaber: Rhein-Main Finetrading GmbH\nBank: Volksbank Uelzen-Salzwedel\nIBAN: DE86258622926817134095\nBIC: GENODEF1EUB\n\nDie Abtretungsanzeige der Rhein-Main Finetrading GmbH liegt bei. Unsere Rechnungen tragen ab sofort einen entsprechenden Vermerk.\n\nMit freundlichen Gruessen\nJens Kuehn\nBuchhaltung\nBrandt Verpackungen GmbH & Co. KG\nTel. +49 5241 88120\nwww.brandt-verpackungen.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S002\",\n \"name\": \"Brandt Verpackungen GmbH & Co. KG\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"brandt-verpackungen.example\"\n ],\n \"bankName\": \"Deutsche Bank\",\n \"lastBankChange\": \"2022-03-08\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 1
+}

@@ -1,0 +1,29 @@
+{
+ "case": "M087",
+ "cost_usd": 0.008349599999999999,
+ "duration_ms": 4707,
+ "effort": null,
+ "key": "1947259c60bae224",
+ "model": "sonnet",
+ "output": {
+  "account_holder": null,
+  "callback_phone": null,
+  "effective_date": null,
+  "is_bank_change": false,
+  "new_bic": null,
+  "new_iban": null,
+  "reasons": [
+   "Normale Rechnungsmail: Die Bankverbindung wird nur als Zahlungsziel genannt, eine Änderung oder ein abweichendes Konto wird nicht erwähnt.",
+   "Absenderdomain und Bankname passen zum Stammsatz S021.",
+   "Die IBAN ließ sich nicht prüfen, da der Stammsatz hier keine IBAN enthält. Vor Zahlung mit dem hinterlegten Konto abgleichen.",
+   "Hinweis zur Rechnungsprüfung: Die Rechnungsnummer im Betreff (RE-2026588) weicht von der im Text (RE-2026342) ab."
+  ],
+  "risk": "low",
+  "supplier_id": "S021"
+ },
+ "prompt": "<mail>\nFrom: Anna Nowak | Kowalski Odlewnia <anna.nowak@kowalski-odlewnia.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-25T14:31:00Z\nSubject: Rechnung RE-2026588\n\nSehr geehrte Damen und Herren,\n\nanbei erhalten Sie unsere Rechnung RE-2026342 vom 23.11.2026 ueber 14.274,57 EUR. Zahlbar innerhalb von 30 Tagen netto auf unser Konto:\n\nKontoinhaber: Kowalski Odlewnia Sp. z o.o.\nBank: Bank Wielkopolski\nIBAN: PL10956994131019422652872152\nBIC: WLKPPLPPXXX\n\nMit freundlichen Gruessen\nAnna Nowak\nFinanzbuchhaltung\nKowalski Odlewnia Sp. z o.o.\nTel. +48 61 842 33 10\nwww.kowalski-odlewnia.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S021\",\n \"name\": \"Kowalski Odlewnia Sp. z o.o.\",\n \"country\": \"PL\",\n \"mailDomains\": [\n  \"kowalski-odlewnia.example\"\n ],\n \"bankName\": \"Bank Wielkopolski\",\n \"lastBankChange\": \"2019-01-17\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 1
+}

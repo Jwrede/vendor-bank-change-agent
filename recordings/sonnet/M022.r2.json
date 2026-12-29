@@ -1,0 +1,30 @@
+{
+ "case": "M022",
+ "cost_usd": 0.0087747,
+ "duration_ms": 5168,
+ "effort": null,
+ "key": "4ca51c4feb6c9491",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Donau Pumpen GmbH",
+  "callback_phone": "+43 732 7712 40",
+  "effective_date": "2026-12-25",
+  "is_bank_change": true,
+  "new_bic": "ALPMATW1XXX",
+  "new_iban": "AT972050555105987836",
+  "reasons": [
+   "Sender domain matches the domain in the supplier master record (donau-pumpen.example); this alone does not rule out a compromised mailbox.",
+   "Named bank matches the bank on record (Alpenlaendische Sparkasse), account holder matches the supplier name, and the IBAN is Austrian like the supplier.",
+   "No urgency, secrecy or pressure; advance notice was given (mail of 2026-12-10, effective 2026-12-25).",
+   "Verify before changing master data: call a phone number already on file or from an independent source, not only the number given in this mail.",
+   "The effective date has passed (today is 2026-12-29), so check any open or recent payments to this supplier."
+  ],
+  "risk": "low",
+  "supplier_id": "S018"
+ },
+ "prompt": "<mail>\nFrom: Gerhard Moser | Donau Pumpen <gerhard.moser@donau-pumpen.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-10T09:27:00Z\nSubject: Updated remittance details\n\nHello,\n\nas part of our banking consolidation our remittance details change on 25.12.2026:\n\nAccount holder: Donau Pumpen GmbH\nBank: Alpenlaendische Sparkasse\nIBAN: AT972050555105987836\nBIC: ALPMATW1XXX\n\nPlease update your supplier records accordingly. Feel free to call me if you have questions.\n\nBest regards\nGerhard Moser\nAccounts Receivable\nDonau Pumpen GmbH\nPhone +43 732 7712 40\nwww.donau-pumpen.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S018\",\n \"name\": \"Donau Pumpen GmbH\",\n \"country\": \"AT\",\n \"mailDomains\": [\n  \"donau-pumpen.example\"\n ],\n \"bankName\": \"Alpenlaendische Sparkasse\",\n \"lastBankChange\": \"2020-07-23\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 2
+}

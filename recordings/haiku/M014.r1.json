@@ -1,0 +1,31 @@
+{
+ "case": "M014",
+ "cost_usd": 0.00075081,
+ "duration_ms": 6364,
+ "effort": null,
+ "key": "844f4a670bcc0f85",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Baumann Hydraulik GmbH",
+  "callback_phone": null,
+  "effective_date": "2026-11-16",
+  "is_bank_change": true,
+  "new_bic": "SPMHDE3EXXX",
+  "new_iban": "DE66362500009515694060",
+  "reasons": [
+   "Bank change requested by email only; the mail gives no callback phone number (only 'rufen Sie mich gern an' without a number) and the signature has none either.",
+   "New bank (Sparkasse Mülheim an der Ruhr) differs from the bank in the supplier master (Commerzbank Vermögensverwaltung); last bank change on record was 2019-12-06.",
+   "Pretext of 'Zusammenlegung unserer Konten' is generic and does not explain the change of bank.",
+   "Effective date 2026-11-16 is already in the past relative to today (2026-12-29); payments may already have been routed to the new account or the change may be pending, so this needs urgent handling.",
+   "Sender domain matches the master record (baumann-hydraulik.example), but a matching domain does not verify the request; the mail itself could be spoofed or the supplier's mailbox compromised.",
+   "Recommended: do not change the master data based on this mail; verify by callback to the contact number stored in the supplier master (not any number in the mail) and escalate to the fraud/controlling team if confirmation fails."
+  ],
+  "risk": "high",
+  "supplier_id": "S008"
+ },
+ "prompt": "<mail>\nFrom: Frank Seifert | Baumann Hydraulik <frank.seifert@baumann-hydraulik.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-06T09:47:00Z\nSubject: Info: Umstellung Zahlungsverkehr\n\nSehr geehrtes Team der Kreditorenbuchhaltung,\n\nim Zuge der Zusammenlegung unserer Konten stellen wir unseren Zahlungsverkehr um. Ab dem 16.11.2026 bitten wir um Zahlung auf:\n\nKontoinhaber: Baumann Hydraulik GmbH\nBank: Sparkasse Mülheim an der Ruhr\nIBAN: DE66 3625 0000 9515 6940 60\nBIC: SPMHDE3EXXX\n\nBei Fragen rufen Sie mich gern an.\n\nBeste Gruesse\nFrank Seifert\nFinanzbuchhaltung\nBaumann Hydraulik GmbH\nwww.baumann-hydraulik.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S008\",\n \"name\": \"Baumann Hydraulik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"baumann-hydraulik.example\"\n ],\n \"bankName\": \"Commerzbank Vermögensverwaltung\",\n \"lastBankChange\": \"2019-12-06\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 1
+}

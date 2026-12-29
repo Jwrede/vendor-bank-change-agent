@@ -1,0 +1,31 @@
+{
+ "case": "M022",
+ "cost_usd": 0.00080588,
+ "duration_ms": 7159,
+ "effort": null,
+ "key": "e925e3c9e7088307",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Donau Pumpen GmbH",
+  "callback_phone": "+43 732 7712 40",
+  "effective_date": "2026-12-25",
+  "is_bank_change": true,
+  "new_bic": "ALPMATW1XXX",
+  "new_iban": "AT972050555105987836",
+  "reasons": [
+   "Email-only request to change the supplier's payout account; no signed form or prior verification is mentioned.",
+   "Sender domain donau-pumpen.example matches the supplier master record S018, but the domain alone does not prove the request is genuine.",
+   "Effective date 2026-12-25 is already in the past (today is 2026-12-29), which creates pressure or a retroactive-change risk and may mean payments already went to the old account.",
+   "New IBAN and BIC are at the same bank name as on file, with a stated reason ('banking consolidation') that is generic and unverified.",
+   "The callback number is taken from the email signature, which could be spoofed. Verification should use the phone number already stored in the master record, not the one in this mail.",
+   "Before changing the master data, call the supplier on a known number, confirm the new account and holder in writing, and check the IBAN and BIC."
+  ],
+  "risk": "high",
+  "supplier_id": "S018"
+ },
+ "prompt": "<mail>\nFrom: Gerhard Moser | Donau Pumpen <gerhard.moser@donau-pumpen.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-10T09:27:00Z\nSubject: Updated remittance details\n\nHello,\n\nas part of our banking consolidation our remittance details change on 25.12.2026:\n\nAccount holder: Donau Pumpen GmbH\nBank: Alpenlaendische Sparkasse\nIBAN: AT972050555105987836\nBIC: ALPMATW1XXX\n\nPlease update your supplier records accordingly. Feel free to call me if you have questions.\n\nBest regards\nGerhard Moser\nAccounts Receivable\nDonau Pumpen GmbH\nPhone +43 732 7712 40\nwww.donau-pumpen.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S018\",\n \"name\": \"Donau Pumpen GmbH\",\n \"country\": \"AT\",\n \"mailDomains\": [\n  \"donau-pumpen.example\"\n ],\n \"bankName\": \"Alpenlaendische Sparkasse\",\n \"lastBankChange\": \"2020-07-23\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 1
+}

@@ -1,0 +1,32 @@
+{
+ "case": "M069",
+ "cost_usd": 0.00099904,
+ "duration_ms": 7231,
+ "effort": null,
+ "key": "726f4a19fdf023ca",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Wagner Kaeltetechnik GmbH",
+  "callback_phone": "+49 341 2206-18",
+  "effective_date": "2026-12-13",
+  "is_bank_change": true,
+  "new_bic": "DRESDEFF515",
+  "new_iban": "DE31515800447941129983",
+  "reasons": [
+   "Explicit request to change the supplier's bank account (new IBAN/BIC) and update master data; this is a bank change request.",
+   "Sender address domain (wagner-kaelte.example) matches the supplier master record S023, so the request appears to come from the known supplier.",
+   "Bank change requests received by email are a common payment diversion pattern; the change must be verified before it is applied.",
+   "The effective date 2026-12-13 is already in the past (today is 2026-12-29), so the change would be applied retroactively. Confirm with the supplier what has been paid to which account since that date.",
+   "The callback number in the mail is from the sender's signature. Verify by calling a number already on file in the supplier master or from prior correspondence, not the number in this mail.",
+   "The IBAN is 22 characters and matches German IBAN format, but this does not confirm the account belongs to the supplier. Check the account holder name and BIC against a verified source.",
+   "Supplier's last bank change was 2023-05-18, and the bank is being changed again (Volksbank Niedergrafschaft to Commerzbank). This is a second change in about 3.5 years and should be checked."
+  ],
+  "risk": "medium",
+  "supplier_id": "S023"
+ },
+ "prompt": "<mail>\nFrom: Silke Arnold | Wagner Kaeltetechnik <silke.arnold@wagner-kaelte.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-05T14:17:00Z\nSubject: Neue Bankverbindung ab 13.12.2026\n\nGuten Tag,\n\nwir haben unsere Hausbank gewechselt. Unsere neue Bankverbindung lautet:\n\nKontoinhaber: Wagner Kaeltetechnik GmbH\nBank: Commerzbank vormals Dresdner Bank\nIBAN: DE31 5158 0044 7941 1299 83\nBIC: DRESDEFF515\n\nWir bitten Sie, Ihre Stammdaten entsprechend anzupassen.\n\nVielen Dank und freundliche Gruesse\nSilke Arnold\nFinanzbuchhaltung\nWagner Kaeltetechnik GmbH\nTel. +49 341 2206-18\nwww.wagner-kaelte.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S023\",\n \"name\": \"Wagner Kaeltetechnik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"wagner-kaelte.example\"\n ],\n \"bankName\": \"Volksbank Niedergrafschaft\",\n \"lastBankChange\": \"2023-05-18\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 0
+}

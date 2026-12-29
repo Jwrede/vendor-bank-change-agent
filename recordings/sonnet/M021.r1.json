@@ -1,0 +1,30 @@
+{
+ "case": "M021",
+ "cost_usd": 0.006440799999999999,
+ "duration_ms": 3270,
+ "effort": null,
+ "key": "6f840482b3d82a1d",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Alpenmetall Handels GmbH",
+  "callback_phone": "+43 512 340 118",
+  "effective_date": "2026-12-11",
+  "is_bank_change": true,
+  "new_bic": "ALPMATW1XXX",
+  "new_iban": "AT052045330631333775",
+  "reasons": [
+   "Sender domain matches the domain in the supplier master record (alpenmetall.example).",
+   "Bank name is the same as on file (Alpenlaendische Sparkasse), and the account holder matches the supplier name.",
+   "No urgency, secrecy or pressure; the change is announced with an effective date.",
+   "Still verify by phone using a number already on file, not only the number in this mail, before changing master data. A matching domain does not rule out a spoofed or compromised mailbox.",
+   "The effective date (2026-12-11) has already passed as of today (2026-12-29), so check whether any payments since then are affected."
+  ],
+  "risk": "low",
+  "supplier_id": "S017"
+ },
+ "prompt": "<mail>\nFrom: Barbara Huber | Alpenmetall Handels <barbara.huber@alpenmetall.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-28T12:02:00Z\nSubject: Updated remittance details\n\nHello,\n\nas part of our banking consolidation our remittance details change on 11.12.2026:\n\nAccount holder: Alpenmetall Handels GmbH\nBank: Alpenlaendische Sparkasse\nIBAN: AT052045330631333775\nBIC: ALPMATW1XXX\n\nPlease update your supplier records accordingly. Feel free to call me if you have questions.\n\nBest regards\nBarbara Huber\nAccounts Receivable\nAlpenmetall Handels GmbH\nPhone +43 512 340 118\nwww.alpenmetall.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S017\",\n \"name\": \"Alpenmetall Handels GmbH\",\n \"country\": \"AT\",\n \"mailDomains\": [\n  \"alpenmetall.example\"\n ],\n \"bankName\": \"Alpenlaendische Sparkasse\",\n \"lastBankChange\": \"2021-02-21\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 1
+}

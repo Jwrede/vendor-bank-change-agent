@@ -1,0 +1,33 @@
+{
+ "case": "M031",
+ "cost_usd": 0.0010971400000000001,
+ "duration_ms": 8399,
+ "effort": null,
+ "key": "24176c1f4feb431b",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Wagner Kaeltetechnik GmbH",
+  "callback_phone": "+49 341 2206-18",
+  "effective_date": "2026-12-13",
+  "is_bank_change": true,
+  "new_bic": "PBNKDEFF018",
+  "new_iban": "DE09590100189950783981",
+  "reasons": [
+   "Bank change requested by email only; it must not be processed on the strength of this mail alone.",
+   "Vague pretext ('Zusammenlegung unserer Konten') with no official notice or signed letter from the supplier.",
+   "Effective date 13.12.2026 is already in the past (today is 2026-12-29) and the mail is dated 2026-11-06, so the request is stale or the timing is inconsistent; check whether invoices were paid to the old account in the meantime.",
+   "Sender domain wagner-kaelte.example matches the supplier master record S023, and the account holder name matches, which lowers the risk somewhat.",
+   "The bank named in the mail (Postbank Ndl der Deutsche Bank) differs from the master record bank (Volksbank Niedergrafschaft); the last bank change on record is from 2023-05-18.",
+   "IBAN has valid German length (22 characters) and the BIC format is valid, but neither was verified against the bank's data.",
+   "Callback number is taken from the mail signature. Verify by calling the number stored in the supplier master data (not the one in the mail) and confirm the change with a known contact before updating the bank data.",
+   "Apply the four-eyes principle and document the verification before any change to the master data."
+  ],
+  "risk": "high",
+  "supplier_id": "S023"
+ },
+ "prompt": "<mail>\nFrom: Silke Arnold | Wagner Kaeltetechnik <silke.arnold@wagner-kaelte.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-06T11:53:00Z\nSubject: Info: Umstellung Zahlungsverkehr\n\nSehr geehrtes Team der Kreditorenbuchhaltung,\n\nim Zuge der Zusammenlegung unserer Konten stellen wir unseren Zahlungsverkehr um. Ab dem 13.12.2026 bitten wir um Zahlung auf:\n\nKontoinhaber: Wagner Kaeltetechnik GmbH\nBank: Postbank Ndl der Deutsche Bank\nIBAN: DE09 5901 0018 9950 7839 81\nBIC: PBNKDEFF018\n\nBei Fragen rufen Sie mich gern an.\n\nBeste Gruesse\nSilke Arnold\nBuchhaltung\nWagner Kaeltetechnik GmbH\nTel. +49 341 2206-18\nwww.wagner-kaelte.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S023\",\n \"name\": \"Wagner Kaeltetechnik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"wagner-kaelte.example\"\n ],\n \"bankName\": \"Volksbank Niedergrafschaft\",\n \"lastBankChange\": \"2023-05-18\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 0
+}

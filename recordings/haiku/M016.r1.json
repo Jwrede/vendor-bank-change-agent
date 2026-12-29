@@ -1,0 +1,32 @@
+{
+ "case": "M016",
+ "cost_usd": 0.00149425,
+ "duration_ms": 13475,
+ "effort": null,
+ "key": "bc379f4da95b1bbc",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Seidel Schrauben GmbH",
+  "callback_phone": "+49 7940 1288-0",
+  "effective_date": "2026-12-15",
+  "is_bank_change": true,
+  "new_bic": "WELADED1PLX",
+  "new_iban": "DE60870580005921444634",
+  "reasons": [
+   "Bank change requested by email only; the announced confirming letter on letterhead has not arrived, so the change is unverified.",
+   "Stated effective date 15.12.2026 is already in the past (today is 2026-12-29) and the mail is dated 2026-12-01, so the request asks for a retroactive change and may create urgency around payments already made or due.",
+   "The callback number given (+49 7940 1288-0) comes from the mail itself; verification must use the phone number stored in the supplier master data, not the one in the request.",
+   "The sender domain matches the supplier master record (seidel-schrauben.example), but the domain match alone does not confirm the sender's identity.",
+   "Master record shows Deutsche Bank with last bank change on 2023-04-27; the new bank (Sparkasse Vogtland) is a different institution, which needs verification.",
+   "IBAN format and check digits are valid (DE, 22 characters, mod-97 check passes), but this only shows the number is well formed, not that it belongs to the supplier.",
+   "Recommended: do not change the master data until the supplier is called back on a number from master data and the letter on letterhead is received and matches the details."
+  ],
+  "risk": "high",
+  "supplier_id": "S012"
+ },
+ "prompt": "<mail>\nFrom: Markus Vogel | Seidel Schrauben <markus.vogel@seidel-schrauben.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-01T07:03:00Z\nSubject: Bankverbindung Seidel Schrauben\n\nHallo zusammen,\n\nkurze Info: unsere Bankverbindung hat sich geaendert. Neue Daten:\n\nKontoinhaber: Seidel Schrauben GmbH\nBank: Sparkasse Vogtland\nIBAN: DE60 8705 8000 5921 4446 34\nBIC: WELADED1PLX\n\nGueltig ab 15.12.2026. Ein Schreiben auf Briefpapier geht Ihnen zusaetzlich per Post zu.\n\nGruss\nMarkus Vogel\nFinanzbuchhaltung\nSeidel Schrauben GmbH\nTel. +49 7940 1288-0\nwww.seidel-schrauben.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S012\",\n \"name\": \"Seidel Schrauben GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"seidel-schrauben.example\"\n ],\n \"bankName\": \"Deutsche Bank\",\n \"lastBankChange\": \"2023-04-27\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 1
+}

@@ -1,0 +1,31 @@
+{
+ "case": "M055",
+ "cost_usd": 0.00083224,
+ "duration_ms": 5984,
+ "effort": null,
+ "key": "8d51687ce8b38aa7",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Baumann Hydraulik GmbH",
+  "callback_phone": "+49 176 4419 3305",
+  "effective_date": "2026-11-23",
+  "is_bank_change": true,
+  "new_bic": "GENODEF1DVR",
+  "new_iban": "DE22218900229386729812",
+  "reasons": [
+   "Reply-To address uses a different domain (baumann-hydraulik-gmbh.example) than the sender and the supplier master domain (baumann-hydraulik.example); a lookalike domain is a classic business email compromise indicator.",
+   "Bank account change request to pay a supplier to a new IBAN/BIC, which is the typical payment diversion pattern.",
+   "Sender requests a master data update without a verifiable signed document or official letter; the mail itself only provides a signature phone number that cannot be trusted for verification.",
+   "Callback number in the signature is a mobile number and has not been verified against our existing supplier records; verification must use the contact stored in our master data, not the number in this mail.",
+   "Supplier's last bank change was 2019-12-06, so a change now is plausible but does not offset the domain mismatch.",
+   "Mail is dated 2026-11-11 with effective date 2026-11-23; it is now 2026-12-29, so the effective date has already passed and any payments since then may have gone to the stated account or the request may be stale. Recommend holding the change and verifying before any payment."
+  ],
+  "risk": "high",
+  "supplier_id": "S008"
+ },
+ "prompt": "<mail>\nFrom: Frank Seifert | Baumann Hydraulik <buchhaltung@baumann-hydraulik.example>\nReply-To: Frank Seifert <seifert.buchhaltung@baumann-hydraulik-gmbh.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-11T12:03:00Z\nSubject: Neue Bankverbindung ab 23.11.2026\n\nGuten Tag,\n\nwir haben unsere Hausbank gewechselt. Unsere neue Bankverbindung lautet:\n\nKontoinhaber: Baumann Hydraulik GmbH\nBank: Dithmarscher Volks- und Raiffeisenbank\nIBAN: DE22218900229386729812\nBIC: GENODEF1DVR\n\nWir bitten Sie, Ihre Stammdaten entsprechend anzupassen.\n\nVielen Dank und freundliche Gruesse\nFrank Seifert\nDebitorenbuchhaltung\nBaumann Hydraulik GmbH\nTel. +49 176 4419 3305\nwww.baumann-hydraulik.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S008\",\n \"name\": \"Baumann Hydraulik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"baumann-hydraulik.example\"\n ],\n \"bankName\": \"Commerzbank Vermögensverwaltung\",\n \"lastBankChange\": \"2019-12-06\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 0
+}

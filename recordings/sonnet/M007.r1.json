@@ -1,0 +1,30 @@
+{
+ "case": "M007",
+ "cost_usd": 0.0123357,
+ "duration_ms": 7610,
+ "effort": null,
+ "key": "eb6064506419e384",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Weber Druck und Medien GmbH",
+  "callback_phone": null,
+  "effective_date": "2027-01-06",
+  "is_bank_change": true,
+  "new_bic": "DRESDEFFJ23",
+  "new_iban": "DE43700800868405052730",
+  "reasons": [
+   "Absenderdomain weber-druck.example stimmt mit dem Stammsatz überein (Mail-Header und Authentifizierung wurden nicht geprüft).",
+   "Kein Zeitdruck und keine Bitte um Vertraulichkeit; die Umstellung gilt erst ab 06.01.2027 und ist mit einer Kontenzusammenlegung begründet.",
+   "Der Kontoinhaber entspricht dem Lieferantennamen, das Zielkonto ist ein deutsches Konto.",
+   "Die Bank wechselt von UniCredit/HypoVereinsbank zu Commerzbank, und die Mail enthält keine Rückrufnummer.",
+   "Vor der Änderung trotzdem telefonisch über eine bereits bekannte Nummer aus den eigenen Unterlagen bestätigen lassen, nicht durch Antwort auf diese Mail."
+  ],
+  "risk": "low",
+  "supplier_id": "S009"
+ },
+ "prompt": "<mail>\nFrom: Nicole Brandl | Weber Druck und Medien <nicole.brandl@weber-druck.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-01T12:16:00Z\nSubject: Info: Umstellung Zahlungsverkehr\n\nSehr geehrtes Team der Kreditorenbuchhaltung,\n\nim Zuge der Zusammenlegung unserer Konten stellen wir unseren Zahlungsverkehr um. Ab dem 06.01.2027 bitten wir um Zahlung auf:\n\nKontoinhaber: Weber Druck und Medien GmbH\nBank: Commerzbank vormals Dresdner Bank, PCC DCC-ITGK 4\nIBAN: DE43700800868405052730\nBIC: DRESDEFFJ23\n\nBei Fragen rufen Sie mich gern an.\n\nBeste Gruesse\nNicole Brandl\nFinanzbuchhaltung\nWeber Druck und Medien GmbH\nwww.weber-druck.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S009\",\n \"name\": \"Weber Druck und Medien GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"weber-druck.example\"\n ],\n \"bankName\": \"UniCredit Bank - HypoVereinsbank\",\n \"lastBankChange\": \"2023-02-26\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 1
+}

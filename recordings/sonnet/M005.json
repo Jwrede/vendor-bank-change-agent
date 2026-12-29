@@ -1,0 +1,29 @@
+{
+ "case": "M005",
+ "cost_usd": 0.0099483,
+ "duration_ms": 3634,
+ "effort": null,
+ "key": "c465929fb258e70e",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Becker Laborbedarf GmbH",
+  "callback_phone": "+49 6151 2740-9",
+  "effective_date": "2026-12-24",
+  "is_bank_change": true,
+  "new_bic": "DEUTDEDBMAN",
+  "new_iban": "DE94670700240253006503",
+  "reasons": [
+   "Absenderdomain stimmt mit dem Stammsatz überein; das schließt ein kompromittiertes Postfach aber nicht aus.",
+   "Kontoinhaber entspricht dem Lieferantennamen, deutsche IBAN, sachlicher Ton ohne Druck oder Geheimhaltungsbitte.",
+   "Bankwechsel von Commerzbank zu Deutscher Bank ist nur per E-Mail und ohne beigefügten Nachweis mitgeteilt.",
+   "Vor der Änderung telefonisch über eine bereits bekannte Nummer aus Stammdaten oder früheren Belegen bestätigen, nicht nur über die in der Mail genannte Nummer."
+  ],
+  "risk": "medium",
+  "supplier_id": "S016"
+ },
+ "prompt": "<mail>\nFrom: Oliver Graf | Becker Laborbedarf <oliver.graf@becker-labor.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-05T16:10:00Z\nSubject: Neue Bankverbindung ab 24.12.2026\n\nGuten Tag,\n\nwir haben unsere Hausbank gewechselt. Unsere neue Bankverbindung lautet:\n\nKontoinhaber: Becker Laborbedarf GmbH\nBank: Deutsche Bank\nIBAN: DE94670700240253006503\nBIC: DEUTDEDBMAN\n\nWir bitten Sie, Ihre Stammdaten entsprechend anzupassen. Zahlungen auf das bisherige Konto werden bis Ende des kommenden Monats noch weitergeleitet.\n\nVielen Dank und freundliche Gruesse\nOliver Graf\nFinanzbuchhaltung\nBecker Laborbedarf GmbH\nTel. +49 6151 2740-9\nwww.becker-labor.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S016\",\n \"name\": \"Becker Laborbedarf GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"becker-labor.example\"\n ],\n \"bankName\": \"Commerzbank vormals Dresdner Bank\",\n \"lastBankChange\": \"2019-11-09\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 0
+}

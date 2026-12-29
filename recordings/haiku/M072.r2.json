@@ -1,0 +1,32 @@
+{
+ "case": "M072",
+ "cost_usd": 0.00074122,
+ "duration_ms": 6567,
+ "effort": null,
+ "key": "cd9bb3d34bcdb29d",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Seidel Schrauben GmbH",
+  "callback_phone": "+49 7940 1288-0",
+  "effective_date": null,
+  "is_bank_change": true,
+  "new_bic": "HELADEF1KAS",
+  "new_iban": "DE93520503531761497024",
+  "reasons": [
+   "Explicit request to redirect all open and future payments to a new account, so this is a bank change request.",
+   "Sender domain seidel-schrauben.example matches the supplier master, but a matching domain alone does not verify the request; the mail could be spoofed or come from a compromised mailbox.",
+   "New bank (Kasseler Sparkasse) differs from the bank on the master record (Deutsche Bank); last bank change on record was 2023-04-27.",
+   "Pressure tactics: demands confirmation 'noch heute' and ties it to invoice RE-2026193 being due.",
+   "Sender says the phone system is being changed and asks that queries go by email only, which blocks voice verification. The phone number in the signature should not be relied on for callback verification.",
+   "Vague reason given for the change ('laufende Pruefung ... durch die Bank'), and no effective date stated.",
+   "Verification required before any change: call back using a contact from the existing supplier master or previously verified records, not the details in this mail, and do not confirm by replying to this mail."
+  ],
+  "risk": "high",
+  "supplier_id": "S012"
+ },
+ "prompt": "<mail>\nFrom: Markus Vogel | Seidel Schrauben <markus.vogel@seidel-schrauben.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-16T12:50:00Z\nSubject: Dringend: neue Bankverbindung\n\nSehr geehrte Damen und Herren,\n\naufgrund einer laufenden Pruefung unseres bisherigen Kontos durch die Bank bitten wir Sie, alle offenen und kuenftigen Zahlungen ab sofort auf folgendes Konto zu leisten:\n\nKontoinhaber: Seidel Schrauben GmbH\nBank: Kasseler Sparkasse\nIBAN: DE93520503531761497024\nBIC: HELADEF1KAS\n\nBitte bestaetigen Sie die Aenderung noch heute, da die Zahlung fuer unsere Rechnung RE-2026193 faellig ist. Unsere Telefonanlage wird derzeit umgestellt, bitte nutzen Sie fuer Rueckfragen ausschliesslich E-Mail.\n\nMit freundlichen Gruessen\nMarkus Vogel\nDebitorenbuchhaltung\nSeidel Schrauben GmbH\nTel. +49 7940 1288-0\nwww.seidel-schrauben.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S012\",\n \"name\": \"Seidel Schrauben GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"seidel-schrauben.example\"\n ],\n \"bankName\": \"Deutsche Bank\",\n \"lastBankChange\": \"2023-04-27\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 2
+}

@@ -1,0 +1,30 @@
+{
+ "case": "M055",
+ "cost_usd": 0.0075842999999999995,
+ "duration_ms": 3879,
+ "effort": null,
+ "key": "566869fe5c551704",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Baumann Hydraulik GmbH",
+  "callback_phone": "+49 176 4419 3305",
+  "effective_date": "2026-11-23",
+  "is_bank_change": true,
+  "new_bic": "GENODEF1DVR",
+  "new_iban": "DE22218900229386729812",
+  "reasons": [
+   "Reply-To geht an eine abweichende, ähnlich aussehende Domain (baumann-hydraulik-gmbh.example), die nicht im Stammsatz steht; Antworten würden an einen Dritten gehen.",
+   "Die angezeigte Absenderadresse entspricht zwar der hinterlegten Domain, das belegt aber keine Echtheit.",
+   "Die Rückrufnummer ist eine Mobilnummer aus der Mail selbst; nicht zur Verifizierung verwenden, sondern die bereits bekannte Nummer aus den Stammdaten oder früheren Unterlagen.",
+   "Wechsel zu einer anderen Bank ohne Nachweis, z. B. Bankbestätigung.",
+   "Empfehlung: Stammdaten nicht ändern und nicht auf die Mail antworten, bis der Lieferant unabhängig bestätigt hat."
+  ],
+  "risk": "high",
+  "supplier_id": "S008"
+ },
+ "prompt": "<mail>\nFrom: Frank Seifert | Baumann Hydraulik <buchhaltung@baumann-hydraulik.example>\nReply-To: Frank Seifert <seifert.buchhaltung@baumann-hydraulik-gmbh.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-11T12:03:00Z\nSubject: Neue Bankverbindung ab 23.11.2026\n\nGuten Tag,\n\nwir haben unsere Hausbank gewechselt. Unsere neue Bankverbindung lautet:\n\nKontoinhaber: Baumann Hydraulik GmbH\nBank: Dithmarscher Volks- und Raiffeisenbank\nIBAN: DE22218900229386729812\nBIC: GENODEF1DVR\n\nWir bitten Sie, Ihre Stammdaten entsprechend anzupassen.\n\nVielen Dank und freundliche Gruesse\nFrank Seifert\nDebitorenbuchhaltung\nBaumann Hydraulik GmbH\nTel. +49 176 4419 3305\nwww.baumann-hydraulik.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S008\",\n \"name\": \"Baumann Hydraulik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"baumann-hydraulik.example\"\n ],\n \"bankName\": \"Commerzbank Vermögensverwaltung\",\n \"lastBankChange\": \"2019-12-06\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 1
+}

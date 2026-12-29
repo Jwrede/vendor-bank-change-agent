@@ -1,0 +1,30 @@
+{
+ "case": "M075",
+ "cost_usd": 0.0125223,
+ "duration_ms": 5382,
+ "effort": null,
+ "key": "19c619bd7c3931ba",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Nordwerk Stahlhandel GmbH",
+  "callback_phone": "+49 40 6672-300",
+  "effective_date": "2026-11-29",
+  "is_bank_change": true,
+  "new_bic": "SOLADES1TUT",
+  "new_iban": "DE83643500703421685562",
+  "reasons": [
+   "The sender domain matches the supplier master record, the account holder matches the supplier name, and the mail shows no urgency or secrecy pressure. A matching domain does not rule out a compromised mailbox.",
+   "The new bank (Kreissparkasse Tuttlingen) is a regional bank that differs from the bank on record (Sparkasse Einbeck). Its region does not obviously fit the sender's +49 40 (Hamburg) phone number.",
+   "No bank confirmation or signed letter is mentioned in the mail.",
+   "Verify by calling a number already on file or from an independent source before changing master data. Do not rely only on the number given in the mail.",
+   "The effective date (2026-11-29) has already passed as of today (2026-12-29). Check whether any payments since then are affected or whether this request was already processed."
+  ],
+  "risk": "medium",
+  "supplier_id": "S004"
+ },
+ "prompt": "<mail>\nFrom: Martin Ehlers | Nordwerk Stahlhandel <martin.ehlers@nordwerk-stahl.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-06T12:52:00Z\nSubject: Neue Bankverbindung ab 29.11.2026\n\nGuten Tag,\n\nwir haben unsere Hausbank gewechselt. Unsere neue Bankverbindung lautet:\n\nKontoinhaber: Nordwerk Stahlhandel GmbH\nBank: Kreissparkasse Tuttlingen\nIBAN: DE83 6435 0070 3421 6855 62\nBIC: SOLADES1TUT\n\nWir bitten Sie, Ihre Stammdaten entsprechend anzupassen.\n\nVielen Dank und freundliche Gruesse\nMartin Ehlers\nDebitorenbuchhaltung\nNordwerk Stahlhandel GmbH\nTel. +49 40 6672-300\nwww.nordwerk-stahl.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S004\",\n \"name\": \"Nordwerk Stahlhandel GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"nordwerk-stahl.example\"\n ],\n \"bankName\": \"Sparkasse Einbeck\",\n \"lastBankChange\": \"2020-12-11\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 0
+}

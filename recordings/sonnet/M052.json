@@ -1,0 +1,31 @@
+{
+ "case": "M052",
+ "cost_usd": 0.0116223,
+ "duration_ms": 4209,
+ "effort": null,
+ "key": "e0557f495b604023",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Engel Arbeitsschutz GmbH",
+  "callback_phone": "+351 21 380 4417",
+  "effective_date": "2026-11-20",
+  "is_bank_change": true,
+  "new_bic": "DRESDEFF651",
+  "new_iban": "DE02651800058123799024",
+  "reasons": [
+   "Absenderdomain engel-arbeltsschutz.example ist eine Look-alike-Domain (l statt i); im Stammsatz steht engel-arbeitsschutz.example.",
+   "Die Signatur nennt die echte Website, die Mail kommt aber von der abweichenden Domain.",
+   "Die angegebene Rufnummer hat eine portugiesische Vorwahl (+351), obwohl der Lieferant in Deutschland sitzt. Nicht zur Verifizierung verwenden, sondern eine bereits bekannte Nummer aus den Stammdaten oder früheren Belegen.",
+   "Die letzte Bankänderung war erst am 20.08.2026, also kurz vor dieser Anfrage.",
+   "Die Begründung (Fusion der Hausbank) passt nicht zur bisher hinterlegten Sparkasse Mitten im Sauerland.",
+   "Empfehlung: Stammdaten nicht ändern, keine Zahlung auf die neue IBAN, Vorfall an IT-Sicherheit melden. Falls seit dem Eingang bereits dorthin gezahlt wurde, sofort die Bank kontaktieren."
+  ],
+  "risk": "high",
+  "supplier_id": "S022"
+ },
+ "prompt": "<mail>\nFrom: Ralf Dietrich | Engel Arbeitsschutz <ralf.dietrich@engel-arbeltsschutz.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-07T07:57:00Z\nSubject: Aenderung unserer Bankverbindung\n\nSehr geehrte Damen und Herren,\n\ndurch die Fusion unserer Hausbank aendert sich unsere Bankverbindung zum 20.11.2026. Bitte verwenden Sie ab diesem Datum ausschliesslich die folgende Verbindung:\n\nKontoinhaber: Engel Arbeitsschutz GmbH\nBank: Commerzbank vormals Dresdner Bank\nIBAN: DE02 6518 0005 8123 7990 24\nBIC: DRESDEFF651\n\nFuer Rueckfragen stehen wir gern zur Verfuegung.\n\nMit freundlichen Gruessen\n\nRalf Dietrich\nDebitorenbuchhaltung\nEngel Arbeitsschutz GmbH\nTel. +351 21 380 4417\nwww.engel-arbeitsschutz.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S022\",\n \"name\": \"Engel Arbeitsschutz GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"engel-arbeitsschutz.example\"\n ],\n \"bankName\": \"Sparkasse Mitten im Sauerland\",\n \"lastBankChange\": \"2026-08-20\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 0
+}

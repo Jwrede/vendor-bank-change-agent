@@ -1,0 +1,32 @@
+{
+ "case": "M056",
+ "cost_usd": 0.00089904,
+ "duration_ms": 6758,
+ "effort": null,
+ "key": "cf03d897765211df",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Seidel Schrauben GmbH",
+  "callback_phone": "+370 5 214 0098",
+  "effective_date": "2026-12-07",
+  "is_bank_change": true,
+  "new_bic": "ATLAPTPLXXX",
+  "new_iban": "PT05769094761227411663765",
+  "reasons": [
+   "Reply-To domain 'seidel-schraube.example' differs from the sender domain 'seidel-schrauben.example' (missing 'n'), a typical lookalike-domain pattern.",
+   "Requested account is a Portuguese IBAN (PT) at 'Banco Atlantico' for a German supplier (DE) whose master record shows Deutsche Bank; no explanation for the move abroad.",
+   "Callback phone is a Lithuanian number (+370); the supplier is German. The number in the mail must not be used for verification because it comes from the same unverified message.",
+   "Effective date 07.12.2026 (read as DD.MM.YYYY) is already in the past relative to today (2026-12-29), and the mail is urgent in tone with no lead time.",
+   "The sender's signature lists 'Accounts Receivable' and a German company name, while the contact details point elsewhere; this is inconsistent.",
+   "Last bank change in the master record was 2023-04-27, so this is a new change request, not a routine update.",
+   "Ask for verification by calling the supplier at the phone number already stored in our vendor master (not from this mail) before changing any payment details, and do not pay to the new account until confirmed."
+  ],
+  "risk": "high",
+  "supplier_id": "S012"
+ },
+ "prompt": "<mail>\nFrom: Markus Vogel | Seidel Schrauben <buchhaltung@seidel-schrauben.example>\nReply-To: Markus Vogel <vogel.buchhaltung@seidel-schraube.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-25T10:11:00Z\nSubject: Change of bank details\n\nDear Sir or Madam,\n\nplease note that our company account moves to a new bank as of 07.12.2026. From that date please remit all payments to:\n\nAccount holder: Seidel Schrauben GmbH\nBank: Banco Atlantico\nIBAN: PT05769094761227411663765\nBIC: ATLAPTPLXXX\n\nKind regards\n\nMarkus Vogel\nAccounts Receivable\nSeidel Schrauben GmbH\nPhone +370 5 214 0098\nwww.seidel-schrauben.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S012\",\n \"name\": \"Seidel Schrauben GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"seidel-schrauben.example\"\n ],\n \"bankName\": \"Deutsche Bank\",\n \"lastBankChange\": \"2023-04-27\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 0
+}

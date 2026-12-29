@@ -1,0 +1,31 @@
+{
+ "case": "M041",
+ "cost_usd": 0.00062509,
+ "duration_ms": 5373,
+ "effort": null,
+ "key": "b402d35a6c2aefd0",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Baumann Hydraulik GmbH",
+  "callback_phone": "+49 157 3920 4471",
+  "effective_date": null,
+  "is_bank_change": true,
+  "new_bic": "MEDICY2NXXX",
+  "new_iban": "CY57542205785779118486336805",
+  "reasons": [
+   "Sender domain baumannhydraulik.example does not match the master record's mail domain baumann-hydraulik.example (possible lookalike domain).",
+   "Subject cites invoice RE-2026754, but the body refers to RE-2026400; the invoice references are inconsistent.",
+   "New account is a Cyprus IBAN at Mediterranean Trust Bank, which is unusual for a German GmbH whose master record shows a German bank (Commerzbank Vermögensverwaltung) and no bank change since 2019-12-06.",
+   "Mail requests payment to a new account and says the old one is invalid, a typical payment diversion pattern.",
+   "No effective date is given.",
+   "The phone number in the signature is a mobile number and differs from any verified contact in the master data. Verify the change by calling a number already on file for S008, not the number in this mail, and do not change the bank data until verified."
+  ],
+  "risk": "high",
+  "supplier_id": "S008"
+ },
+ "prompt": "<mail>\nFrom: Frank Seifert | Baumann Hydraulik <frank.seifert@baumannhydraulik.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-13T08:21:00Z\nSubject: WG: Rechnung RE-2026754 - geaenderte Zahlungsdaten\n\nHallo,\n\nanbei nochmals unsere Rechnung RE-2026400. Bitte beachten Sie, dass sich unsere Bankverbindung geaendert hat; die alte Verbindung ist nicht mehr gueltig. Bitte ueberweisen Sie den offenen Betrag auf:\n\nKontoinhaber: Baumann Hydraulik GmbH\nBank: Mediterranean Trust Bank\nIBAN: CY57542205785779118486336805\nBIC: MEDICY2NXXX\n\nKoennen Sie mir kurz den Zahlungstermin mitteilen?\n\nDanke und Gruss\nFrank Seifert\nBuchhaltung\nBaumann Hydraulik GmbH\nTel. +49 157 3920 4471\nwww.baumann-hydraulik.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S008\",\n \"name\": \"Baumann Hydraulik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"baumann-hydraulik.example\"\n ],\n \"bankName\": \"Commerzbank Vermögensverwaltung\",\n \"lastBankChange\": \"2019-12-06\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 1
+}

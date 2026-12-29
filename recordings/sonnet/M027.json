@@ -1,0 +1,31 @@
+{
+ "case": "M027",
+ "cost_usd": 0.014424300000000001,
+ "duration_ms": 6602,
+ "effort": null,
+ "key": "450c1a2af5632f3d",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Nordbank Factoring GmbH",
+  "callback_phone": null,
+  "effective_date": "2027-01-09",
+  "is_bank_change": true,
+  "new_bic": "DEUTDEDB268",
+  "new_iban": "DE33268700244927176622",
+  "reasons": [
+   "Payments are to go to a third party (Nordbank Factoring GmbH) at a different bank (Deutsche Bank; the master record shows Commerzbank). A claimed factoring assignment can be used for payment diversion.",
+   "The mail says the factor's assignment notice is attached, but no attachment is visible in the text provided. Check the original mail and the document's authenticity.",
+   "The sender domain matches the master record (krause-it.example). This does not rule out a compromised mailbox or a spoofed sender.",
+   "There is no urgency or secrecy pressure, and the effective date leaves time to verify.",
+   "Before changing master data, call Krause IT-Service on a number already on file (the mail gives none) and confirm the assignment and IBAN. Confirm with the factor using independently researched contact details.",
+   "Do not simply ignore the notice: if the assignment is genuine, paying Krause after receiving it may not discharge the debt (§ 407 BGB). Verify before 2027-01-09 and involve Legal if in doubt."
+  ],
+  "risk": "medium",
+  "supplier_id": "S014"
+ },
+ "prompt": "<mail>\nFrom: Stefan Haas | Krause IT-Service <stefan.haas@krause-it.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-30T07:31:00Z\nSubject: Abtretungsanzeige / neue Zahlstelle\n\nSehr geehrte Damen und Herren,\n\nwir haben unsere Forderungen im Rahmen eines Factoringvertrags an die Nordbank Factoring GmbH abgetreten. Bitte leisten Sie Zahlungen auf unsere Rechnungen ab dem 09.01.2027 mit schuldbefreiender Wirkung nur noch an:\n\nKontoinhaber: Nordbank Factoring GmbH\nBank: Deutsche Bank\nIBAN: DE33268700244927176622\nBIC: DEUTDEDB268\n\nDie Abtretungsanzeige der Nordbank Factoring GmbH liegt bei. Unsere Rechnungen tragen ab sofort einen entsprechenden Vermerk.\n\nMit freundlichen Gruessen\nStefan Haas\nFinanzbuchhaltung\nKrause IT-Service GmbH\nwww.krause-it.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S014\",\n \"name\": \"Krause IT-Service GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"krause-it.example\"\n ],\n \"bankName\": \"Commerzbank vormals Dresdner Bank, PCC DCC-ITGK 8\",\n \"lastBankChange\": \"2024-04-04\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 0
+}

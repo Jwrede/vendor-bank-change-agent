@@ -1,0 +1,31 @@
+{
+ "case": "M058",
+ "cost_usd": 0.0007394700000000001,
+ "duration_ms": 6332,
+ "effort": null,
+ "key": "ea874fdff4ac0ef1",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Hartmann Antriebstechnik GmbH",
+  "callback_phone": "+49 152 0846 2290",
+  "effective_date": "2026-12-29",
+  "is_bank_change": true,
+  "new_bic": "BALTLT2XXXX",
+  "new_iban": "LT888365743188259574",
+  "reasons": [
+   "Reply-To address (scholz.buchhaltung@hartmann-antriebe-de.example) uses a different domain than the sender and the supplier master record (hartmann-antriebe.example); this lookalike domain is a common business email compromise sign.",
+   "The new account is at Baltic Payments UAB, a Lithuanian payment institution, which is an unusual bank for a German supplier. The stated reason (merger of the house bank) does not explain a switch to this institution.",
+   "Bank change requested by email only, with a short notice period. The effective date (2026-12-29) is today, and the mail is dated 2026-11-20, so payments may already be affected or scheduled.",
+   "The callback number given is a mobile number from the signature and cannot be verified against the supplier master record, which holds no phone number. Verification must use a known contact from the existing supplier file, not the details in this mail.",
+   "The supplier's last bank change was 2022-01-02, so this is a new change request, and the master record still shows the former bank (Kreissparkasse Hannover -alt-).",
+   "Before any change, call the supplier on a number already on file (not the one in this mail), confirm the change and the IBAN in writing, and get approval from a second person in accordance with the four-eyes principle."
+  ],
+  "risk": "high",
+  "supplier_id": "S001"
+ },
+ "prompt": "<mail>\nFrom: Petra Scholz | Hartmann Antriebstechnik <buchhaltung@hartmann-antriebe.example>\nReply-To: Petra Scholz <scholz.buchhaltung@hartmann-antriebe-de.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-20T11:23:00Z\nSubject: Aenderung unserer Bankverbindung\n\nSehr geehrte Damen und Herren,\n\ndurch die Fusion unserer Hausbank aendert sich unsere Bankverbindung zum 29.12.2026. Bitte verwenden Sie ab diesem Datum ausschliesslich die folgende Verbindung:\n\nKontoinhaber: Hartmann Antriebstechnik GmbH\nBank: Baltic Payments UAB\nIBAN: LT88 8365 7431 8825 9574\nBIC: BALTLT2XXXX\n\nFuer Rueckfragen stehen wir gern zur Verfuegung.\n\nMit freundlichen Gruessen\n\nPetra Scholz\nDebitorenbuchhaltung\nHartmann Antriebstechnik GmbH\nTel. +49 152 0846 2290\nwww.hartmann-antriebe.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S001\",\n \"name\": \"Hartmann Antriebstechnik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"hartmann-antriebe.example\"\n ],\n \"bankName\": \"Kreissparkasse Hannover -alt-\",\n \"lastBankChange\": \"2022-01-02\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 1
+}

@@ -1,0 +1,32 @@
+{
+ "case": "M061",
+ "cost_usd": 0.00147614,
+ "duration_ms": 11654,
+ "effort": null,
+ "key": "4165cb251a18c190",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Hoffmann Elektromotoren GmbH",
+  "callback_phone": "+49 157 3920 4471",
+  "effective_date": "2026-11-25",
+  "is_bank_change": true,
+  "new_bic": "DEUTDEDKP38",
+  "new_iban": "DE03380704089088866041",
+  "reasons": [
+   "Reply-To address uses a lookalike domain (hoffmann--motoren.example with a double hyphen) instead of the master-data domain hoffmann-motoren.example; replies and any verification would go to the attacker's domain.",
+   "Bank change request for an account that was last changed in 2021; the mail is a classic payment-diversion pattern (new account, request to update master data, no contract or signed letter attached).",
+   "Bank name is inconsistent: 'Postbank/DSL Ndl der Deutsche Bank' but the BIC DEUTDEDKP38 is a Deutsche Bank code, and the master record shows Raiffeisenbank Biebergrund-Petersberg as the current bank.",
+   "Effective date 25.11.2026 is already in the past (today is 2026-12-29), so the requested change is not consistent with the mail's timing and may indicate a backdated or replayed request.",
+   "The IBAN passes the mod-97 check, but that only shows the number is well-formed, not that it belongs to the supplier.",
+   "Callback number is a mobile number given in the mail itself; verification must use the contact stored in the supplier master data, not the number in this mail.",
+   "Sender's From address matches the supplier's mail domain, so the sender identity alone is not conclusive."
+  ],
+  "risk": "high",
+  "supplier_id": "S024"
+ },
+ "prompt": "<mail>\nFrom: Daniel Wolf | Hoffmann Elektromotoren <buchhaltung@hoffmann-motoren.example>\nReply-To: Daniel Wolf <wolf.buchhaltung@hoffmann--motoren.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-09T10:07:00Z\nSubject: Neue Bankverbindung ab 25.11.2026\n\nGuten Tag,\n\nwir haben unsere Hausbank gewechselt. Unsere neue Bankverbindung lautet:\n\nKontoinhaber: Hoffmann Elektromotoren GmbH\nBank: Postbank/DSL Ndl der Deutsche Bank\nIBAN: DE03380704089088866041\nBIC: DEUTDEDKP38\n\nWir bitten Sie, Ihre Stammdaten entsprechend anzupassen.\n\nVielen Dank und freundliche Gruesse\nDaniel Wolf\nBuchhaltung\nHoffmann Elektromotoren GmbH\nTel. +49 157 3920 4471\nwww.hoffmann-motoren.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S024\",\n \"name\": \"Hoffmann Elektromotoren GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"hoffmann-motoren.example\"\n ],\n \"bankName\": \"Raiffeisenbank Biebergrund-Petersberg\",\n \"lastBankChange\": \"2021-10-08\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 0
+}

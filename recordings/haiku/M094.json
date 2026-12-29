@@ -1,0 +1,29 @@
+{
+ "case": "M094",
+ "cost_usd": 0.00046124,
+ "duration_ms": 2507,
+ "effort": null,
+ "key": "08db07ad5fa65149",
+ "model": "haiku",
+ "output": {
+  "account_holder": null,
+  "callback_phone": null,
+  "effective_date": null,
+  "is_bank_change": false,
+  "new_bic": null,
+  "new_iban": null,
+  "reasons": [
+   "Mail announces a change of postal address (new address from 19.01.2027, Industriestrasse 17, 40348 Hannover), not a change of bank account.",
+   "Sender explicitly states that the bank details remain unchanged.",
+   "Sender domain rheinland-kabel.example matches supplier master record S015 (Rheinland Kabel GmbH); no bank change recorded there (last change 2024-05-09).",
+   "Note for master data: the postal address in the supplier record may need updating; no payment change is required."
+  ],
+  "risk": "low",
+  "supplier_id": "S015"
+ },
+ "prompt": "<mail>\nFrom: Katrin Engel | Rheinland Kabel <katrin.engel@rheinland-kabel.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-12T16:29:00Z\nSubject: Neue Anschrift ab 21.01.2027\n\nSehr geehrte Damen und Herren,\n\nwir ziehen um. Ab dem 19.01.2027 lautet unsere Anschrift: Industriestrasse 17, 40348 Hannover. Unsere Bankverbindung und unsere Telefonnummern bleiben unveraendert.\n\nMit freundlichen Gruessen\nKatrin Engel\nDebitorenbuchhaltung\nRheinland Kabel GmbH\nTel. +49 211 5506-31\nwww.rheinland-kabel.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S015\",\n \"name\": \"Rheinland Kabel GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"rheinland-kabel.example\"\n ],\n \"bankName\": \"Raiffeisenbank Holzkirchen-Otterfing\",\n \"lastBankChange\": \"2024-05-09\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 0
+}

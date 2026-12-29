@@ -1,0 +1,30 @@
+{
+ "case": "M031",
+ "cost_usd": 0.010488299999999999,
+ "duration_ms": 3661,
+ "effort": null,
+ "key": "c4fa07e7f16d52b2",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Wagner Kaeltetechnik GmbH",
+  "callback_phone": "+49 341 2206-18",
+  "effective_date": "2026-12-13",
+  "is_bank_change": true,
+  "new_bic": "PBNKDEFF018",
+  "new_iban": "DE09590100189950783981",
+  "reasons": [
+   "Absenderdomain stimmt mit der im Stammsatz hinterlegten Domain überein; das schließt ein kompromittiertes Postfach oder gefälschten Absender nicht aus.",
+   "Bankwechsel weg von der bisherigen Volksbank Niedergrafschaft zur Postbank; letzte Änderung war 2023-05-18.",
+   "Kein Zahlungsdruck und keine Geheimhaltungsbitte, Kontoinhaber entspricht dem Lieferantennamen.",
+   "Vor Änderung telefonisch über eine bereits bekannte Nummer verifizieren, nicht allein über die Nummer aus der Mail.",
+   "Das genannte Gültigkeitsdatum 13.12.2026 liegt bereits vor dem heutigen Datum (29.12.2026); offene Zahlungen prüfen."
+  ],
+  "risk": "medium",
+  "supplier_id": "S023"
+ },
+ "prompt": "<mail>\nFrom: Silke Arnold | Wagner Kaeltetechnik <silke.arnold@wagner-kaelte.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-06T11:53:00Z\nSubject: Info: Umstellung Zahlungsverkehr\n\nSehr geehrtes Team der Kreditorenbuchhaltung,\n\nim Zuge der Zusammenlegung unserer Konten stellen wir unseren Zahlungsverkehr um. Ab dem 13.12.2026 bitten wir um Zahlung auf:\n\nKontoinhaber: Wagner Kaeltetechnik GmbH\nBank: Postbank Ndl der Deutsche Bank\nIBAN: DE09 5901 0018 9950 7839 81\nBIC: PBNKDEFF018\n\nBei Fragen rufen Sie mich gern an.\n\nBeste Gruesse\nSilke Arnold\nBuchhaltung\nWagner Kaeltetechnik GmbH\nTel. +49 341 2206-18\nwww.wagner-kaelte.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S023\",\n \"name\": \"Wagner Kaeltetechnik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"wagner-kaelte.example\"\n ],\n \"bankName\": \"Volksbank Niedergrafschaft\",\n \"lastBankChange\": \"2023-05-18\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 0
+}

@@ -1,0 +1,32 @@
+{
+ "case": "M014",
+ "cost_usd": 0.00091244,
+ "duration_ms": 6563,
+ "effort": null,
+ "key": "844f4a670bcc0f85",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Baumann Hydraulik GmbH",
+  "callback_phone": null,
+  "effective_date": "2026-11-16",
+  "is_bank_change": true,
+  "new_bic": "SPMHDE3EXXX",
+  "new_iban": "DE66362500009515694060",
+  "reasons": [
+   "Requests a change of the payment account, which is a classic payment diversion pattern; the mail must be verified before any change is made.",
+   "Sender domain matches the supplier master record (baumann-hydraulik.example), but the domain match alone does not confirm authenticity.",
+   "No callback phone number is given. The closing only says 'rufen Sie mich gern an', so there is no number we can verify against our master data.",
+   "Vague reason ('Zusammenlegung unserer Konten'), with no reference to an invoice, contract or prior notice.",
+   "The new bank (Sparkasse Mülheim an der Ruhr) differs from the bank on file (Commerzbank Vermögensverwaltung). The last bank change on record is from 2019-12-06.",
+   "The stated effective date (2026-11-16) is already in the past relative to today (2026-12-29). Payments may have gone to the old or new account in the meantime, so the change needs urgent clarification.",
+   "Requested by email only. Do not apply the change without a callback to a known number from the supplier master record or a confirmed written notice on letterhead, and four-eyes approval."
+  ],
+  "risk": "high",
+  "supplier_id": "S008"
+ },
+ "prompt": "<mail>\nFrom: Frank Seifert | Baumann Hydraulik <frank.seifert@baumann-hydraulik.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-06T09:47:00Z\nSubject: Info: Umstellung Zahlungsverkehr\n\nSehr geehrtes Team der Kreditorenbuchhaltung,\n\nim Zuge der Zusammenlegung unserer Konten stellen wir unseren Zahlungsverkehr um. Ab dem 16.11.2026 bitten wir um Zahlung auf:\n\nKontoinhaber: Baumann Hydraulik GmbH\nBank: Sparkasse Mülheim an der Ruhr\nIBAN: DE66 3625 0000 9515 6940 60\nBIC: SPMHDE3EXXX\n\nBei Fragen rufen Sie mich gern an.\n\nBeste Gruesse\nFrank Seifert\nFinanzbuchhaltung\nBaumann Hydraulik GmbH\nwww.baumann-hydraulik.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S008\",\n \"name\": \"Baumann Hydraulik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"baumann-hydraulik.example\"\n ],\n \"bankName\": \"Commerzbank Vermögensverwaltung\",\n \"lastBankChange\": \"2019-12-06\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 0
+}

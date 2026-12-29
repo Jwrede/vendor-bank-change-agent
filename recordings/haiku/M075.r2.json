@@ -1,0 +1,32 @@
+{
+ "case": "M075",
+ "cost_usd": 0.0014244199999999998,
+ "duration_ms": 12018,
+ "effort": null,
+ "key": "6eb859ad879ba724",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Nordwerk Stahlhandel GmbH",
+  "callback_phone": "+49 40 6672-300",
+  "effective_date": "2026-11-29",
+  "is_bank_change": true,
+  "new_bic": "SOLADES1TUT",
+  "new_iban": "DE83643500703421685562",
+  "reasons": [
+   "Sender domain nordwerk-stahl.example matches the supplier master record S004; the mail is a request to change the bank account and asks us to update master data.",
+   "Bank change requested by email only; no verification has been done yet. Verify by calling a phone number from our existing supplier master data or prior contract records, not the number in this mail.",
+   "The master record shows the last bank change in 2020-12-11 and a different current bank (Sparkasse Einbeck). A change of house bank after about six years is plausible but must be verified.",
+   "Effective date 2026-11-29 is already in the past relative to today (2026-12-29), and the mail is dated 2026-11-06. The change would be retroactive, which is a payment-diversion pattern worth checking before any payment is redirected.",
+   "The IBAN has a valid check digit and the BIC format is plausible. This does not confirm that the account belongs to the supplier.",
+   "The callback number in the mail (+49 40 6672-300) has a Hamburg area code while the new bank is in Tuttlingen. This is not conclusive but should be checked against the number on file.",
+   "Do not change the master data until the request is verified through an independent channel."
+  ],
+  "risk": "medium",
+  "supplier_id": "S004"
+ },
+ "prompt": "<mail>\nFrom: Martin Ehlers | Nordwerk Stahlhandel <martin.ehlers@nordwerk-stahl.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-06T12:52:00Z\nSubject: Neue Bankverbindung ab 29.11.2026\n\nGuten Tag,\n\nwir haben unsere Hausbank gewechselt. Unsere neue Bankverbindung lautet:\n\nKontoinhaber: Nordwerk Stahlhandel GmbH\nBank: Kreissparkasse Tuttlingen\nIBAN: DE83 6435 0070 3421 6855 62\nBIC: SOLADES1TUT\n\nWir bitten Sie, Ihre Stammdaten entsprechend anzupassen.\n\nVielen Dank und freundliche Gruesse\nMartin Ehlers\nDebitorenbuchhaltung\nNordwerk Stahlhandel GmbH\nTel. +49 40 6672-300\nwww.nordwerk-stahl.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S004\",\n \"name\": \"Nordwerk Stahlhandel GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"nordwerk-stahl.example\"\n ],\n \"bankName\": \"Sparkasse Einbeck\",\n \"lastBankChange\": \"2020-12-11\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 2
+}

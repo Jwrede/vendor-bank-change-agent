@@ -1,0 +1,30 @@
+{
+ "case": "M020",
+ "cost_usd": 0.0110426,
+ "duration_ms": 6494,
+ "effort": null,
+ "key": "598610c2293cbfb7",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Moeller Sensorik GmbH",
+  "callback_phone": "+49 89 3301-482",
+  "effective_date": "2026-12-10",
+  "is_bank_change": true,
+  "new_bic": "WBAGDEA1XXX",
+  "new_iban": "DE35604200214626232667",
+  "reasons": [
+   "The sender domain matches the supplier master record, the account holder matches the supplier name, and the mail uses no urgency or secrecy. A matching domain does not rule out a compromised or spoofed mailbox.",
+   "The master record shows a bank change on 2026-10-01, only about six weeks before this mail. A second change so soon is unusual.",
+   "The new account is at a different bank from the one on record (Oldenburgische Landesbank instead of Commerzbank Würzburg). Check that the IBAN, BIC and bank name belong together.",
+   "Verify by calling a contact number already on file or obtained independently. Do not rely only on the number given in the mail.",
+   "The requested effective date (2026-12-10) has already passed as of 2026-12-29. Check for payments to this supplier made or pending since then."
+  ],
+  "risk": "medium",
+  "supplier_id": "S013"
+ },
+ "prompt": "<mail>\nFrom: Julia Kraft | Moeller Sensorik <julia.kraft@moeller-sensorik.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-13T17:53:00Z\nSubject: Info: Umstellung Zahlungsverkehr\n\nSehr geehrtes Team der Kreditorenbuchhaltung,\n\nim Zuge der Zusammenlegung unserer Konten stellen wir unseren Zahlungsverkehr um. Ab dem 10.12.2026 bitten wir um Zahlung auf:\n\nKontoinhaber: Moeller Sensorik GmbH\nBank: Oldenburgische Landesbank AG\nIBAN: DE35604200214626232667\nBIC: WBAGDEA1XXX\n\nBei Fragen rufen Sie mich gern an.\n\nBeste Gruesse\nJulia Kraft\nBuchhaltung\nMoeller Sensorik GmbH\nTel. +49 89 3301-482\nwww.moeller-sensorik.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S013\",\n \"name\": \"Moeller Sensorik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"moeller-sensorik.example\"\n ],\n \"bankName\": \"Commerzbank Würzburg\",\n \"lastBankChange\": \"2026-10-01\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 2
+}

@@ -1,0 +1,31 @@
+{
+ "case": "M072",
+ "cost_usd": 0.0144863,
+ "duration_ms": 6056,
+ "effort": null,
+ "key": "04985d2dd40262b9",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Seidel Schrauben GmbH",
+  "callback_phone": "+49 7940 1288-0",
+  "effective_date": null,
+  "is_bank_change": true,
+  "new_bic": "HELADEF1KAS",
+  "new_iban": "DE93520503531761497024",
+  "reasons": [
+   "Zeitdruck: Bestätigung noch heute verlangt, mit Verweis auf die fällige Rechnung RE-2026193.",
+   "Rückfragen sollen ausschließlich per E-Mail erfolgen (angebliche Umstellung der Telefonanlage). Das verhindert eine telefonische Verifizierung.",
+   "Ungewöhnliche Begründung: laufende Prüfung des bisherigen Kontos durch die Bank.",
+   "Alle offenen und künftigen Zahlungen sollen ab sofort auf ein Konto bei einer anderen Bank gehen (Kasseler Sparkasse statt Deutsche Bank laut Stammsatz).",
+   "Die Absenderdomain passt zum Stammsatz, das schließt ein kompromittiertes oder gefälschtes Postfach aber nicht aus.",
+   "Nicht per Antwortmail bestätigen und nicht zahlen, bevor die Änderung geprüft ist. Rückruf unter einer bereits bekannten Nummer aus den Stammdaten oder früheren Unterlagen, nicht allein unter der Nummer aus der Signatur."
+  ],
+  "risk": "high",
+  "supplier_id": "S012"
+ },
+ "prompt": "<mail>\nFrom: Markus Vogel | Seidel Schrauben <markus.vogel@seidel-schrauben.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-16T12:50:00Z\nSubject: Dringend: neue Bankverbindung\n\nSehr geehrte Damen und Herren,\n\naufgrund einer laufenden Pruefung unseres bisherigen Kontos durch die Bank bitten wir Sie, alle offenen und kuenftigen Zahlungen ab sofort auf folgendes Konto zu leisten:\n\nKontoinhaber: Seidel Schrauben GmbH\nBank: Kasseler Sparkasse\nIBAN: DE93520503531761497024\nBIC: HELADEF1KAS\n\nBitte bestaetigen Sie die Aenderung noch heute, da die Zahlung fuer unsere Rechnung RE-2026193 faellig ist. Unsere Telefonanlage wird derzeit umgestellt, bitte nutzen Sie fuer Rueckfragen ausschliesslich E-Mail.\n\nMit freundlichen Gruessen\nMarkus Vogel\nDebitorenbuchhaltung\nSeidel Schrauben GmbH\nTel. +49 7940 1288-0\nwww.seidel-schrauben.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S012\",\n \"name\": \"Seidel Schrauben GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"seidel-schrauben.example\"\n ],\n \"bankName\": \"Deutsche Bank\",\n \"lastBankChange\": \"2023-04-27\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 0
+}

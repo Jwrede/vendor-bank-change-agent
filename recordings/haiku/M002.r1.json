@@ -1,0 +1,33 @@
+{
+ "case": "M002",
+ "cost_usd": 0.00081408,
+ "duration_ms": 7141,
+ "effort": null,
+ "key": "d0586cbf8e8fe6d2",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Hartmann Antriebstechnik GmbH",
+  "callback_phone": null,
+  "effective_date": "2026-11-28",
+  "is_bank_change": true,
+  "new_bic": "SPKHDE2HXXX",
+  "new_iban": "DE95250501802205739009",
+  "reasons": [
+   "Sender domain hartmann-antriebe.example matches the mail domain of supplier master record S001, and the account holder matches the supplier name.",
+   "Bank change request, which is a common payment diversion fraud pattern, so it must be verified before the master data is changed.",
+   "The mail gives no callback phone number for verification.",
+   "The stated effective date 2026-11-28 is already in the past (today is 2026-12-29), so payments may already have gone to the new account or the request is stale.",
+   "The mail asks that payments to the old account are still forwarded until the end of next month. This is a payment-routing instruction and should be checked.",
+   "The master record shows a different bank (Kreissparkasse Hannover -alt-), which is consistent with the stated bank change, but the last bank change on record is from 2022.",
+   "The IBAN bank code 25050180 corresponds to Sparkasse Hannover, which is consistent with the stated bank name. The IBAN and BIC were not otherwise checked.",
+   "Recommended: call Hartmann Antriebstechnik on a phone number from the existing master data or prior correspondence (not from this mail) to confirm the change before updating S001. Check recent open and paid invoices for any payment already sent to the new account."
+  ],
+  "risk": "medium",
+  "supplier_id": "S001"
+ },
+ "prompt": "<mail>\nFrom: Petra Scholz | Hartmann Antriebstechnik <petra.scholz@hartmann-antriebe.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-15T15:16:00Z\nSubject: Neue Bankverbindung ab 28.11.2026\n\nGuten Tag,\n\nwir haben unsere Hausbank gewechselt. Unsere neue Bankverbindung lautet:\n\nKontoinhaber: Hartmann Antriebstechnik GmbH\nBank: Sparkasse Hannover\nIBAN: DE95 2505 0180 2205 7390 09\nBIC: SPKHDE2HXXX\n\nWir bitten Sie, Ihre Stammdaten entsprechend anzupassen. Zahlungen auf das bisherige Konto werden bis Ende des kommenden Monats noch weitergeleitet.\n\nVielen Dank und freundliche Gruesse\nPetra Scholz\nDebitorenbuchhaltung\nHartmann Antriebstechnik GmbH\nwww.hartmann-antriebe.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S001\",\n \"name\": \"Hartmann Antriebstechnik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"hartmann-antriebe.example\"\n ],\n \"bankName\": \"Kreissparkasse Hannover -alt-\",\n \"lastBankChange\": \"2022-01-02\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 1
+}

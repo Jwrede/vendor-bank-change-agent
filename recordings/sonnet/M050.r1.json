@@ -1,0 +1,30 @@
+{
+ "case": "M050",
+ "cost_usd": 0.0076728,
+ "duration_ms": 3876,
+ "effort": null,
+ "key": "c8e5abe0f323e897",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Becker Laborbedarf GmbH",
+  "callback_phone": "+44 20 3807 1192",
+  "effective_date": null,
+  "is_bank_change": true,
+  "new_bic": "COBADEFFXXX",
+  "new_iban": "DE12733400461453302401",
+  "reasons": [
+   "Absenderdomain becker-labor-gmbh.example weicht von der hinterlegten Domain becker-labor.example ab (Lookalike-Domain), obwohl die Signatur die echte Website nennt.",
+   "Telefonnummer mit britischer Vorwahl +44 bei einem deutschen Lieferanten. Nicht für den Rückruf verwenden, sondern die Nummer aus den Stammdaten oder früheren, verifizierten Kontakten nutzen.",
+   "Die alte Bankverbindung sei ungültig, und es wird nach dem Zahlungstermin gefragt. Das ist ein typisches Muster bei Zahlungsumleitung.",
+   "Betreff nennt Rechnung RE-2026993, der Text RE-2026119 (Widerspruch).",
+   "Vor Klärung weder die Stammdaten ändern noch auf das neue Konto zahlen; auf die Mail nicht antworten."
+  ],
+  "risk": "high",
+  "supplier_id": "S016"
+ },
+ "prompt": "<mail>\nFrom: Oliver Graf | Becker Laborbedarf <oliver.graf@becker-labor-gmbh.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-05T12:11:00Z\nSubject: WG: Rechnung RE-2026993 - geaenderte Zahlungsdaten\n\nHallo,\n\nanbei nochmals unsere Rechnung RE-2026119. Bitte beachten Sie, dass sich unsere Bankverbindung geaendert hat; die alte Verbindung ist nicht mehr gueltig. Bitte ueberweisen Sie den offenen Betrag auf:\n\nKontoinhaber: Becker Laborbedarf GmbH\nBank: Commerzbank Kempten Allgäu\nIBAN: DE12733400461453302401\nBIC: COBADEFFXXX\n\nKoennen Sie mir kurz den Zahlungstermin mitteilen?\n\nDanke und Gruss\nOliver Graf\nDebitorenbuchhaltung\nBecker Laborbedarf GmbH\nTel. +44 20 3807 1192\nwww.becker-labor.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S016\",\n \"name\": \"Becker Laborbedarf GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"becker-labor.example\"\n ],\n \"bankName\": \"Commerzbank vormals Dresdner Bank\",\n \"lastBankChange\": \"2019-11-09\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 1
+}

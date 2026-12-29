@@ -1,0 +1,29 @@
+{
+ "case": "M001",
+ "cost_usd": 0.0075983000000000005,
+ "duration_ms": 3989,
+ "effort": null,
+ "key": "14e27ba3063748d7",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Schuster Industriebedarf KG",
+  "callback_phone": "+49 621 3398-0",
+  "effective_date": "2027-01-07",
+  "is_bank_change": true,
+  "new_bic": "GENODEF1SWW",
+  "new_iban": "DE57291624531398940468",
+  "reasons": [
+   "Absenderdomain stimmt mit der im Stammsatz hinterlegten Domain überein; kein Druck oder Geheimhaltungswunsch, Kontoinhaber entspricht dem Lieferanten.",
+   "Die Bank wechselt von Raiffeisenbank Buch-Eching zu Volksbank Schwanewede. Die Begründung 'Fusion der Hausbank' ist dafür nicht ohne Weiteres plausibel, die Orte wirken weit voneinander entfernt.",
+   "Ein angehängtes unterschriebenes Schreiben ist kein Echtheitsnachweis, und ein kompromittiertes Postfach lässt sich nicht ausschließen.",
+   "Vor der Änderung telefonisch über eine bereits bekannte, unabhängig ermittelte Nummer verifizieren, nicht allein über die in der Mail genannte Nummer."
+  ],
+  "risk": "medium",
+  "supplier_id": "S007"
+ },
+ "prompt": "<mail>\nFrom: Claudia Wendt | Schuster Industriebedarf <claudia.wendt@schuster-industriebedarf.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-06T15:32:00Z\nSubject: Aenderung unserer Bankverbindung\n\nSehr geehrte Damen und Herren,\n\ndurch die Fusion unserer Hausbank aendert sich unsere Bankverbindung zum 07.01.2027. Bitte verwenden Sie ab diesem Datum ausschliesslich die folgende Verbindung:\n\nKontoinhaber: Schuster Industriebedarf KG\nBank: Volksbank Schwanewede\nIBAN: DE57291624531398940468\nBIC: GENODEF1SWW\n\nDas unterschriebene Schreiben der Geschaeftsfuehrung finden Sie im Anhang. Fuer Rueckfragen stehen wir gern zur Verfuegung.\n\nMit freundlichen Gruessen\n\nClaudia Wendt\nBuchhaltung\nSchuster Industriebedarf KG\nTel. +49 621 3398-0\nwww.schuster-industriebedarf.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S007\",\n \"name\": \"Schuster Industriebedarf KG\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"schuster-industriebedarf.example\"\n ],\n \"bankName\": \"Raiffeisenbank Buch-Eching\",\n \"lastBankChange\": \"2020-03-23\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 1
+}

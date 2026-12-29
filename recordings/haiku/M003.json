@@ -1,0 +1,31 @@
+{
+ "case": "M003",
+ "cost_usd": 0.00109674,
+ "duration_ms": 8676,
+ "effort": null,
+ "key": "c895e717f2a60d12",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Moeller Sensorik GmbH",
+  "callback_phone": "+49 89 3301-482",
+  "effective_date": "2026-12-25",
+  "is_bank_change": true,
+  "new_bic": "DRESDEFFI97",
+  "new_iban": "DE05370800883015953515",
+  "reasons": [
+   "Email-only bank change request; the announced letter on letterhead has not arrived, so there is no second channel confirming the change.",
+   "Effective date 2026-12-25 is already in the past (today is 2026-12-29) and the request was sent 2026-11-17, so payments may already have been affected or the date is being used to pressure a backdated change.",
+   "Second bank change in a short period: master record shows lastBankChange 2026-10-01.",
+   "Bank name in mail (Commerzbank vormals Dresdner Bank, PCC DCC-ITGK 6) does not match master record (Commerzbank Wuerzburg); the BIC DRESDEFFI97 is a legacy Dresdner Bank code and the phone number is a Munich (+49 89) prefix, which should be checked against the supplier's known contacts.",
+   "Sender domain matches the master record (moeller-sensorik.example), but the domain match alone does not verify the request, since the sender could be compromised or spoofed.",
+   "Callback number +49 89 3301-482 is taken from the mail itself and must not be used for verification; call the supplier on a number from our existing master data and confirm IBAN, BIC and account holder before changing anything. Do not pay to the new account until verified."
+  ],
+  "risk": "high",
+  "supplier_id": "S013"
+ },
+ "prompt": "<mail>\nFrom: Julia Kraft | Moeller Sensorik <julia.kraft@moeller-sensorik.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-17T17:52:00Z\nSubject: Bankverbindung Moeller Sensorik\n\nHallo zusammen,\n\nkurze Info: unsere Bankverbindung hat sich geaendert. Neue Daten:\n\nKontoinhaber: Moeller Sensorik GmbH\nBank: Commerzbank vormals Dresdner Bank, PCC DCC-ITGK 6\nIBAN: DE05 3708 0088 3015 9535 15\nBIC: DRESDEFFI97\n\nGueltig ab 25.12.2026. Ein Schreiben auf Briefpapier geht Ihnen zusaetzlich per Post zu.\n\nGruss\nJulia Kraft\nBuchhaltung\nMoeller Sensorik GmbH\nTel. +49 89 3301-482\nwww.moeller-sensorik.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S013\",\n \"name\": \"Moeller Sensorik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"moeller-sensorik.example\"\n ],\n \"bankName\": \"Commerzbank Würzburg\",\n \"lastBankChange\": \"2026-10-01\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 0
+}

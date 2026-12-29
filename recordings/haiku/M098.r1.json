@@ -1,0 +1,29 @@
+{
+ "case": "M098",
+ "cost_usd": 0.00049502,
+ "duration_ms": 4222,
+ "effort": null,
+ "key": "f7dca04453d76db4",
+ "model": "haiku",
+ "output": {
+  "account_holder": null,
+  "callback_phone": null,
+  "effective_date": null,
+  "is_bank_change": false,
+  "new_bic": null,
+  "new_iban": null,
+  "reasons": [
+   "The sender asks Mertens for our own bank details (for direct debits and credits as a customer), not to change the account we pay the supplier, so this is not a bank change request.",
+   "Sender domain matches the supplier master record S018 (donau-pumpen.example), and the sender's Austrian phone number is consistent with the supplier's AT country record.",
+   "No account change, new IBAN, or redirected payment is mentioned, so no payment-diversion indicators are present.",
+   "Note for AP: the mail does not name a Mertens contact or mention a supplier account change. Do not send our bank details without verifying the request is genuine via the known contact."
+  ],
+  "risk": "low",
+  "supplier_id": "S018"
+ },
+ "prompt": "<mail>\nFrom: Gerhard Moser | Donau Pumpen <gerhard.moser@donau-pumpen.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-08T15:53:00Z\nSubject: Anfrage Ihre Bankverbindung\n\nGuten Tag,\n\nfuer die Anlage Ihres Unternehmens als Kunde in unserem System benoetigen wir Ihre Bankverbindung fuer Lastschriften und Gutschriften. Koennten Sie uns diese bitte mitteilen?\n\nVielen Dank\nGerhard Moser\nFinanzbuchhaltung\nDonau Pumpen GmbH\nTel. +43 732 7712 40\nwww.donau-pumpen.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S018\",\n \"name\": \"Donau Pumpen GmbH\",\n \"country\": \"AT\",\n \"mailDomains\": [\n  \"donau-pumpen.example\"\n ],\n \"bankName\": \"Alpenlaendische Sparkasse\",\n \"lastBankChange\": \"2020-07-23\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 1
+}

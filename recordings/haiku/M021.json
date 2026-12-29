@@ -1,0 +1,31 @@
+{
+ "case": "M021",
+ "cost_usd": 0.00085684,
+ "duration_ms": 6366,
+ "effort": null,
+ "key": "79e9787763d391c1",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Alpenmetall Handels GmbH",
+  "callback_phone": "+43 512 340 118",
+  "effective_date": "2026-12-11",
+  "is_bank_change": true,
+  "new_bic": "ALPMATW1XXX",
+  "new_iban": "AT052045330631333775",
+  "reasons": [
+   "Explicit request to change the supplier's remittance account, so this is a bank change request.",
+   "Sender domain alpenmetall.example matches the supplier master record S017 exactly, and the account holder and bank name match the master data.",
+   "Effective date 11.12.2026 is already before today's date (2026-12-29), so the change would apply retroactively. Confirm with the supplier before changing anything, and check whether payments since then went to the old account.",
+   "The request arrived by email only, with no verification yet. Call back on a number from the existing supplier master record or a previously verified contact, not the phone number in this mail's signature.",
+   "Master data has lastBankChange 2021-02-21. A change after more than five years, framed as a 'banking consolidation', is a common pattern in payment diversion fraud, so the change needs a four-eyes check before it is entered.",
+   "IBAN country (AT) is consistent with the supplier's country (AT). The BIC and IBAN check digits were not validated against a bank directory."
+  ],
+  "risk": "medium",
+  "supplier_id": "S017"
+ },
+ "prompt": "<mail>\nFrom: Barbara Huber | Alpenmetall Handels <barbara.huber@alpenmetall.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-28T12:02:00Z\nSubject: Updated remittance details\n\nHello,\n\nas part of our banking consolidation our remittance details change on 11.12.2026:\n\nAccount holder: Alpenmetall Handels GmbH\nBank: Alpenlaendische Sparkasse\nIBAN: AT052045330631333775\nBIC: ALPMATW1XXX\n\nPlease update your supplier records accordingly. Feel free to call me if you have questions.\n\nBest regards\nBarbara Huber\nAccounts Receivable\nAlpenmetall Handels GmbH\nPhone +43 512 340 118\nwww.alpenmetall.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S017\",\n \"name\": \"Alpenmetall Handels GmbH\",\n \"country\": \"AT\",\n \"mailDomains\": [\n  \"alpenmetall.example\"\n ],\n \"bankName\": \"Alpenlaendische Sparkasse\",\n \"lastBankChange\": \"2021-02-21\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 0
+}

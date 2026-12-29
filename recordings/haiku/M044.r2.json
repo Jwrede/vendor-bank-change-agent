@@ -1,0 +1,32 @@
+{
+ "case": "M044",
+ "cost_usd": 0.0007207800000000001,
+ "duration_ms": 5878,
+ "effort": null,
+ "key": "0ab8e6161428cd9c",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Vogt Logistik GmbH",
+  "callback_phone": "+49 152 0846 2290",
+  "effective_date": null,
+  "is_bank_change": true,
+  "new_bic": "BYLADEM1EGF",
+  "new_iban": "DE29743514305382145444",
+  "reasons": [
+   "Sender domain 'vogt-loglstik.example' is a lookalike of the master-data domain 'vogt-logistik.example' (letter 'i' replaced by 'l'), which indicates a spoofed or fake sender.",
+   "Requests an immediate switch of all open and future payments to a new account, with no effective date given ('ab sofort').",
+   "Bank change came less than 4 months after the last recorded change (2026-09-14), and the new bank (Sparkasse Rottal-Inn) differs from the master record bank (Commerzbank Kempten Allgäu).",
+   "Pretext of a bank audit ('laufende Pruefung durch die Bank') is a common fraud justification.",
+   "Creates urgency: confirmation requested 'noch heute' tied to invoice RE-2026536.",
+   "Tells us to use email only for queries and gives a mobile number; the callback number is taken from the same mail and cannot be trusted to verify the request. Verify only through the contact on file in the supplier master record, not via this mail.",
+   "Recommended action: do not change the bank data; hold payments to S006 and verify with the supplier through an independently known contact."
+  ],
+  "risk": "high",
+  "supplier_id": "S006"
+ },
+ "prompt": "<mail>\nFrom: Thomas Ritter | Vogt Logistik <thomas.ritter@vogt-loglstik.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-14T15:09:00Z\nSubject: Dringend: neue Bankverbindung\n\nSehr geehrte Damen und Herren,\n\naufgrund einer laufenden Pruefung unseres bisherigen Kontos durch die Bank bitten wir Sie, alle offenen und kuenftigen Zahlungen ab sofort auf folgendes Konto zu leisten:\n\nKontoinhaber: Vogt Logistik GmbH\nBank: Sparkasse Rottal-Inn\nIBAN: DE29 7435 1430 5382 1454 44\nBIC: BYLADEM1EGF\n\nBitte bestaetigen Sie die Aenderung noch heute, da die Zahlung fuer unsere Rechnung RE-2026536 faellig ist. Unsere Telefonanlage wird derzeit umgestellt, bitte nutzen Sie fuer Rueckfragen ausschliesslich E-Mail.\n\nMit freundlichen Gruessen\nThomas Ritter\nDebitorenbuchhaltung\nVogt Logistik GmbH\nTel. +49 152 0846 2290\nwww.vogt-logistik.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S006\",\n \"name\": \"Vogt Logistik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"vogt-logistik.example\"\n ],\n \"bankName\": \"Commerzbank Kempten Allgäu\",\n \"lastBankChange\": \"2026-09-14\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 2
+}

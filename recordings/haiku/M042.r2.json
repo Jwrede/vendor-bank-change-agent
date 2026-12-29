@@ -1,0 +1,33 @@
+{
+ "case": "M042",
+ "cost_usd": 0.0006993500000000001,
+ "duration_ms": 5895,
+ "effort": null,
+ "key": "748450d0dbc52e30",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Brandt Verpackungen GmbH & Co. KG",
+  "callback_phone": "+49 152 0846 2290",
+  "effective_date": null,
+  "is_bank_change": true,
+  "new_bic": "BALTLT2XXXX",
+  "new_iban": "LT949090687224882293",
+  "reasons": [
+   "Explicit request to pay the open amount to a new bank account, sent from a domain matching supplier S002 (brandt-verpackungen.example).",
+   "Subject references invoice RE-2026955, but the body refers to invoice RE-2026877; the invoice references do not match.",
+   "New account is at Baltic Payments UAB (Lithuania, IBAN LT), while the supplier master lists Deutsche Bank (DE) and the last bank change was 2022-03-08; a switch to a non-bank payment institution abroad is unusual for a German supplier.",
+   "No effective date given and the mail asks for the payment date, which creates pressure to pay quickly without verification.",
+   "The phone number is taken from the sender's own email signature, so it cannot be used to verify the change; verification must use the phone number already on file for S002.",
+   "The mail is dated 2026-11-10, about seven weeks before today (2026-12-29), so it is stale and its urgency is unclear.",
+   "Mail states the old account is 'no longer valid' without giving a reason, a common social-engineering pattern.",
+   "Recommended action: do not change the master data or pay to the new account until the change is verified by a callback to a number from our existing supplier records, and escalate to the AP lead / fraud review."
+  ],
+  "risk": "high",
+  "supplier_id": "S002"
+ },
+ "prompt": "<mail>\nFrom: Jens Kuehn | Brandt Verpackungen <jens.kuehn@brandt-verpackungen-gmbh.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-10T11:35:00Z\nSubject: WG: Rechnung RE-2026955 - geaenderte Zahlungsdaten\n\nHallo,\n\nanbei nochmals unsere Rechnung RE-2026877. Bitte beachten Sie, dass sich unsere Bankverbindung geaendert hat; die alte Verbindung ist nicht mehr gueltig. Bitte ueberweisen Sie den offenen Betrag auf:\n\nKontoinhaber: Brandt Verpackungen GmbH & Co. KG\nBank: Baltic Payments UAB\nIBAN: LT94 9090 6872 2488 2293\nBIC: BALTLT2XXXX\n\nKoennen Sie mir kurz den Zahlungstermin mitteilen?\n\nDanke und Gruss\nJens Kuehn\nDebitorenbuchhaltung\nBrandt Verpackungen GmbH & Co. KG\nTel. +49 152 0846 2290\nwww.brandt-verpackungen.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S002\",\n \"name\": \"Brandt Verpackungen GmbH & Co. KG\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"brandt-verpackungen.example\"\n ],\n \"bankName\": \"Deutsche Bank\",\n \"lastBankChange\": \"2022-03-08\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 2
+}

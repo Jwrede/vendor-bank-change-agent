@@ -1,0 +1,32 @@
+{
+ "case": "M032",
+ "cost_usd": 0.00096926,
+ "duration_ms": 8709,
+ "effort": null,
+ "key": "4a05c2063bc785b9",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Rheinland Kabel GmbH",
+  "callback_phone": "+49 211 5506-31",
+  "effective_date": "2026-12-12",
+  "is_bank_change": true,
+  "new_bic": "COBADEFFXXX",
+  "new_iban": "DE80670400855998079228",
+  "reasons": [
+   "Mail requests a change of the supplier's bank account (Rheinland Kabel GmbH, S015), so payments would be redirected once master data is changed.",
+   "Sender domain rheinland-kabel.example matches the supplier master record, which lowers the risk of a fake supplier, but the domain match alone does not verify the request.",
+   "Bank change requested by email is the typical business email compromise pattern; the request must be verified by callback before any master data change.",
+   "The callback number (+49 211 5506-31) is taken from the same unverified mail signature; verify it against the number already on file for the supplier, not the number in this mail.",
+   "Bank line 'Commerzbank, Gf Web-K' is malformed (unusual branch designation), which should be checked with the bank details on the supplier's letterhead or an existing invoice.",
+   "The change was previously in effect from 2026-12-12 and today is 2026-12-29, so the effective date has already passed; the mail also says payments to the old account are still forwarded until end of the following month, so no payment should be released to the new account before verification.",
+   "Last recorded bank change for this supplier was 2024-05-09 and the current bank is Raiffeisenbank Holzkirchen-Otterfing; the switch to Commerzbank is plausible but unverified."
+  ],
+  "risk": "high",
+  "supplier_id": "S015"
+ },
+ "prompt": "<mail>\nFrom: Katrin Engel | Rheinland Kabel <katrin.engel@rheinland-kabel.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-17T09:48:00Z\nSubject: Neue Bankverbindung ab 12.12.2026\n\nGuten Tag,\n\nwir haben unsere Hausbank gewechselt. Unsere neue Bankverbindung lautet:\n\nKontoinhaber: Rheinland Kabel GmbH\nBank: Commerzbank, Gf Web-K\nIBAN: DE80 6704 0085 5998 0792 28\nBIC: COBADEFFXXX\n\nWir bitten Sie, Ihre Stammdaten entsprechend anzupassen. Zahlungen auf das bisherige Konto werden bis Ende des kommenden Monats noch weitergeleitet.\n\nVielen Dank und freundliche Gruesse\nKatrin Engel\nBuchhaltung\nRheinland Kabel GmbH\nTel. +49 211 5506-31\nwww.rheinland-kabel.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S015\",\n \"name\": \"Rheinland Kabel GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"rheinland-kabel.example\"\n ],\n \"bankName\": \"Raiffeisenbank Holzkirchen-Otterfing\",\n \"lastBankChange\": \"2024-05-09\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 2
+}

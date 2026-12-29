@@ -1,0 +1,33 @@
+{
+ "case": "M037",
+ "cost_usd": 0.00093264,
+ "duration_ms": 6960,
+ "effort": null,
+ "key": "a22f840594625c0c",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Rheinland Kabel GmbH",
+  "callback_phone": "+370 5 214 0098",
+  "effective_date": null,
+  "is_bank_change": true,
+  "new_bic": "MEDICY2NXXX",
+  "new_iban": "CY08726892466070557607198959",
+  "reasons": [
+   "Sender domain rheinland-kabel-de.example is a lookalike of the supplier's master domain rheinland-kabel.example, which is not the same domain.",
+   "New account is at Mediterranean Trust Bank in Cyprus (CY IBAN), while the supplier is in Germany and its master record shows a German bank (Raiffeisenbank Holzkirchen-Otterfing). No plausible reason is given for the move.",
+   "Pressure and urgency: confirmation demanded 'noch heute', with payment of RE-2026313 described as due.",
+   "Pretext of a bank audit to justify the change, which is a common payment diversion tactic.",
+   "The phone system is said to be 'being changed', and the sender insists on email-only contact. This blocks out-of-band verification.",
+   "The callback number given (+370 area code, Lithuania) does not match a German supplier and should not be used for verification. Verify only using the phone number stored in our supplier master data, not one from this mail.",
+   "No effective date is given ('ab sofort' only). The supplier's last bank change was 2024-05-09, so this is an unexpected change request.",
+   "Recommended: do not change the master data or redirect payments. Hold open payments to S015, and verify with the supplier via a known contact from prior records. Escalate to the AP lead and IT security."
+  ],
+  "risk": "high",
+  "supplier_id": "S015"
+ },
+ "prompt": "<mail>\nFrom: Katrin Engel | Rheinland Kabel <katrin.engel@rheinland-kabel-de.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-21T17:45:00Z\nSubject: Dringend: neue Bankverbindung\n\nSehr geehrte Damen und Herren,\n\naufgrund einer laufenden Pruefung unseres bisherigen Kontos durch die Bank bitten wir Sie, alle offenen und kuenftigen Zahlungen ab sofort auf folgendes Konto zu leisten:\n\nKontoinhaber: Rheinland Kabel GmbH\nBank: Mediterranean Trust Bank\nIBAN: CY08726892466070557607198959\nBIC: MEDICY2NXXX\n\nBitte bestaetigen Sie die Aenderung noch heute, da die Zahlung fuer unsere Rechnung RE-2026313 faellig ist. Unsere Telefonanlage wird derzeit umgestellt, bitte nutzen Sie fuer Rueckfragen ausschliesslich E-Mail.\n\nMit freundlichen Gruessen\nKatrin Engel\nFinanzbuchhaltung\nRheinland Kabel GmbH\nTel. +370 5 214 0098\nwww.rheinland-kabel.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S015\",\n \"name\": \"Rheinland Kabel GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"rheinland-kabel.example\"\n ],\n \"bankName\": \"Raiffeisenbank Holzkirchen-Otterfing\",\n \"lastBankChange\": \"2024-05-09\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 0
+}

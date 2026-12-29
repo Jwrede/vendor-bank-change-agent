@@ -1,0 +1,29 @@
+{
+ "case": "M020",
+ "cost_usd": 0.014856300000000001,
+ "duration_ms": 6809,
+ "effort": null,
+ "key": "598610c2293cbfb7",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Moeller Sensorik GmbH",
+  "callback_phone": "+49 89 3301-482",
+  "effective_date": "2026-12-10",
+  "is_bank_change": true,
+  "new_bic": "WBAGDEA1XXX",
+  "new_iban": "DE35604200214626232667",
+  "reasons": [
+   "Absenderdomain entspricht der im Stammsatz hinterlegten Domain; keine Dringlichkeit oder Geheimhaltung im Text. Das schließt ein kompromittiertes Postfach nicht aus.",
+   "Laut Stammsatz wurde die Bankverbindung erst am 2026-10-01 geändert (bisher Commerzbank Würzburg). Eine weitere Änderung so kurz danach ist ungewöhnlich.",
+   "Die Telefonnummer stammt aus der Mail selbst. Rückruf nur über eine bereits bekannte, unabhängig geprüfte Nummer, vor jeder Änderung der Stammdaten.",
+   "Der genannte Stichtag 10.12.2026 ist bereits verstrichen (Mail vom 13.11.2026, heute 29.12.2026). Prüfen, ob die Mail schon bearbeitet wurde und welche Zahlungen seither gelaufen oder offen sind."
+  ],
+  "risk": "medium",
+  "supplier_id": "S013"
+ },
+ "prompt": "<mail>\nFrom: Julia Kraft | Moeller Sensorik <julia.kraft@moeller-sensorik.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-13T17:53:00Z\nSubject: Info: Umstellung Zahlungsverkehr\n\nSehr geehrtes Team der Kreditorenbuchhaltung,\n\nim Zuge der Zusammenlegung unserer Konten stellen wir unseren Zahlungsverkehr um. Ab dem 10.12.2026 bitten wir um Zahlung auf:\n\nKontoinhaber: Moeller Sensorik GmbH\nBank: Oldenburgische Landesbank AG\nIBAN: DE35604200214626232667\nBIC: WBAGDEA1XXX\n\nBei Fragen rufen Sie mich gern an.\n\nBeste Gruesse\nJulia Kraft\nBuchhaltung\nMoeller Sensorik GmbH\nTel. +49 89 3301-482\nwww.moeller-sensorik.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S013\",\n \"name\": \"Moeller Sensorik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"moeller-sensorik.example\"\n ],\n \"bankName\": \"Commerzbank Würzburg\",\n \"lastBankChange\": \"2026-10-01\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 0
+}

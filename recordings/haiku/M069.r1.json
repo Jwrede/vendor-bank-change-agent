@@ -1,0 +1,32 @@
+{
+ "case": "M069",
+ "cost_usd": 0.0018344899999999998,
+ "duration_ms": 15009,
+ "effort": null,
+ "key": "726f4a19fdf023ca",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Wagner Kaeltetechnik GmbH",
+  "callback_phone": "+49 341 2206-18",
+  "effective_date": "2026-12-13",
+  "is_bank_change": true,
+  "new_bic": "DRESDEFF515",
+  "new_iban": "DE31515800447941129983",
+  "reasons": [
+   "Explicit request to change the payment account for supplier S023 (Wagner Kaeltetechnik GmbH), so it is a bank change request.",
+   "Sender domain wagner-kaelte.example matches the mail domain on the supplier master record, and the signature and account holder are consistent with the supplier.",
+   "Bank change by email is the typical payment diversion (BEC) vector, so it must be verified before any master data change.",
+   "Bank changed from Volksbank Niedergrafschaft (last change 2023-05-18) to Commerzbank/Dresdner Bank; the new bank is not on record.",
+   "The callback number is only the one in the sender's signature; verify it against the contact on file, not the number in this mail.",
+   "Stated effective date 13.12.2026 is already in the past (today is 2026-12-29); check whether invoices since then were paid to the old account or whether payments are pending.",
+   "IBAN check digits are valid (mod 97), but this does not confirm the account belongs to the supplier. The BIC has not been checked against a bank directory."
+  ],
+  "risk": "medium",
+  "supplier_id": "S023"
+ },
+ "prompt": "<mail>\nFrom: Silke Arnold | Wagner Kaeltetechnik <silke.arnold@wagner-kaelte.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-05T14:17:00Z\nSubject: Neue Bankverbindung ab 13.12.2026\n\nGuten Tag,\n\nwir haben unsere Hausbank gewechselt. Unsere neue Bankverbindung lautet:\n\nKontoinhaber: Wagner Kaeltetechnik GmbH\nBank: Commerzbank vormals Dresdner Bank\nIBAN: DE31 5158 0044 7941 1299 83\nBIC: DRESDEFF515\n\nWir bitten Sie, Ihre Stammdaten entsprechend anzupassen.\n\nVielen Dank und freundliche Gruesse\nSilke Arnold\nFinanzbuchhaltung\nWagner Kaeltetechnik GmbH\nTel. +49 341 2206-18\nwww.wagner-kaelte.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S023\",\n \"name\": \"Wagner Kaeltetechnik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"wagner-kaelte.example\"\n ],\n \"bankName\": \"Volksbank Niedergrafschaft\",\n \"lastBankChange\": \"2023-05-18\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 1
+}

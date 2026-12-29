@@ -1,0 +1,30 @@
+{
+ "case": "M016",
+ "cost_usd": 0.011976399999999998,
+ "duration_ms": 7033,
+ "effort": null,
+ "key": "3e28dc3192b9f05b",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Seidel Schrauben GmbH",
+  "callback_phone": "+49 7940 1288-0",
+  "effective_date": "2026-12-15",
+  "is_bank_change": true,
+  "new_bic": "WELADED1PLX",
+  "new_iban": "DE60870580005921444634",
+  "reasons": [
+   "Sender domain matches the domain in the supplier master record, the account holder matches the supplier name, and the mail shows no urgency or secrecy pressure. This does not rule out a compromised or spoofed mailbox.",
+   "The bank changes from Deutsche Bank to Sparkasse Vogtland. The phone area code 07940 appears to be far from the Vogtland region, so ask the supplier why this bank was chosen.",
+   "Verify by phone before changing master data, using a number already on file or independently researched, not only the number in this mail.",
+   "The announced letter on company letterhead should not replace the phone verification.",
+   "The effective date 2026-12-15 has already passed (today is 2026-12-29). Check for open or recently made payments to this supplier."
+  ],
+  "risk": "medium",
+  "supplier_id": "S012"
+ },
+ "prompt": "<mail>\nFrom: Markus Vogel | Seidel Schrauben <markus.vogel@seidel-schrauben.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-01T07:03:00Z\nSubject: Bankverbindung Seidel Schrauben\n\nHallo zusammen,\n\nkurze Info: unsere Bankverbindung hat sich geaendert. Neue Daten:\n\nKontoinhaber: Seidel Schrauben GmbH\nBank: Sparkasse Vogtland\nIBAN: DE60 8705 8000 5921 4446 34\nBIC: WELADED1PLX\n\nGueltig ab 15.12.2026. Ein Schreiben auf Briefpapier geht Ihnen zusaetzlich per Post zu.\n\nGruss\nMarkus Vogel\nFinanzbuchhaltung\nSeidel Schrauben GmbH\nTel. +49 7940 1288-0\nwww.seidel-schrauben.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S012\",\n \"name\": \"Seidel Schrauben GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"seidel-schrauben.example\"\n ],\n \"bankName\": \"Deutsche Bank\",\n \"lastBankChange\": \"2023-04-27\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 2
+}

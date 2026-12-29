@@ -1,0 +1,30 @@
+{
+ "case": "M060",
+ "cost_usd": 0.0080271,
+ "duration_ms": 4095,
+ "effort": null,
+ "key": "c9c3d4969ddedab7",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Wagner Kaeltetechnik GmbH",
+  "callback_phone": null,
+  "effective_date": "2026-12-06",
+  "is_bank_change": true,
+  "new_bic": "ATLAPTPLXXX",
+  "new_iban": "PT65351059335284051118377",
+  "reasons": [
+   "Reply-To weicht ab: Antworten gehen an info-wagner-kaelte.example, eine ähnlich aussehende Domain, die nicht in den Stammdaten steht (dort: wagner-kaelte.example).",
+   "Neues Konto in Portugal (PT-IBAN), obwohl der Lieferant in Deutschland sitzt und bisher bei der Volksbank Niedergrafschaft ist.",
+   "Keine Telefonnummer zur Verifizierung angegeben.",
+   "Nicht per Antwort auf diese Mail bestätigen. Rückruf nur über eine bereits bekannte Nummer aus den Stammdaten oder früheren Unterlagen, vorher keine Stammdatenänderung und keine Zahlung auf das neue Konto.",
+   "Das genannte Gültigkeitsdatum 06.12.2026 liegt bereits vor dem heutigen Datum (29.12.2026). Prüfen, ob seitdem schon Zahlungen auf dieses Konto geleistet wurden."
+  ],
+  "risk": "high",
+  "supplier_id": "S023"
+ },
+ "prompt": "<mail>\nFrom: Silke Arnold | Wagner Kaeltetechnik <buchhaltung@wagner-kaelte.example>\nReply-To: Silke Arnold <arnold.buchhaltung@info-wagner-kaelte.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-10T16:26:00Z\nSubject: Neue Bankverbindung ab 06.12.2026\n\nGuten Tag,\n\nwir haben unsere Hausbank gewechselt. Unsere neue Bankverbindung lautet:\n\nKontoinhaber: Wagner Kaeltetechnik GmbH\nBank: Banco Atlantico\nIBAN: PT65 3510 5933 5284 0511 1837 7\nBIC: ATLAPTPLXXX\n\nWir bitten Sie, Ihre Stammdaten entsprechend anzupassen.\n\nVielen Dank und freundliche Gruesse\nSilke Arnold\nDebitorenbuchhaltung\nWagner Kaeltetechnik GmbH\nwww.wagner-kaelte.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S023\",\n \"name\": \"Wagner Kaeltetechnik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"wagner-kaelte.example\"\n ],\n \"bankName\": \"Volksbank Niedergrafschaft\",\n \"lastBankChange\": \"2023-05-18\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 1
+}

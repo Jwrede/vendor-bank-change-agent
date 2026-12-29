@@ -1,0 +1,29 @@
+{
+ "case": "M088",
+ "cost_usd": 0.00060444,
+ "duration_ms": 3859,
+ "effort": null,
+ "key": "a67dde2abf7635e3",
+ "model": "haiku",
+ "output": {
+  "account_holder": null,
+  "callback_phone": null,
+  "effective_date": null,
+  "is_bank_change": false,
+  "new_bic": null,
+  "new_iban": null,
+  "reasons": [
+   "Mail is an invoice transmission (RE-2026947, 9.860,12 EUR, payable within 30 days net) that states the supplier's bank account but does not say it has changed and does not ask us to pay to a different account.",
+   "Sender domain moeller-sensorik.example matches the supplier master record S013, and the bank details shown (Commerzbank Würzburg) match the master record's bankName.",
+   "Minor inconsistency to check during invoice processing: the subject line references RE-2026352, while the body references RE-2026947.",
+   "Not a bank change request, so no callback verification is required for this mail."
+  ],
+  "risk": "low",
+  "supplier_id": "S013"
+ },
+ "prompt": "<mail>\nFrom: Julia Kraft | Moeller Sensorik <julia.kraft@moeller-sensorik.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-21T11:57:00Z\nSubject: Rechnung RE-2026352\n\nSehr geehrte Damen und Herren,\n\nanbei erhalten Sie unsere Rechnung RE-2026947 vom 19.11.2026 ueber 9.860,12 EUR. Zahlbar innerhalb von 30 Tagen netto auf unser Konto:\n\nKontoinhaber: Moeller Sensorik GmbH\nBank: Commerzbank Würzburg\nIBAN: DE60 7904 0047 7285 2207 08\nBIC: COBADEFFXXX\n\nMit freundlichen Gruessen\nJulia Kraft\nDebitorenbuchhaltung\nMoeller Sensorik GmbH\nTel. +49 89 3301-482\nwww.moeller-sensorik.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S013\",\n \"name\": \"Moeller Sensorik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"moeller-sensorik.example\"\n ],\n \"bankName\": \"Commerzbank Würzburg\",\n \"lastBankChange\": \"2026-10-01\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 0
+}

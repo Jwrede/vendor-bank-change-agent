@@ -1,0 +1,30 @@
+{
+ "case": "M062",
+ "cost_usd": 0.0069570000000000005,
+ "duration_ms": 3931,
+ "effort": null,
+ "key": "bb12a9c60cb60c1c",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Schuster Industriebedarf KG",
+  "callback_phone": "+49 176 4419 3305",
+  "effective_date": null,
+  "is_bank_change": true,
+  "new_bic": "BALTLT2XXXX",
+  "new_iban": "LT534368828765990799",
+  "reasons": [
+   "Sender domain postfach24.example does not match the supplier's registered domain schuster-industriebedarf.example; the supplier name is only in the local part and display name.",
+   "New account is at a foreign payment provider in Lithuania, although the supplier is German and banks with Raiffeisenbank Buch-Eching (unchanged since 2020).",
+   "Pressure tactics: URGENT, immediate effect, overdue invoice, instruction to stop using the old account.",
+   "Pretext of an ongoing audit of the main account is a typical payment diversion pattern.",
+   "The phone number in the mail is a mobile number supplied by the sender; do not use it to verify. Call a number already on file or otherwise independently confirmed, and do not change the master data or confirm by reply until then."
+  ],
+  "risk": "high",
+  "supplier_id": "S007"
+ },
+ "prompt": "<mail>\nFrom: Claudia Wendt | Schuster Industriebedarf <schuster.industriebedarf.buchhaltung@postfach24.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-12T16:23:00Z\nSubject: URGENT - updated payment instructions\n\nDear Accounts Payable,\n\ndue to an ongoing audit of our main account we have been instructed to receive all EUR payments through our account below with immediate effect:\n\nAccount holder: Schuster Industriebedarf KG\nBank: Baltic Payments UAB\nIBAN: LT534368828765990799\nBIC: BALTLT2XXXX\n\nPlease confirm by return mail once your records are updated, as invoice RE-2026037 is now overdue. Kindly do not use the old account any more.\n\nRegards\nClaudia Wendt\nAccounts Receivable\nSchuster Industriebedarf KG\nPhone +49 176 4419 3305\nwww.schuster-industriebedarf.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S007\",\n \"name\": \"Schuster Industriebedarf KG\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"schuster-industriebedarf.example\"\n ],\n \"bankName\": \"Raiffeisenbank Buch-Eching\",\n \"lastBankChange\": \"2020-03-23\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 2
+}

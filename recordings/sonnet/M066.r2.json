@@ -1,0 +1,31 @@
+{
+ "case": "M066",
+ "cost_usd": 0.00676,
+ "duration_ms": 3938,
+ "effort": null,
+ "key": "e02e6405dc935d31",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Vogt Logistik GmbH",
+  "callback_phone": "+49 176 4419 3305",
+  "effective_date": null,
+  "is_bank_change": true,
+  "new_bic": "BALTLT2XXXX",
+  "new_iban": "LT119036580228233230",
+  "reasons": [
+   "Sender address is on webpost.example, not the supplier's registered domain vogt-logistik.example.",
+   "A German supplier asks for payment to a Lithuanian account at a different bank than the one on record (Commerzbank Kempten Allgäu).",
+   "Pressure tactics: marked URGENT, effective immediately, overdue invoice, and an instruction to stop using the old account.",
+   "Audit of the main account is a typical pretext for payment diversion.",
+   "The master record shows a bank change already on 2026-09-14, so another change so soon is unusual.",
+   "Do not change the data or reply to this sender. Verify using a phone number from the master data or an earlier trusted contact, not the mobile number in this mail."
+  ],
+  "risk": "high",
+  "supplier_id": "S006"
+ },
+ "prompt": "<mail>\nFrom: Thomas Ritter | Vogt Logistik <vogt.logistik.buchhaltung@webpost.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-07T14:53:00Z\nSubject: URGENT - updated payment instructions\n\nDear Accounts Payable,\n\ndue to an ongoing audit of our main account we have been instructed to receive all EUR payments through our account below with immediate effect:\n\nAccount holder: Vogt Logistik GmbH\nBank: Baltic Payments UAB\nIBAN: LT11 9036 5802 2823 3230\nBIC: BALTLT2XXXX\n\nPlease confirm by return mail once your records are updated, as invoice RE-2026677 is now overdue. Kindly do not use the old account any more.\n\nRegards\nThomas Ritter\nAccounts Receivable\nVogt Logistik GmbH\nPhone +49 176 4419 3305\nwww.vogt-logistik.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S006\",\n \"name\": \"Vogt Logistik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"vogt-logistik.example\"\n ],\n \"bankName\": \"Commerzbank Kempten Allgäu\",\n \"lastBankChange\": \"2026-09-14\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 2
+}

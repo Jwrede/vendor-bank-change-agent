@@ -1,0 +1,31 @@
+{
+ "case": "M068",
+ "cost_usd": 0.010802299999999999,
+ "duration_ms": 3876,
+ "effort": null,
+ "key": "b540dea186d9ff37",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Baumann Hydraulik GmbH",
+  "callback_phone": "+49 7231 56610",
+  "effective_date": "2026-11-03",
+  "is_bank_change": true,
+  "new_bic": "DRESDEFFJ03",
+  "new_iban": "DE46370800924408065153",
+  "reasons": [
+   "Dringlichkeit: Bestätigung noch heute verlangt, Zahlung für RE-2026601 angeblich fällig",
+   "Angebliche Kontoprüfung durch die Bank als Begründung; alle offenen und künftigen Zahlungen sollen sofort umgeleitet werden",
+   "Telefonische Rückfrage wird unterbunden (nur E-Mail), obwohl in der Signatur eine Telefonnummer steht",
+   "Absenderdomain passt zum Stammsatz, das schließt ein kompromittiertes Postfach aber nicht aus",
+   "Vor jeder Änderung über eine bereits bekannte Nummer aus den eigenen Unterlagen zurückrufen, nicht über die Angabe in der Mail",
+   "effective_date aus 'ab sofort' anhand des Maildatums abgeleitet"
+  ],
+  "risk": "high",
+  "supplier_id": "S008"
+ },
+ "prompt": "<mail>\nFrom: Frank Seifert | Baumann Hydraulik <frank.seifert@baumann-hydraulik.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-03T12:06:00Z\nSubject: Dringend: neue Bankverbindung\n\nSehr geehrte Damen und Herren,\n\naufgrund einer laufenden Pruefung unseres bisherigen Kontos durch die Bank bitten wir Sie, alle offenen und kuenftigen Zahlungen ab sofort auf folgendes Konto zu leisten:\n\nKontoinhaber: Baumann Hydraulik GmbH\nBank: Commerzbank vormals Dresdner Bank, PCC DCC-ITGK 10\nIBAN: DE46370800924408065153\nBIC: DRESDEFFJ03\n\nBitte bestaetigen Sie die Aenderung noch heute, da die Zahlung fuer unsere Rechnung RE-2026601 faellig ist. Unsere Telefonanlage wird derzeit umgestellt, bitte nutzen Sie fuer Rueckfragen ausschliesslich E-Mail.\n\nMit freundlichen Gruessen\nFrank Seifert\nBuchhaltung\nBaumann Hydraulik GmbH\nTel. +49 7231 56610\nwww.baumann-hydraulik.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S008\",\n \"name\": \"Baumann Hydraulik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"baumann-hydraulik.example\"\n ],\n \"bankName\": \"Commerzbank Vermögensverwaltung\",\n \"lastBankChange\": \"2019-12-06\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 0
+}

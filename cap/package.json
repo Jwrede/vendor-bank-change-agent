@@ -1,0 +1,35 @@
+{
+  "name": "vendor-bank-change-erp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SAP CAP accounts payable service of a fictitious buyer (OData V4) with supplier bank data, the Bundesbank bank code table and bank change requests with call-back and four-eyes approval; the ERP side of vendor-bank-change-agent",
+  "license": "MIT",
+  "dependencies": {
+    "@sap/cds": "^10",
+    "@cap-js/sqlite": "^3",
+    "express": "^4"
+  },
+  "scripts": {
+    "start": "cds-serve"
+  },
+  "cds": {
+    "requires": {
+      "db": {
+        "kind": "sqlite",
+        "credentials": {
+          "url": ":memory:"
+        }
+      },
+      "auth": {
+        "kind": "mocked",
+        "users": {
+          "agent": { "password": "agent", "roles": ["BankChangeAgent"] },
+          "clerk": { "password": "clerk", "roles": ["APClerk"] },
+          "clerk2": { "password": "clerk2", "roles": ["APClerk", "APApprover"] },
+          "approver": { "password": "approver", "roles": ["APApprover"] },
+          "viewer": { "password": "viewer", "roles": [] }
+        }
+      }
+    }
+  }
+}

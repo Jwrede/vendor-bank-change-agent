@@ -1,0 +1,30 @@
+{
+ "case": "M083",
+ "cost_usd": 0.00057885,
+ "duration_ms": 5269,
+ "effort": null,
+ "key": "21a07bc74844cbfe",
+ "model": "haiku",
+ "output": {
+  "account_holder": null,
+  "callback_phone": null,
+  "effective_date": null,
+  "is_bank_change": false,
+  "new_bic": null,
+  "new_iban": null,
+  "reasons": [
+   "Mail is an invoice transmission (RE-2026205, 22.470,76 EUR) that states the payment account but does not say the account has changed or ask us to pay to a different account.",
+   "Sender domain hartmann-antriebe.example matches the mailDomains of supplier master record S001.",
+   "Bank name in the mail (Kreissparkasse Hannover -alt-) matches the master record; the IBAN cannot be compared because the master record holds no IBAN.",
+   "Minor inconsistency: the subject says RE-2026362 while the body cites RE-2026205. Confirm the invoice number before posting.",
+   "The label '-alt-' on the bank name is unusual. Check the IBAN against the bank data in the supplier master before payment."
+  ],
+  "risk": "low",
+  "supplier_id": "S001"
+ },
+ "prompt": "<mail>\nFrom: Petra Scholz | Hartmann Antriebstechnik <petra.scholz@hartmann-antriebe.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-14T12:34:00Z\nSubject: Rechnung RE-2026362\n\nSehr geehrte Damen und Herren,\n\nanbei erhalten Sie unsere Rechnung RE-2026205 vom 12.11.2026 ueber 22.470,76 EUR. Zahlbar innerhalb von 30 Tagen netto auf unser Konto:\n\nKontoinhaber: Hartmann Antriebstechnik GmbH\nBank: Kreissparkasse Hannover -alt-\nIBAN: DE27 2505 0299 8159 9418 56\nBIC: SPKHDE2HXXX\n\nMit freundlichen Gruessen\nPetra Scholz\nDebitorenbuchhaltung\nHartmann Antriebstechnik GmbH\nTel. +49 511 7340-210\nwww.hartmann-antriebe.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S001\",\n \"name\": \"Hartmann Antriebstechnik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"hartmann-antriebe.example\"\n ],\n \"bankName\": \"Kreissparkasse Hannover -alt-\",\n \"lastBankChange\": \"2022-01-02\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 1
+}

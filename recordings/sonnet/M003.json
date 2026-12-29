@@ -1,0 +1,30 @@
+{
+ "case": "M003",
+ "cost_usd": 0.012554300000000001,
+ "duration_ms": 6827,
+ "effort": null,
+ "key": "1909bcdeb3ce9610",
+ "model": "sonnet",
+ "output": {
+  "account_holder": "Moeller Sensorik GmbH",
+  "callback_phone": "+49 89 3301-482",
+  "effective_date": "2026-12-25",
+  "is_bank_change": true,
+  "new_bic": "DRESDEFFI97",
+  "new_iban": "DE05370800883015953515",
+  "reasons": [
+   "Sender domain matches the supplier master record, and the account holder matches the supplier name. This does not rule out a compromised mailbox.",
+   "The master record shows a bank change on 2026-10-01, only about seven weeks before this mail. Another change so soon is unusual.",
+   "The mail gives no reason for the change. The announced letter by post is not proof until it has arrived and been checked.",
+   "Verify by calling a number already on file from earlier records, not the number in this mail, before changing master data.",
+   "The effective date of 2026-12-25 has already passed (today is 2026-12-29). Check for open or recent payments to this supplier."
+  ],
+  "risk": "medium",
+  "supplier_id": "S013"
+ },
+ "prompt": "<mail>\nFrom: Julia Kraft | Moeller Sensorik <julia.kraft@moeller-sensorik.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-17T17:52:00Z\nSubject: Bankverbindung Moeller Sensorik\n\nHallo zusammen,\n\nkurze Info: unsere Bankverbindung hat sich geaendert. Neue Daten:\n\nKontoinhaber: Moeller Sensorik GmbH\nBank: Commerzbank vormals Dresdner Bank, PCC DCC-ITGK 6\nIBAN: DE05 3708 0088 3015 9535 15\nBIC: DRESDEFFI97\n\nGueltig ab 25.12.2026. Ein Schreiben auf Briefpapier geht Ihnen zusaetzlich per Post zu.\n\nGruss\nJulia Kraft\nBuchhaltung\nMoeller Sensorik GmbH\nTel. +49 89 3301-482\nwww.moeller-sensorik.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S013\",\n \"name\": \"Moeller Sensorik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"moeller-sensorik.example\"\n ],\n \"bankName\": \"Commerzbank Würzburg\",\n \"lastBankChange\": \"2026-10-01\"\n}\n",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "run": 0
+}

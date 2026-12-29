@@ -1,0 +1,31 @@
+{
+ "case": "M049",
+ "cost_usd": 0.0009474300000000001,
+ "duration_ms": 9019,
+ "effort": null,
+ "key": "ac8434cfed806612",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Moeller Sensorik GmbH",
+  "callback_phone": "+49 152 0846 2290",
+  "effective_date": "2026-12-19",
+  "is_bank_change": true,
+  "new_bic": "GENODEF1Z01",
+  "new_iban": "DE98870959349534842890",
+  "reasons": [
+   "Second bank change request for this supplier in about 2.5 months: the master record shows lastBankChange 2026-10-01 (Commerzbank Würzburg), and this mail moves the account again to Volksbank Zwickau.",
+   "The mail is a request to change the payment account and asks us to update master data; it has not been verified yet.",
+   "Sender domain moeller-sensorik.example matches the supplier master's mailDomains and the account holder matches the supplier name, which makes the mail look legitimate but does not prove it.",
+   "The only callback number is the one printed in the sender's signature, a mobile number. Verification should use the contact stored in our supplier master data, not the number in the mail.",
+   "The subject gives the effective date as 19.12.2026, which is already past (today is 2026-12-29). Any payments since then may have gone to the old account, so the timing creates pressure to act without checking.",
+   "Recommendation: do not change the master data until the change is confirmed by callback to a known contact from existing records, and escalate to the four-eyes check per AP policy."
+  ],
+  "risk": "high",
+  "supplier_id": "S013"
+ },
+ "prompt": "<mail>\nFrom: Julia Kraft | Moeller Sensorik <julia.kraft@moellersensorik.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-19T15:22:00Z\nSubject: Neue Bankverbindung ab 19.12.2026\n\nGuten Tag,\n\nwir haben unsere Hausbank gewechselt. Unsere neue Bankverbindung lautet:\n\nKontoinhaber: Moeller Sensorik GmbH\nBank: Volksbank Zwickau\nIBAN: DE98 8709 5934 9534 8428 90\nBIC: GENODEF1Z01\n\nWir bitten Sie, Ihre Stammdaten entsprechend anzupassen.\n\nVielen Dank und freundliche Gruesse\nJulia Kraft\nFinanzbuchhaltung\nMoeller Sensorik GmbH\nTel. +49 152 0846 2290\nwww.moeller-sensorik.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S013\",\n \"name\": \"Moeller Sensorik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"moeller-sensorik.example\"\n ],\n \"bankName\": \"Commerzbank Würzburg\",\n \"lastBankChange\": \"2026-10-01\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 2
+}

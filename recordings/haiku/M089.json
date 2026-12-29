@@ -1,0 +1,29 @@
+{
+ "case": "M089",
+ "cost_usd": 0.0006748400000000001,
+ "duration_ms": 4241,
+ "effort": null,
+ "key": "e3f91c638d0a0956",
+ "model": "haiku",
+ "output": {
+  "account_holder": null,
+  "callback_phone": null,
+  "effective_date": null,
+  "is_bank_change": false,
+  "new_bic": null,
+  "new_iban": null,
+  "reasons": [
+   "Payment reminder for an open invoice; it asks for payment to the 'bekannte Bankverbindung' and does not say the account has changed or request a different account.",
+   "Stated account (Commerzbank, DE07 6534 1204 9453 6056 49) is consistent with the supplier master record bank name Commerzbank; the account itself is not in the master data here, so it was not compared digit by digit.",
+   "Sender domain albrecht-werkzeugbau.example matches the master record mail domain for S010.",
+   "Minor inconsistency: subject references RE-2026651 while the body references invoice RE-2026614. Should be clarified with the supplier before matching payment, but it is not a bank change request."
+  ],
+  "risk": "low",
+  "supplier_id": "S010"
+ },
+ "prompt": "<mail>\nFrom: Uwe Lorenz | Albrecht Werkzeugbau <uwe.lorenz@albrecht-werkzeugbau.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-18T07:03:00Z\nSubject: Zahlungserinnerung Rechnung RE-2026651\n\nGuten Tag,\n\nbei der Durchsicht unserer Konten haben wir festgestellt, dass die Rechnung RE-2026614 ueber 40.549,91 EUR noch offen ist. Wir bitten um Ausgleich auf die bekannte Bankverbindung:\n\nKontoinhaber: Albrecht Werkzeugbau GmbH\nBank: Commerzbank\nIBAN: DE07 6534 1204 9453 6056 49\nBIC: COBADEFFXXX\n\nSollte die Zahlung bereits erfolgt sein, betrachten Sie dieses Schreiben bitte als gegenstandslos.\n\nFreundliche Gruesse\nUwe Lorenz\nDebitorenbuchhaltung\nAlbrecht Werkzeugbau GmbH\nTel. +49 2351 66734\nwww.albrecht-werkzeugbau.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S010\",\n \"name\": \"Albrecht Werkzeugbau GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"albrecht-werkzeugbau.example\"\n ],\n \"bankName\": \"Commerzbank\",\n \"lastBankChange\": \"2020-05-14\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 0
+}

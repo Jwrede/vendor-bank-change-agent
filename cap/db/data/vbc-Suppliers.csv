@@ -1,0 +1,25 @@
+ID;name;country;vatId;mailDomains;phone;iban;bic;bankName;accountHolder;lastBankChange;paymentBlock
+S001;Hartmann Antriebstechnik GmbH;DE;DE291847563;hartmann-antriebe.example;+49 511 7340-210;DE27250502998159941856;SPKHDE2HXXX;Kreissparkasse Hannover -alt-;Hartmann Antriebstechnik GmbH;2022-01-02;false
+S002;Brandt Verpackungen GmbH & Co. KG;DE;DE183920471;brandt-verpackungen.example;+49 5241 88120;DE14240700247351759863;DEUTDEDB240;Deutsche Bank;Brandt Verpackungen GmbH & Co. KG;2022-03-08;false
+S003;Kessler Elektrotechnik GmbH;DE;DE274019385;kessler-elektro.example;+49 711 2289-40;DE65500400116983864483;COBADEFFVIE;Commerzbank (IPC VIENNA);Kessler Elektrotechnik GmbH;2022-08-17;false
+S004;Nordwerk Stahlhandel GmbH;DE;DE318462097;nordwerk-stahl.example;+49 40 6672-300;DE90262514254497691524;NOLADE21EIN;Sparkasse Einbeck;Nordwerk Stahlhandel GmbH;2020-12-11;false
+S005;Lindner Kunststofftechnik GmbH;DE;DE205873619;lindner-kunststoff.example;+49 9131 4471-15;DE10701695431862667492;GENODEF1HHS;Raiffeisenbank Isar-Loisachtal;Lindner Kunststofftechnik GmbH;2021-12-28;false
+S006;Vogt Logistik GmbH;DE;DE147295830;vogt-logistik.example;+49 231 9038-77;DE89733400463400668262;COBADEFFXXX;Commerzbank Kempten Allgäu;Vogt Logistik GmbH;2026-09-14;false
+S007;Schuster Industriebedarf KG;DE;DE269384710;schuster-industriebedarf.example;+49 621 3398-0;DE05743696620041080080;GENODEF1EBV;Raiffeisenbank Buch-Eching;Schuster Industriebedarf KG;2020-03-23;false
+S008;Baumann Hydraulik GmbH;DE;DE301958264;baumann-hydraulik.example;+49 7231 56610;DE81500444445310347023;COBADEFFXXX;Commerzbank Vermögensverwaltung;Baumann Hydraulik GmbH;2019-12-06;false
+S009;Weber Druck und Medien GmbH;DE;DE192746385;weber-druck.example;+49 221 4877-123;DE17733223800633383530;HYVEDEMM570;UniCredit Bank - HypoVereinsbank;Weber Druck und Medien GmbH;2023-02-26;false
+S010;Albrecht Werkzeugbau GmbH;DE;DE284610397;albrecht-werkzeugbau.example;+49 2351 66734;DE07653412049453605649;COBADEFFXXX;Commerzbank;Albrecht Werkzeugbau GmbH;2020-05-14;false
+S011;Franke Reinigungsservice GmbH;DE;DE173849206;franke-reinigung.example;+49 351 8812-45;DE41620626431606670562;GENODES1VFT;Volksbank Flein-Talheim;Franke Reinigungsservice GmbH;2020-03-12;false
+S012;Seidel Schrauben GmbH;DE;DE296103847;seidel-schrauben.example;+49 7940 1288-0;DE32590700707681537073;DEUTDEDB595;Deutsche Bank;Seidel Schrauben GmbH;2023-04-27;false
+S013;Moeller Sensorik GmbH;DE;DE318204756;moeller-sensorik.example;+49 89 3301-482;DE60790400477285220708;COBADEFFXXX;Commerzbank Würzburg;Moeller Sensorik GmbH;2026-10-01;false
+S014;Krause IT-Service GmbH;DE;DE207395184;krause-it.example;+49 30 7789-220;DE33370800900143531392;DRESDEFFJ01;Commerzbank vormals Dresdner Bank, PCC DCC-ITGK 8;Krause IT-Service GmbH;2024-04-04;false
+S015;Rheinland Kabel GmbH;DE;DE264718390;rheinland-kabel.example;+49 211 5506-31;DE55701694104550253363;GENODEF1HZO;Raiffeisenbank Holzkirchen-Otterfing;Rheinland Kabel GmbH;2024-05-09;false
+S016;Becker Laborbedarf GmbH;DE;DE158392047;becker-labor.example;+49 6151 2740-9;DE22533818435567431299;DRESDEFF568;Commerzbank vormals Dresdner Bank;Becker Laborbedarf GmbH;2019-11-09;false
+S017;Alpenmetall Handels GmbH;AT;ATU63829147;alpenmetall.example;+43 512 340 118;AT232011332045514156;ALPMATW1XXX;Alpenlaendische Sparkasse;Alpenmetall Handels GmbH;2021-02-21;false
+S018;Donau Pumpen GmbH;AT;ATU58201736;donau-pumpen.example;+43 732 7712 40;AT812054198528280735;ALPMATW1XXX;Alpenlaendische Sparkasse;Donau Pumpen GmbH;2020-07-23;false
+S019;Van Dijk Componenten B.V.;NL;NL853920174B01;vandijk-componenten.example;+31 40 2931 550;NL26NWBK3367688903;NWBKNL2AXXX;Noordwest Bank;Van Dijk Componenten B.V.;2020-08-23;false
+S020;Lefevre Emballages SARL;FR;FR42839201746;lefevre-emballages.example;+33 3 20 48 71 90;FR8655848834833333374016204;CRNOFRPPXXX;Credit du Nord-Est;Lefevre Emballages SARL;2024-10-23;false
+S021;Kowalski Odlewnia Sp. z o.o.;PL;PL7792038465;kowalski-odlewnia.example;+48 61 842 33 10;PL10956994131019422652872152;WLKPPLPPXXX;Bank Wielkopolski;Kowalski Odlewnia Sp. z o.o.;2019-01-17;false
+S022;Engel Arbeitsschutz GmbH;DE;DE291037468;engel-arbeitsschutz.example;+49 521 9330-64;DE07466500052601866399;WELADED1ARN;Sparkasse Mitten im Sauerland;Engel Arbeitsschutz GmbH;2026-08-20;false
+S023;Wagner Kaeltetechnik GmbH;DE;DE183746209;wagner-kaelte.example;+49 341 2206-18;DE07280699261440915410;GENODEF1HOO;Volksbank Niedergrafschaft;Wagner Kaeltetechnik GmbH;2023-05-18;false
+S024;Hoffmann Elektromotoren GmbH;DE;DE275038194;hoffmann-motoren.example;+49 6221 7340-0;DE59530623508273553353;GENODEF1PBG;Raiffeisenbank Biebergrund-Petersberg;Hoffmann Elektromotoren GmbH;2021-10-08;false

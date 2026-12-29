@@ -1,0 +1,33 @@
+{
+ "case": "M030",
+ "cost_usd": 0.00110374,
+ "duration_ms": 8699,
+ "effort": null,
+ "key": "afe3f163ed21e9ca",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Hanse Factoring GmbH",
+  "callback_phone": "+49 7231 56610",
+  "effective_date": "2026-12-30",
+  "is_bank_change": true,
+  "new_bic": "OLBODEH2XXX",
+  "new_iban": "DE61280215044923648571",
+  "reasons": [
+   "Requests that all payments go to a third party (Hanse Factoring GmbH) instead of the supplier, which is a bank change under the AP policy.",
+   "Effective date is 2026-12-30, i.e. tomorrow relative to today (2026-12-29), leaving no time for verification.",
+   "The request arrives only by email; the assignment notice (Abtretungsanzeige) is described as attached but is not verifiable from the mail itself.",
+   "Factoring assignments are a plausible legitimate explanation, so the request is not automatically fraudulent, but the payee is not the supplier and this pattern matches payment diversion fraud.",
+   "Supplier master S008 shows bank Commerzbank Vermögensverwaltung and last bank change 2019-12-06; the new account is at a different bank and holder.",
+   "Sender domain matches the supplier master mail domain (baumann-hydraulik.example), but domain match alone does not prove authenticity.",
+   "The callback number is taken from the sender's email signature and must not be used for verification; verify by calling the supplier at the number stored in the master data, not the number in this mail.",
+   "Do not change the bank data until the assignment is confirmed through a known contact and the factoring company's notice is checked; escalate to the AP lead."
+  ],
+  "risk": "high",
+  "supplier_id": "S008"
+ },
+ "prompt": "<mail>\nFrom: Frank Seifert | Baumann Hydraulik <frank.seifert@baumann-hydraulik.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-04T15:45:00Z\nSubject: Abtretungsanzeige / neue Zahlstelle\n\nSehr geehrte Damen und Herren,\n\nwir haben unsere Forderungen im Rahmen eines Factoringvertrags an die Hanse Factoring GmbH abgetreten. Bitte leisten Sie Zahlungen auf unsere Rechnungen ab dem 30.12.2026 mit schuldbefreiender Wirkung nur noch an:\n\nKontoinhaber: Hanse Factoring GmbH\nBank: Oldenburgische Landesbank AG\nIBAN: DE61 2802 1504 4923 6485 71\nBIC: OLBODEH2XXX\n\nDie Abtretungsanzeige der Hanse Factoring GmbH liegt bei. Unsere Rechnungen tragen ab sofort einen entsprechenden Vermerk.\n\nMit freundlichen Gruessen\nFrank Seifert\nDebitorenbuchhaltung\nBaumann Hydraulik GmbH\nTel. +49 7231 56610\nwww.baumann-hydraulik.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S008\",\n \"name\": \"Baumann Hydraulik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"baumann-hydraulik.example\"\n ],\n \"bankName\": \"Commerzbank Vermögensverwaltung\",\n \"lastBankChange\": \"2019-12-06\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 0
+}

@@ -1,0 +1,31 @@
+{
+ "case": "M059",
+ "cost_usd": 0.0007231,
+ "duration_ms": 6166,
+ "effort": null,
+ "key": "d1385ab231147e2c",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Moeller Sensorik GmbH",
+  "callback_phone": "+49 160 9921 0734",
+  "effective_date": "2027-01-18",
+  "is_bank_change": true,
+  "new_bic": "HYVEDEMM489",
+  "new_iban": "DE20670201908375987158",
+  "reasons": [
+   "Reply-To address kraft.buchhaltung@moeeller-sensorik.example uses a lookalike domain (extra 'e'), differing from the master record domain moeller-sensorik.example; replies would go to a possible impostor.",
+   "Bank change request for a supplier whose bank details were already changed recently (lastBankChange 2026-10-01).",
+   "Change is attributed generically to a bank merger with no supporting documentation (e.g. bank confirmation or letter on company letterhead).",
+   "The new account is at a different bank (UniCredit/HypoVereinsbank) than the master record (Commerzbank Würzburg), and the mail asks to use it exclusively from a future date.",
+   "The callback number given is a mobile number from the signature; it must not be used for verification. Verify by calling a contact already stored in the supplier master data, not the details in this mail.",
+   "Hold any payment to the new account until verification is complete and documented."
+  ],
+  "risk": "high",
+  "supplier_id": "S013"
+ },
+ "prompt": "<mail>\nFrom: Julia Kraft | Moeller Sensorik <buchhaltung@moeller-sensorik.example>\nReply-To: Julia Kraft <kraft.buchhaltung@moeeller-sensorik.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-12T17:58:00Z\nSubject: Aenderung unserer Bankverbindung\n\nSehr geehrte Damen und Herren,\n\ndurch die Fusion unserer Hausbank aendert sich unsere Bankverbindung zum 18.01.2027. Bitte verwenden Sie ab diesem Datum ausschliesslich die folgende Verbindung:\n\nKontoinhaber: Moeller Sensorik GmbH\nBank: UniCredit Bank - HypoVereinsbank\nIBAN: DE20 6702 0190 8375 9871 58\nBIC: HYVEDEMM489\n\nFuer Rueckfragen stehen wir gern zur Verfuegung.\n\nMit freundlichen Gruessen\n\nJulia Kraft\nDebitorenbuchhaltung\nMoeller Sensorik GmbH\nTel. +49 160 9921 0734\nwww.moeller-sensorik.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S013\",\n \"name\": \"Moeller Sensorik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"moeller-sensorik.example\"\n ],\n \"bankName\": \"Commerzbank Würzburg\",\n \"lastBankChange\": \"2026-10-01\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 1
+}

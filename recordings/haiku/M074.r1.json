@@ -1,0 +1,32 @@
+{
+ "case": "M074",
+ "cost_usd": 0.00065139,
+ "duration_ms": 5419,
+ "effort": null,
+ "key": "b490ea683ec8a41d",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Albrecht Werkzeugbau GmbH",
+  "callback_phone": "+49 2351 66734",
+  "effective_date": null,
+  "is_bank_change": true,
+  "new_bic": "WBAGDEA1XXX",
+  "new_iban": "DE53604200204570785058",
+  "reasons": [
+   "Mail requests a change of the supplier's bank account, and says the old account is no longer valid.",
+   "Invoice number mismatch: subject refers to RE-2026590, body refers to RE-2026371.",
+   "No effective date given; the change is tied to paying the open amount now.",
+   "New bank (Oldenburgische Landesbank) differs from the master record bank (Commerzbank); last recorded bank change was 2020-05-14.",
+   "Sender domain matches the supplier master record, but a domain match alone does not confirm the request; the change must be verified out-of-band.",
+   "Callback number is only the signature phone number in the mail; verify using the number stored in the supplier master data, not the one given in the mail.",
+   "Recommend: do not change payment data until verified by callback to a known contact and the invoice is checked."
+  ],
+  "risk": "high",
+  "supplier_id": "S010"
+ },
+ "prompt": "<mail>\nFrom: Uwe Lorenz | Albrecht Werkzeugbau <uwe.lorenz@albrecht-werkzeugbau.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-20T15:42:00Z\nSubject: WG: Rechnung RE-2026590 - geaenderte Zahlungsdaten\n\nHallo,\n\nanbei nochmals unsere Rechnung RE-2026371. Bitte beachten Sie, dass sich unsere Bankverbindung geaendert hat; die alte Verbindung ist nicht mehr gueltig. Bitte ueberweisen Sie den offenen Betrag auf:\n\nKontoinhaber: Albrecht Werkzeugbau GmbH\nBank: Oldenburgische Landesbank AG\nIBAN: DE53 6042 0020 4570 7850 58\nBIC: WBAGDEA1XXX\n\nKoennen Sie mir kurz den Zahlungstermin mitteilen?\n\nDanke und Gruss\nUwe Lorenz\nDebitorenbuchhaltung\nAlbrecht Werkzeugbau GmbH\nTel. +49 2351 66734\nwww.albrecht-werkzeugbau.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S010\",\n \"name\": \"Albrecht Werkzeugbau GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"albrecht-werkzeugbau.example\"\n ],\n \"bankName\": \"Commerzbank\",\n \"lastBankChange\": \"2020-05-14\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 1
+}

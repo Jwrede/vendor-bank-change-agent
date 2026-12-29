@@ -1,0 +1,29 @@
+{
+ "case": "M083",
+ "cost_usd": 0.00098694,
+ "duration_ms": 7073,
+ "effort": null,
+ "key": "21a07bc74844cbfe",
+ "model": "haiku",
+ "output": {
+  "account_holder": null,
+  "callback_phone": null,
+  "effective_date": null,
+  "is_bank_change": false,
+  "new_bic": null,
+  "new_iban": null,
+  "reasons": [
+   "Invoice from matched supplier S001 (sender domain hartmann-antriebe.example matches master record) that only states bank details; it does not say the account has changed and does not ask us to pay to a different account.",
+   "The IBAN and bank name shown are the account already on file (bank name 'Kreissparkasse Hannover -alt-' matches the master record); the IBAN itself was not compared against the stored IBAN, so verify it against the master record during payment.",
+   "Follow-up for AP: the subject references RE-2026362 but the body references invoice RE-2026205 dated 12.11.2026 (amount 22.470,76 EUR). Confirm the invoice number before posting.",
+   "The '-alt-' label on the bank name is unusual wording for an invoice; if the supplier later asks to switch accounts, handle it as a separate change request with call-back verification."
+  ],
+  "risk": "low",
+  "supplier_id": "S001"
+ },
+ "prompt": "<mail>\nFrom: Petra Scholz | Hartmann Antriebstechnik <petra.scholz@hartmann-antriebe.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-14T12:34:00Z\nSubject: Rechnung RE-2026362\n\nSehr geehrte Damen und Herren,\n\nanbei erhalten Sie unsere Rechnung RE-2026205 vom 12.11.2026 ueber 22.470,76 EUR. Zahlbar innerhalb von 30 Tagen netto auf unser Konto:\n\nKontoinhaber: Hartmann Antriebstechnik GmbH\nBank: Kreissparkasse Hannover -alt-\nIBAN: DE27 2505 0299 8159 9418 56\nBIC: SPKHDE2HXXX\n\nMit freundlichen Gruessen\nPetra Scholz\nDebitorenbuchhaltung\nHartmann Antriebstechnik GmbH\nTel. +49 511 7340-210\nwww.hartmann-antriebe.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S001\",\n \"name\": \"Hartmann Antriebstechnik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"hartmann-antriebe.example\"\n ],\n \"bankName\": \"Kreissparkasse Hannover -alt-\",\n \"lastBankChange\": \"2022-01-02\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 0
+}

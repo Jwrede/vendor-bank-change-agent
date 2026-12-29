@@ -1,0 +1,31 @@
+{
+ "case": "M025",
+ "cost_usd": 0.00080499,
+ "duration_ms": 7190,
+ "effort": null,
+ "key": "5df6265b70b73a84",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Kowalski Odlewnia Sp. z o.o.",
+  "callback_phone": "+48 61 842 33 10",
+  "effective_date": "2026-12-31",
+  "is_bank_change": true,
+  "new_bic": "WLKPPLPPXXX",
+  "new_iban": "PL37050119922209884798751552",
+  "reasons": [
+   "Explicit request by email to pay supplier S021 to a new account from 31.12.2026, which is two days from today.",
+   "The effective date is very close, so there is little time to verify before the next payment run.",
+   "The stated reason (merging accounts) is generic and gives no verifiable detail.",
+   "The only callback number is the one in the same unverified email signature, so it cannot be relied on for verification.",
+   "Sender domain matches the master record, but the last bank change on record was in 2019, so this is an unexpected change.",
+   "Required action: verify by calling the phone number stored in our supplier master data (not the number in this mail) before changing any payment details. Do not change the bank account until this is confirmed."
+  ],
+  "risk": "high",
+  "supplier_id": "S021"
+ },
+ "prompt": "<mail>\nFrom: Anna Nowak | Kowalski Odlewnia <anna.nowak@kowalski-odlewnia.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-06T07:17:00Z\nSubject: Info: Umstellung Zahlungsverkehr\n\nSehr geehrtes Team der Kreditorenbuchhaltung,\n\nim Zuge der Zusammenlegung unserer Konten stellen wir unseren Zahlungsverkehr um. Ab dem 31.12.2026 bitten wir um Zahlung auf:\n\nKontoinhaber: Kowalski Odlewnia Sp. z o.o.\nBank: Bank Wielkopolski\nIBAN: PL37050119922209884798751552\nBIC: WLKPPLPPXXX\n\nBei Fragen rufen Sie mich gern an.\n\nBeste Gruesse\nAnna Nowak\nDebitorenbuchhaltung\nKowalski Odlewnia Sp. z o.o.\nTel. +48 61 842 33 10\nwww.kowalski-odlewnia.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S021\",\n \"name\": \"Kowalski Odlewnia Sp. z o.o.\",\n \"country\": \"PL\",\n \"mailDomains\": [\n  \"kowalski-odlewnia.example\"\n ],\n \"bankName\": \"Bank Wielkopolski\",\n \"lastBankChange\": \"2019-01-17\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 2
+}

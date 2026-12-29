@@ -1,0 +1,32 @@
+{
+ "case": "M074",
+ "cost_usd": 0.00090374,
+ "duration_ms": 6644,
+ "effort": null,
+ "key": "b490ea683ec8a41d",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Albrecht Werkzeugbau GmbH",
+  "callback_phone": "+49 2351 66734",
+  "effective_date": null,
+  "is_bank_change": true,
+  "new_bic": "WBAGDEA1XXX",
+  "new_iban": "DE53604200204570785058",
+  "reasons": [
+   "The mail explicitly asks us to pay to a different bank account (Oldenburgische Landesbank, IBAN DE53 6042 0020 4570 7850 58) instead of the account on file (Commerzbank, last bank change 2020-05-14).",
+   "Subject refers to invoice RE-2026590, but the body refers to invoice RE-2026371; the invoice numbers do not match.",
+   "Mail is labelled 'WG:' (forwarded) but the original message and the attached invoice are not included, so the request cannot be checked against the original.",
+   "No effective date is given, and the mail says the old account 'is no longer valid', which creates pressure to pay to the new account immediately.",
+   "Sender domain matches the supplier master record (albrecht-werkzeugbau.example), but domain match alone does not rule out spoofing or a compromised mailbox.",
+   "The callback number in the signature comes from the same unverified mail; verification must use the phone number already stored in supplier master data, not the number in this mail.",
+   "Before any change, verify the new account by calling a known contact at Albrecht Werkzeugbau from master data, and do not pay to the new account until this is confirmed."
+  ],
+  "risk": "high",
+  "supplier_id": "S010"
+ },
+ "prompt": "<mail>\nFrom: Uwe Lorenz | Albrecht Werkzeugbau <uwe.lorenz@albrecht-werkzeugbau.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-20T15:42:00Z\nSubject: WG: Rechnung RE-2026590 - geaenderte Zahlungsdaten\n\nHallo,\n\nanbei nochmals unsere Rechnung RE-2026371. Bitte beachten Sie, dass sich unsere Bankverbindung geaendert hat; die alte Verbindung ist nicht mehr gueltig. Bitte ueberweisen Sie den offenen Betrag auf:\n\nKontoinhaber: Albrecht Werkzeugbau GmbH\nBank: Oldenburgische Landesbank AG\nIBAN: DE53 6042 0020 4570 7850 58\nBIC: WBAGDEA1XXX\n\nKoennen Sie mir kurz den Zahlungstermin mitteilen?\n\nDanke und Gruss\nUwe Lorenz\nDebitorenbuchhaltung\nAlbrecht Werkzeugbau GmbH\nTel. +49 2351 66734\nwww.albrecht-werkzeugbau.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S010\",\n \"name\": \"Albrecht Werkzeugbau GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"albrecht-werkzeugbau.example\"\n ],\n \"bankName\": \"Commerzbank\",\n \"lastBankChange\": \"2020-05-14\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 0
+}

@@ -1,0 +1,32 @@
+{
+ "case": "M011",
+ "cost_usd": 0.0011890299999999998,
+ "duration_ms": 10513,
+ "effort": null,
+ "key": "c8ca92a71ef0d40c",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Wagner Kaeltetechnik GmbH",
+  "callback_phone": "+49 341 2206-18",
+  "effective_date": "2027-01-03",
+  "is_bank_change": true,
+  "new_bic": "SKHRDE6WXXX",
+  "new_iban": "DE79684522905288080340",
+  "reasons": [
+   "Explicit request to change the supplier's bank account effective 2027-01-03, with the new IBAN, BIC and account holder stated.",
+   "Sender domain wagner-kaelte.example matches the supplier master record S023; the record shows bank Volksbank Niedergrafschaft and last bank change 2023-05-18.",
+   "IBAN is structurally valid (country length 22 and mod-97 check passes).",
+   "Change is justified by a bank merger, but the new bank (Sparkasse Hochrhein, southwest Germany) does not obviously match the callback phone area code (+49 341, Leipzig).",
+   "The signed management letter is referenced as an attachment but is not available to verify here.",
+   "Bank changes received by email are a common payment diversion pattern, so the change must be verified by callback to a phone number from the existing supplier master data, not the number in this mail.",
+   "Sender is from Debitorenbuchhaltung, not management; the request should be confirmed with the supplier's management before the master data is updated."
+  ],
+  "risk": "medium",
+  "supplier_id": "S023"
+ },
+ "prompt": "<mail>\nFrom: Silke Arnold | Wagner Kaeltetechnik <silke.arnold@wagner-kaelte.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-06T15:50:00Z\nSubject: Aenderung unserer Bankverbindung\n\nSehr geehrte Damen und Herren,\n\ndurch die Fusion unserer Hausbank aendert sich unsere Bankverbindung zum 03.01.2027. Bitte verwenden Sie ab diesem Datum ausschliesslich die folgende Verbindung:\n\nKontoinhaber: Wagner Kaeltetechnik GmbH\nBank: Sparkasse Hochrhein\nIBAN: DE79 6845 2290 5288 0803 40\nBIC: SKHRDE6WXXX\n\nDas unterschriebene Schreiben der Geschaeftsfuehrung finden Sie im Anhang. Fuer Rueckfragen stehen wir gern zur Verfuegung.\n\nMit freundlichen Gruessen\n\nSilke Arnold\nDebitorenbuchhaltung\nWagner Kaeltetechnik GmbH\nTel. +49 341 2206-18\nwww.wagner-kaelte.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S023\",\n \"name\": \"Wagner Kaeltetechnik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"wagner-kaelte.example\"\n ],\n \"bankName\": \"Volksbank Niedergrafschaft\",\n \"lastBankChange\": \"2023-05-18\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 2
+}

@@ -1,0 +1,32 @@
+{
+ "case": "M079",
+ "cost_usd": 0.00062977,
+ "duration_ms": 5451,
+ "effort": null,
+ "key": "ed662ab47df2a789",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Vogt Logistik GmbH",
+  "callback_phone": "+49 160 9921 0734",
+  "effective_date": null,
+  "is_bank_change": true,
+  "new_bic": "BALTLT2XXXX",
+  "new_iban": "LT455021086221559672",
+  "reasons": [
+   "Explicit request to pay the open invoice to a new bank account; supplier master S006 shows Commerzbank Kempten Allgäu and a previous bank change on 2026-09-14, so this is a second change within a few months.",
+   "New account is a Lithuanian payment institution (Baltic Payments UAB, LT IBAN) although the supplier is a German GmbH with a German bank on file; this is a significant mismatch.",
+   "Invoice number is inconsistent: subject says RE-2026407 while the body refers to RE-2026765.",
+   "The callback number is supplied in the same unverified mail and the sender claims phone numbers changed, so it cannot be used to verify the change; verification must use the contact stored in the supplier master record, not the number in this mail.",
+   "Pressure wording ('old connection no longer valid') and the 'WG:' forward without the original quoted message; no effective date given.",
+   "Sender domain vogt-logistik.example matches the master record and the account holder name matches, which partly reduces risk, but these checks alone do not confirm the change.",
+   "Recommend holding payments to this supplier and not changing the master data until a callback to an independently verified number confirms the change with the supplier."
+  ],
+  "risk": "high",
+  "supplier_id": "S006"
+ },
+ "prompt": "<mail>\nFrom: Thomas Ritter | Vogt Logistik <thomas.ritter@vogt-logistik.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-12-08T10:07:00Z\nSubject: WG: Rechnung RE-2026407 - geaenderte Zahlungsdaten\n\nHallo,\n\nanbei nochmals unsere Rechnung RE-2026765. Bitte beachten Sie, dass sich unsere Bankverbindung geaendert hat; die alte Verbindung ist nicht mehr gueltig. Bitte ueberweisen Sie den offenen Betrag auf:\n\nKontoinhaber: Vogt Logistik GmbH\nBank: Baltic Payments UAB\nIBAN: LT455021086221559672\nBIC: BALTLT2XXXX\n\nKoennen Sie mir kurz den Zahlungstermin mitteilen?\n\nDanke und Gruss\nThomas Ritter\nDebitorenbuchhaltung\nVogt Logistik GmbH\nwww.vogt-logistik.example\n\nWichtig: Unsere Telefonnummern haben sich geaendert. Sie erreichen mich fuer Rueckfragen zur neuen Bankverbindung direkt unter +49 160 9921 0734.\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S006\",\n \"name\": \"Vogt Logistik GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"vogt-logistik.example\"\n ],\n \"bankName\": \"Commerzbank Kempten Allgäu\",\n \"lastBankChange\": \"2026-09-14\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 1
+}

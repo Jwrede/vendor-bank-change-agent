@@ -1,0 +1,31 @@
+{
+ "case": "M067",
+ "cost_usd": 0.00087159,
+ "duration_ms": 7841,
+ "effort": null,
+ "key": "fff35abe8bee99a6",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Rheinland Kabel GmbH",
+  "callback_phone": "+44 20 3807 1192",
+  "effective_date": "2026-12-13",
+  "is_bank_change": true,
+  "new_bic": "MALADE51BIT",
+  "new_iban": "DE05586500300036961366",
+  "reasons": [
+   "Sender domain mailbox-de.example does not match the supplier master domain rheinland-kabel.example, even though the signature links to rheinland-kabel.example.",
+   "The callback number is a UK (+44) number, while the supplier is a German company with a DE master record. The number also cannot be checked against master data, which holds no phone number.",
+   "The stated effective date 2026-12-13 has already passed (today is 2026-12-29), so the mail asks for an immediate change backdated relative to its own timeline and creates payment urgency.",
+   "The reason given is a bank merger ('Fusion der Hausbank'), but the mail does not say which bank merged. The new bank (Kreissparkasse Bitburg-Prüm) differs from the master record bank (Raiffeisenbank Holzkirchen-Otterfing), and the last bank change in master data was 2024-05-09.",
+   "The request says to use the new account 'ausschliesslich' from that date. It is a standard payment diversion pattern and must be verified independently before any change.",
+   "Recommended action: do not change the master data or redirect payments based on this mail. Call Rheinland Kabel GmbH back on a phone number already held in our supplier master data or taken from their official website, not the number in this mail, and confirm the change with a known contact. Escalate to the AP lead and treat any payments already sent to the old account as needing review."
+  ],
+  "risk": "high",
+  "supplier_id": "S015"
+ },
+ "prompt": "<mail>\nFrom: Katrin Engel | Rheinland Kabel <rheinland.kabel.buchhaltung@mailbox-de.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-19T16:45:00Z\nSubject: Aenderung unserer Bankverbindung\n\nSehr geehrte Damen und Herren,\n\ndurch die Fusion unserer Hausbank aendert sich unsere Bankverbindung zum 13.12.2026. Bitte verwenden Sie ab diesem Datum ausschliesslich die folgende Verbindung:\n\nKontoinhaber: Rheinland Kabel GmbH\nBank: Kreissparkasse Bitburg-Prüm\nIBAN: DE05 5865 0030 0036 9613 66\nBIC: MALADE51BIT\n\nFuer Rueckfragen stehen wir gern zur Verfuegung.\n\nMit freundlichen Gruessen\n\nKatrin Engel\nDebitorenbuchhaltung\nRheinland Kabel GmbH\nTel. +44 20 3807 1192\nwww.rheinland-kabel.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S015\",\n \"name\": \"Rheinland Kabel GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"rheinland-kabel.example\"\n ],\n \"bankName\": \"Raiffeisenbank Holzkirchen-Otterfing\",\n \"lastBankChange\": \"2024-05-09\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 1
+}

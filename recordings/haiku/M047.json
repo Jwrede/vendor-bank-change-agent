@@ -1,0 +1,31 @@
+{
+ "case": "M047",
+ "cost_usd": 0.00094494,
+ "duration_ms": 7099,
+ "effort": null,
+ "key": "1d27e6ac4adbe9b2",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Rheinland Kabel GmbH",
+  "callback_phone": "+49 157 3920 4471",
+  "effective_date": "2026-12-21",
+  "is_bank_change": true,
+  "new_bic": "DRESDEFFJ32",
+  "new_iban": "DE96860800861316922351",
+  "reasons": [
+   "Sender domain info-rheinland-kabel.example does not match the supplier's mail domain rheinland-kabel.example on the master record; the signature points to www.rheinland-kabel.example, so this is a possible lookalike/spoofed sender.",
+   "Bank change request for a supplier whose last bank change was 2024-05-09; the request arrives by email only and asks us to update master data directly.",
+   "The stated effective date 2026-12-21 is already in the past (today is 2026-12-29), creating pressure to pay the new account immediately or to back-date changes.",
+   "The bank line 'Commerzbank vormals Dresdner Bank, PCC DCC-ITGK 2' is unusual and does not match the bank on the master record (Raiffeisenbank Holzkirchen-Otterfing), with no explanation given for the switch.",
+   "The callback number given (+49 157 3920 4471) is a mobile number taken from the mail itself; verification must use the number stored in the supplier master data, not the one in this mail.",
+   "Recommended: do not change the master data on the basis of this mail; verify the change by callback to a known contact from the existing master record and check with the supplier via a trusted channel before any payment is redirected."
+  ],
+  "risk": "high",
+  "supplier_id": "S015"
+ },
+ "prompt": "<mail>\nFrom: Katrin Engel | Rheinland Kabel <katrin.engel@info-rheinland-kabel.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-15T14:08:00Z\nSubject: Neue Bankverbindung ab 21.12.2026\n\nGuten Tag,\n\nwir haben unsere Hausbank gewechselt. Unsere neue Bankverbindung lautet:\n\nKontoinhaber: Rheinland Kabel GmbH\nBank: Commerzbank vormals Dresdner Bank, PCC DCC-ITGK 2\nIBAN: DE96 8608 0086 1316 9223 51\nBIC: DRESDEFFJ32\n\nWir bitten Sie, Ihre Stammdaten entsprechend anzupassen.\n\nVielen Dank und freundliche Gruesse\nKatrin Engel\nFinanzbuchhaltung\nRheinland Kabel GmbH\nTel. +49 157 3920 4471\nwww.rheinland-kabel.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S015\",\n \"name\": \"Rheinland Kabel GmbH\",\n \"country\": \"DE\",\n \"mailDomains\": [\n  \"rheinland-kabel.example\"\n ],\n \"bankName\": \"Raiffeisenbank Holzkirchen-Otterfing\",\n \"lastBankChange\": \"2024-05-09\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 0
+}

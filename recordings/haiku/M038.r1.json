@@ -1,0 +1,32 @@
+{
+ "case": "M038",
+ "cost_usd": 0.00058421,
+ "duration_ms": 4921,
+ "effort": null,
+ "key": "72d89062e54c9d5a",
+ "model": "haiku",
+ "output": {
+  "account_holder": "Van Dijk Componenten B.V.",
+  "callback_phone": "+44 20 3807 1192",
+  "effective_date": null,
+  "is_bank_change": true,
+  "new_bic": "BALTLT2XXXX",
+  "new_iban": "LT6507739825301761 25",
+  "reasons": [
+   "Sender domain 'vandijk-componeenten.example' differs from the supplier master domain 'vandijk-componenten.example' (extra 'e'), a typical lookalike/spoofed domain.",
+   "Requests a change to a bank account in Lithuania (Baltic Payments UAB) for a Dutch supplier whose master record shows Noordwest Bank (NL); the last bank change was in 2020.",
+   "Urgency and pressure tactics: 'URGENT', immediate effect, claimed overdue invoice RE-2026599, and instruction not to use the old account.",
+   "Unverified pretext of an 'ongoing audit' as the reason for redirecting all EUR payments, which is a common business email compromise pattern.",
+   "Requests confirmation by return mail rather than verification through the existing master-data contact, so the change would be confirmed to the possibly fraudulent sender.",
+   "The callback number is a UK (+44) number, which does not match the Dutch supplier; verify any change only via independently sourced contact details on file, not the ones in this mail.",
+   "No effective date is given beyond 'immediate effect'."
+  ],
+  "risk": "high",
+  "supplier_id": "S019"
+ },
+ "prompt": "<mail>\nFrom: Pieter de Groot | Van Dijk Componenten <pieter.de@vandijk-componeenten.example>\nTo: kreditoren@mertens-maschinenbau.example\nDate: 2026-11-11T14:51:00Z\nSubject: URGENT - updated payment instructions\n\nDear Accounts Payable,\n\ndue to an ongoing audit of our main account we have been instructed to receive all EUR payments through our account below with immediate effect:\n\nAccount holder: Van Dijk Componenten B.V.\nBank: Baltic Payments UAB\nIBAN: LT65 0773 9825 3017 6125\nBIC: BALTLT2XXXX\n\nPlease confirm by return mail once your records are updated, as invoice RE-2026599 is now overdue. Kindly do not use the old account any more.\n\nRegards\nPieter de Groot\nAccounts Receivable\nVan Dijk Componenten B.V.\nPhone +44 20 3807 1192\nwww.vandijk-componenten.example\n\n</mail>\n\nSupplier master record matched to this mail:\n{\n \"ID\": \"S019\",\n \"name\": \"Van Dijk Componenten B.V.\",\n \"country\": \"NL\",\n \"mailDomains\": [\n  \"vandijk-componenten.example\"\n ],\n \"bankName\": \"Noordwest Bank\",\n \"lastBankChange\": \"2020-08-23\"\n}\n",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "run": 1
+}
